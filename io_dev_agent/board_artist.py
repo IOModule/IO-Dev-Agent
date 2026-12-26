@@ -169,8 +169,9 @@ def generate_board_svg(spec: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     max_side_h = max(top_count, bot_count)
 
     if style in ("esp32_devkit", "mcu_wide", "arduino_uno", "pico"):
-        w = max(210, 150 + max_side_h * 18)
-        h = max(220, 66 + max_side_v * 18)
+        pin_pitch = 16 if max_side_v >= 16 else 18
+        w = max(230 if max_side_v >= 16 else 210, 150 + max_side_h * 18)
+        h = max(220, 68 + max_side_v * pin_pitch)
     elif style in ("esp32_mini", "mcu", "lora"):
         w = max(175, 130 + max_side_h * 18)
         h = max(170, 62 + max_side_v * 19)

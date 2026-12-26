@@ -22,9 +22,12 @@ rules_version = '2';
 //   - role: string (required, 'Trainer' | 'Student' | 'Admin'; only Admin may set 'Admin'; immutable for regular owner)
 //   - os: string (required, 0..120 chars)
 //   - blocked: bool (required, must be false on create; immutable for regular owner)
-//   - runCount: int (required, >= 1, must be 1 on create; regular owner may only increment by +1)
+//   - runCount: int (required, >= 1, must be 1 on create; regular owner may leave unchanged or increment by +1)
 //   - createdAt: timestamp (required, immutable, == request.time on create)
-//   - lastLoginAt: timestamp (required, == request.time on create and owner update)
+//   - lastLoginAt: timestamp (required, == request.time on create and when modified)
+//   - online: bool (optional, live presence flag)
+//   - lastSeenAt: timestamp (optional, == request.time on create and when modified)
+//   - activeProject: string (optional, 0..120 chars)
 //
 // Collection: access_logs
 // Document ID: {logId} (auto-generated)
@@ -32,11 +35,12 @@ rules_version = '2';
 //   - uid: string (required, == request.auth.uid, 1..128 chars)
 //   - name: string (required, 1..100 chars)
 //   - email: string (required, valid email, 3..254 chars, == request.auth.token.email)
-//   - role: string (required, 'Trainer' | 'Student', matches user profile role if profile exists)
+//   - role: string (required, 'Admin' | 'Trainer' | 'Student'; only Admin may log 'Admin'; non-admin must match profile role if profile exists)
 //   - os: string (required, 0..120 chars)
-//   - event: string (required, 'joined' | 'opened')
+//   - event: string (required, 'joined' | 'opened' | 'project' | 'offline')
 //   - timestamp: timestamp (required, == request.time)
 //   - clientTime: string (required, ISO-8601 date string, 1..40 chars)
+//   - projectName: string (optional, 0..120 chars)
 //
 // Collection: dev_library
 // Document ID: {devId} (component slug, e.g. 'esp32-c3-supermini')
@@ -71,6 +75,8 @@ rules_version = '2';
 //   - ntfyServer: string (required, valid http/https URL, 1..200 chars)
 //   - ntfyTopic: string (required, 0..120 chars)
 //   - updatedAt: timestamp (required, == request.time on create/update)
+//   - alertOnAdmin: bool (optional, toggle alerts for Admin activity)
+//   - alertOnProject: bool (optional, toggle alerts for project opens)
 //
 // ===============================================================
 
@@ -173,8 +179,12 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidUser(data, uid) {
-      let allowedKeys = ['uid', 'name', 'email', 'role', 'os', 'blocked', 'runCount', 'createdAt', 'lastLoginAt'];
-      return data.keys().hasAll(allowedKeys)
+      let requiredKeys = ['uid', 'name', 'email', 'role', 'os', 'blocked', 'runCount', 'createdAt', 'lastLoginAt'];
+      let allowedKeys = [
+        'uid', 'name', 'email', 'role', 'os', 'blocked', 'runCount', 'createdAt', 'lastLoginAt',
+        'online', 'lastSeenAt', 'activeProject'
+      ];
+      return data.keys().hasAll(requiredKeys)
         && data.keys().hasOnly(allowedKeys)
         && data.uid is string && data.uid == uid && data.uid.size() >= 1 && data.uid.size() <= 128
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
@@ -184,22 +194,27 @@ service cloud.firestore {
         && data.blocked is bool
         && data.runCount is int && data.runCount >= 1
         && data.createdAt is timestamp
-        && data.lastLoginAt is timestamp;
+        && data.lastLoginAt is timestamp
+        && (!('online' in data) || data.online is bool)
+        && (!('lastSeenAt' in data) || data.lastSeenAt is timestamp)
+        && (!('activeProject' in data) || (data.activeProject is string && data.activeProject.size() <= 120));
     }
 
     function isValidAccessLog(data) {
-      let allowedKeys = ['uid', 'name', 'email', 'role', 'os', 'event', 'timestamp', 'clientTime'];
-      return data.keys().hasAll(allowedKeys)
+      let requiredKeys = ['uid', 'name', 'email', 'role', 'os', 'event', 'timestamp', 'clientTime'];
+      let allowedKeys = ['uid', 'name', 'email', 'role', 'os', 'event', 'timestamp', 'clientTime', 'projectName'];
+      return data.keys().hasAll(requiredKeys)
         && data.keys().hasOnly(allowedKeys)
         && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
         && isValidEmail(data.email)
-        && data.role is string && data.role in ['Trainer', 'Student']
+        && data.role is string && data.role in ['Admin', 'Trainer', 'Student']
         && data.os is string && data.os.size() <= 120
-        && data.event is string && data.event in ['joined', 'opened']
+        && data.event is string && data.event in ['joined', 'opened', 'project', 'offline']
         && data.timestamp is timestamp
         && data.clientTime is string && data.clientTime.size() >= 1 && data.clientTime.size() <= 40
-        && isValidDateString(data.clientTime);
+        && isValidDateString(data.clientTime)
+        && (!('projectName' in data) || (data.projectName is string && data.projectName.size() <= 120));
     }
 
     function isValidDevLibraryItem(data, devId) {
@@ -242,14 +257,20 @@ service cloud.firestore {
     }
 
     function isValidNotificationsConfig(data) {
-      let allowedKeys = ['ntfyEnabled', 'ntfyServer', 'ntfyTopic', 'updatedAt'];
-      return data.keys().hasAll(allowedKeys)
+      let requiredKeys = ['ntfyEnabled', 'ntfyServer', 'ntfyTopic', 'updatedAt'];
+      let allowedKeys = [
+        'ntfyEnabled', 'ntfyServer', 'ntfyTopic', 'updatedAt',
+        'alertOnAdmin', 'alertOnProject'
+      ];
+      return data.keys().hasAll(requiredKeys)
         && data.keys().hasOnly(allowedKeys)
         && data.ntfyEnabled is bool
         && data.ntfyServer is string && data.ntfyServer.size() >= 1 && data.ntfyServer.size() <= 200
         && isValidUrl(data.ntfyServer)
         && data.ntfyTopic is string && data.ntfyTopic.size() <= 120
-        && data.updatedAt is timestamp;
+        && data.updatedAt is timestamp
+        && (!('alertOnAdmin' in data) || data.alertOnAdmin is bool)
+        && (!('alertOnProject' in data) || data.alertOnProject is bool);
     }
 
     function isValidAppConfig(data, docId) {
@@ -275,6 +296,7 @@ service cloud.firestore {
         && request.resource.data.runCount == 1
         && request.resource.data.createdAt == request.time
         && request.resource.data.lastLoginAt == request.time
+        && (!('lastSeenAt' in request.resource.data) || request.resource.data.lastSeenAt == request.time)
         && (
           request.resource.data.role in ['Trainer', 'Student']
           || (isAdmin() && request.resource.data.role == 'Admin')
@@ -283,29 +305,44 @@ service cloud.firestore {
       allow update: if isValidUser(request.resource.data, uid)
         && uidNotModified()
         && (
-          // Admin update: may modify administrative & profile fields, but never uid/email/createdAt
+          // Admin update: may modify administrative, profile & presence fields, but never uid/email/createdAt
           (
             isAdmin()
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'blocked', 'role', 'name', 'os', 'lastLoginAt', 'runCount'
+              'blocked', 'role', 'name', 'os', 'lastLoginAt', 'lastSeenAt', 'online', 'activeProject', 'runCount'
             ])
             && areImmutableFieldsUnchanged(['uid', 'email', 'createdAt'])
             && (
               !request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastLoginAt'])
               || request.resource.data.lastLoginAt == request.time
             )
+            && (
+              !request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeenAt'])
+              || ('lastSeenAt' in request.resource.data && request.resource.data.lastSeenAt == request.time)
+            )
           )
           ||
-          // Non-blocked regular owner update: ONLY lastLoginAt, os, and atomic +1 runCount
+          // Non-blocked regular owner update: ONLY login, presence heartbeat, activeProject, os, and unchanged or +1 runCount
           (
             isOwner(uid)
             && resource.data.blocked != true
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'lastLoginAt', 'os', 'runCount'
+              'lastLoginAt', 'lastSeenAt', 'online', 'activeProject', 'os', 'runCount'
             ])
             && areImmutableFieldsUnchanged(['uid', 'name', 'email', 'role', 'blocked', 'createdAt'])
-            && request.resource.data.runCount == resource.data.runCount + 1
-            && request.resource.data.lastLoginAt == request.time
+            && (
+              (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['runCount'])
+                && request.resource.data.runCount == resource.data.runCount)
+              || request.resource.data.runCount == resource.data.runCount + 1
+            )
+            && (
+              !request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastLoginAt'])
+              || request.resource.data.lastLoginAt == request.time
+            )
+            && (
+              !request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeenAt'])
+              || ('lastSeenAt' in request.resource.data && request.resource.data.lastSeenAt == request.time)
+            )
           )
         );
 
@@ -322,6 +359,7 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && matchesAuthEmail(request.resource.data.email)
         && request.resource.data.timestamp == request.time
+        && (isAdmin() || request.resource.data.role in ['Trainer', 'Student'])
         && (
           !exists(/databases/$(database)/documents/users/$(request.auth.uid))
           || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == request.resource.data.role

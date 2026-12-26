@@ -21,6 +21,7 @@ import urllib.request
 from typing import Any
 
 from .board_artist import generate_board_svg
+from .datasheet_kb import lookup_verified_kb
 from .library import DevLibrary
 from .models import slugify
 
@@ -113,8 +114,14 @@ class PinoutScout:
         *,
         force_refresh: bool = False,
         allow_draft_fallback: bool = True,
+        save: bool = True,
     ) -> dict[str, Any]:
-        """Cache-first lookup: returns existing Dev/ spec, or researches + draws + saves it."""
+        """Cache-first lookup & online datasheet research.
+
+        When `save=False` (used by the GUI 'Research & Preview' button), returns a full
+        unsaved preview `{status, source, spec, svg, search_hits}` so the user can inspect,
+        edit pins visually, and choose whether to save to Dev/ or discard!
+        """
         if not force_refresh:
             cached = self.library.find(query)
             if cached:
@@ -122,43 +129,71 @@ class PinoutScout:
                     "status": "cached",
                     "source": "Dev library (cached)",
                     "spec": cached,
+                    "svg": self.library.get_svg(cached["id"]) or "",
                     "variants": self.library.find_variants(query),
+                    "search_hits": cached.get("trusted_sources", []),
                 }
 
-        # Not in Dev/ yet — search trusted web sources
+        # 1. Search live trusted online sources
         search_hits = self.search_trusted_sources(query)
-        context_snippets = self._fetch_snippets(search_hits[:3])
 
-        # Try LLM synthesis (Gemini -> OpenAI-compatible -> Local Ollama)
-        spec, provider = self._synthesize_with_llm(query, search_hits, context_snippets)
+        # 2. Check built-in Verified Datasheet KB first (exact 40-pin RPi, Pico, ESP32, BME280, HC-SR04, etc.)
+        spec = lookup_verified_kb(query)
+        provider = "verified-datasheet-kb"
 
-        if spec is None:
-            if not allow_draft_fallback:
-                return {
-                    "status": "needs_research",
-                    "source": "no_llm_configured",
-                    "query": query,
-                    "search_hits": search_hits,
-                    "message": (
-                        "Component not in Dev/ yet and no standalone LLM (GEMINI_API_KEY, "
-                        "OPENAI_API_KEY, or local Ollama model) is active. You can either "
-                        "configure an LLM, add it manually in the Dev Library tab, or ask "
-                        "Antigravity to research and add it."
-                    ),
-                }
-            spec = self._build_editable_draft(query, search_hits)
-            provider = "draft-template"
+        if spec is not None:
+            # Enrich with any extra live trusted URLs found
+            existing_urls = {s.get("url") for s in spec.get("trusted_sources", [])}
+            for h in search_hits[:3]:
+                if h.get("trusted") == "yes" and h["url"] not in existing_urls:
+                    spec.setdefault("trusted_sources", []).append({"name": h["title"] or h["domain"], "url": h["url"]})
+        else:
+            # 3. Fetch top trusted HTML pages for LLM synthesis or live HTML pinout table parsing
+            html_pages = self._fetch_pages(search_hits[:4])
+            context_snippets = self._pages_to_snippets(html_pages)
+
+            # 4. Try LLM synthesis (Gemini -> OpenAI-compatible -> Local Ollama)
+            spec, provider = self._synthesize_with_llm(query, search_hits, context_snippets)
+
+            # 5. Live Trusted-Web HTML Pinout Table Extractor (zero-API-key real web parser!)
+            if spec is None and html_pages:
+                spec = self._extract_pinout_from_html(query, html_pages, search_hits)
+                if spec is not None:
+                    provider = "live-web-pinout-parser"
+
+            if spec is None:
+                if not allow_draft_fallback:
+                    return {
+                        "status": "needs_research",
+                        "source": "no_llm_configured",
+                        "query": query,
+                        "search_hits": search_hits,
+                        "message": "Component not found automatically. Edit pins in the preview modal or ask Antigravity to scout it.",
+                    }
+                spec = self._build_editable_draft(query, search_hits)
+                provider = "editable-draft"
+
+        if not save:
+            preview_spec = self._normalize_spec(spec)
+            svg_text, updated_spec = generate_board_svg(preview_spec)
+            return {
+                "status": "preview",
+                "source": provider,
+                "spec": updated_spec,
+                "svg": svg_text,
+                "search_hits": search_hits,
+            }
 
         saved = self.ingest_spec(spec)
         return {
             "status": "created" if saved.get("verified") else "draft_created",
             "source": provider,
             "spec": saved,
+            "svg": self.library.get_svg(saved["id"]) or "",
             "search_hits": search_hits,
         }
 
-    def ingest_spec(self, raw_spec: dict[str, Any]) -> dict[str, Any]:
-        """Validate a researched spec, run Board Artist to draw SVG + pin coords, and save to Dev/."""
+    def _normalize_spec(self, raw_spec: dict[str, Any]) -> dict[str, Any]:
         spec = dict(raw_spec)
         spec["id"] = slugify(spec.get("id") or spec.get("name") or "component")
         spec.setdefault("name", spec["id"].replace("-", " ").title())
@@ -172,8 +207,11 @@ class PinoutScout:
         spec.setdefault("notes", [])
         spec.setdefault("recommended_passives", [])
         spec.setdefault("trusted_sources", [])
+        return spec
 
-        # Run Board Artist subagent to produce lightweight custom SVG + synced pin coordinates
+    def ingest_spec(self, raw_spec: dict[str, Any]) -> dict[str, Any]:
+        """Validate a researched spec, run Board Artist to draw SVG + pin coords, and save to Dev/."""
+        spec = self._normalize_spec(raw_spec)
         svg_text, updated_spec = generate_board_svg(spec)
         return self.library.save_component(updated_spec, svg_content=svg_text)
 
@@ -229,13 +267,12 @@ class PinoutScout:
         unique.sort(key=lambda r: (0 if r["trusted"] == "yes" else 1))
         return unique[:max_results]
 
-    def _fetch_snippets(self, hits: list[dict[str, str]]) -> str:
-        """Fetch lightweight text excerpts from top HTML pages (skipping binary PDFs)."""
-        chunks: list[str] = []
+    def _fetch_pages(self, hits: list[dict[str, str]]) -> list[tuple[dict[str, str], str]]:
+        """Fetch raw HTML from top trusted pages (skipping binary PDFs)."""
+        pages: list[tuple[dict[str, str], str]] = []
         for h in hits:
             url = h["url"]
             if url.lower().endswith(".pdf"):
-                chunks.append(f"[PDF Reference] {h['title']} ({url})")
                 continue
             try:
                 req = urllib.request.Request(
@@ -246,15 +283,104 @@ class PinoutScout:
                     ctype = resp.headers.get("Content-Type", "")
                     if "text/html" not in ctype and "text/plain" not in ctype:
                         continue
-                    raw = resp.read(120_000).decode("utf-8", errors="ignore")
-                # Strip scripts, styles, and tags
-                raw = re.sub(r"<(script|style|nav|footer)[^>]*>.*?</\1>", " ", raw, flags=re.I | re.S)
-                text = re.sub(r"<[^>]+>", " ", raw)
-                text = re.sub(r"\s+", " ", text).strip()
-                chunks.append(f"SOURCE: {h['title']} ({url})\n{text[:2400]}")
+                    raw = resp.read(180_000).decode("utf-8", errors="ignore")
+                pages.append((h, raw))
             except Exception:
                 continue
+        return pages
+
+    def _pages_to_snippets(self, pages: list[tuple[dict[str, str], str]]) -> str:
+        chunks: list[str] = []
+        for h, raw in pages:
+            cleaned = re.sub(r"<(script|style|nav|footer)[^>]*>.*?</\1>", " ", raw, flags=re.I | re.S)
+            text = re.sub(r"<[^>]+>", " ", cleaned)
+            text = re.sub(r"\s+", " ", text).strip()
+            chunks.append(f"SOURCE: {h['title']} ({h['url']})\n{text[:2400]}")
         return "\n\n---\n\n".join(chunks)
+
+    def _extract_pinout_from_html(
+        self,
+        query: str,
+        pages: list[tuple[dict[str, str], str]],
+        search_hits: list[dict[str, str]],
+    ) -> dict[str, Any] | None:
+        """Zero-API-key real HTML pinout table parser for trusted electronics sites."""
+        best_pins: list[dict[str, Any]] = []
+        best_source: dict[str, str] | None = None
+        detected_volt = "3.3V"
+
+        pin_keywords = ("vcc", "gnd", "3v3", "3.3v", "5v", "sda", "scl", "tx", "rx", "gpio", "mosi", "miso", "sck", "data", "out", "in", "rst", "en", "vin", "clk", "dio", "cs", "ss")
+
+        for hit, html in pages:
+            if "5v" in html.lower() and "3.3v" not in html.lower():
+                detected_volt = "5V"
+            for tbl in re.findall(r"<table[^>]*>.*?</table>", html, flags=re.I | re.S):
+                rows = re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, flags=re.I | re.S)
+                if len(rows) < 2 or len(rows) > 46:
+                    continue
+                parsed_rows: list[dict[str, Any]] = []
+                for r_idx, row in enumerate(rows):
+                    cells = [
+                        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip()
+                        for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, flags=re.I | re.S)
+                    ]
+                    if len(cells) < 2:
+                        continue
+                    # Skip header row
+                    head_blob = " ".join(cells[:2]).lower()
+                    if r_idx == 0 and any(w in head_blob for w in ("pin", "name", "description", "function", "signal")):
+                        continue
+                    # Identify pin number vs pin name
+                    c0, c1 = cells[0], cells[1]
+                    if c0.isdigit() and len(cells) >= 2 and 1 <= len(c1) <= 18:
+                        pnum, pname = int(c0), c1
+                        pdesc = cells[2] if len(cells) > 2 else ""
+                    elif 1 <= len(c0) <= 18:
+                        pnum, pname = len(parsed_rows) + 1, c0
+                        pdesc = c1
+                    else:
+                        continue
+                    if not re.match(r"^[A-Za-z0-9_./+\-]{1,16}$", pname):
+                        continue
+                    parsed_rows.append((pnum, pname, pdesc[:120]))
+
+                # Check if table actually looks like an electronics pinout table
+                pin_like = sum(1 for _, pn, _ in parsed_rows if any(k in pn.lower() for k in pin_keywords))
+                if len(parsed_rows) >= 2 and pin_like >= 2 and len(parsed_rows) > len(best_pins):
+                    best_pins = []
+                    total = len(parsed_rows)
+                    for idx, (pnum, pname, pdesc) in enumerate(parsed_rows):
+                        side = "bottom" if total <= 6 else ("left" if idx < (total + 1) // 2 else "right")
+                        ptype, caps, pvolt = _classify_parsed_pin(pname, pdesc, detected_volt)
+                        best_pins.append(
+                            {
+                                "num": pnum,
+                                "name": pname,
+                                "aliases": [],
+                                "side": side,
+                                "type": ptype,
+                                "voltage": pvolt,
+                                "capabilities": caps,
+                                "notes": pdesc,
+                            }
+                        )
+                    best_source = hit
+
+        if not best_pins:
+            return None
+
+        draft = self._build_editable_draft(query, search_hits)
+        draft["variant"] = f"Extracted from {best_source['domain'] if best_source else 'trusted web'} ({len(best_pins)} pins — review & save)"
+        draft["pins"] = best_pins
+        draft["operating_voltage"] = detected_volt
+        draft["logic_level"] = detected_volt
+        draft["verified"] = False
+        draft["visual"]["subtitle"] = f"{len(best_pins)}-Pin"
+        draft["notes"] = [
+            f"Pinout automatically extracted from {best_source['url'] if best_source else 'trusted web'}.",
+            "Review pin names, sides, and voltages in the Visual Pin Editor before saving to Dev/.",
+        ]
+        return draft
 
     def _synthesize_with_llm(
         self,
@@ -440,6 +566,42 @@ class PinoutScout:
                 {"name": h["title"] or h["domain"], "url": h["url"]} for h in hits[:4]
             ],
         }
+
+
+def _classify_parsed_pin(name: str, desc: str, default_volt: str) -> tuple[str, list[str], str]:
+    u = name.upper()
+    d = desc.upper()
+    if u in ("GND", "GROUND", "VSS", "-"):
+        return "gnd", ["GND"], "0V"
+    if any(k in u for k in ("5V", "VBUS")):
+        return "power", ["POWER_5V"], "5V"
+    if any(k in u for k in ("3V3", "3.3V")):
+        return "power", ["POWER_3V3"], "3.3V"
+    if any(k in u for k in ("VCC", "VDD", "VIN")):
+        return "power", ["POWER_IN"], default_volt
+    if "SDA" in u:
+        return "i2c", ["GPIO", "I2C_SDA"], default_volt
+    if "SCL" in u:
+        return "i2c", ["GPIO", "I2C_SCL"], default_volt
+    if "TX" in u:
+        return "uart", ["GPIO", "UART_TX"], default_volt
+    if "RX" in u:
+        return "uart", ["GPIO", "UART_RX"], default_volt
+    if "MOSI" in u:
+        return "spi", ["GPIO", "SPI_MOSI"], default_volt
+    if "MISO" in u:
+        return "spi", ["GPIO", "SPI_MISO"], default_volt
+    if "SCK" in u or "SCLK" in u:
+        return "spi", ["GPIO", "SPI_SCK"], default_volt
+    if u in ("CS", "SS", "NSS", "CE0", "CE1"):
+        return "spi", ["GPIO", "SPI_CS"], default_volt
+    if "RST" in u or "RESET" in u or u == "EN":
+        return "reset", ["RESET"], default_volt
+    if "PWM" in u or "PWM" in d:
+        return "pwm", ["GPIO", "PWM"], default_volt
+    if "ADC" in u or re.match(r"^A\d+$", u):
+        return "adc", ["GPIO", "ADC"], default_volt
+    return "gpio", ["GPIO"], default_volt
 
 
 def _extract_json(text: str) -> dict[str, Any] | None:

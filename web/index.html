@@ -81,12 +81,12 @@
       <!-- TAB 2: DEV LIBRARY -->
       <section class="tab-panel" id="panel-library">
         <div class="card">
-          <h3>Research &amp; Save New Component to Dev/</h3>
+          <h3>Research &amp; Preview New Component</h3>
           <div class="row gap-sm">
-            <input id="scoutQueryInput" type="text" class="flex-1" placeholder="e.g. BME280, HC-SR04, Raspberry Pi Pico..." />
-            <button id="btnScoutNew" class="btn btn-primary">Scout &amp; Save</button>
+            <input id="scoutQueryInput" type="text" class="flex-1" placeholder="e.g. Raspberry Pi Zero W, BME280, HC-SR04..." />
+            <button id="btnScoutNew" class="btn btn-primary">Research &amp; Preview</button>
           </div>
-          <p class="hint mt-xs">Checks <b>Dev/</b> first. If new, searches trusted sources, draws a lightweight SVG board, and caches it forever.</p>
+          <p class="hint mt-xs">Searches trusted sources &amp; datasheets, builds a live SVG preview, and lets you <b>inspect or edit pins before saving</b> to <b>Dev/</b>.</p>
         </div>
 
         <div class="card flex-col-grow">
@@ -197,19 +197,29 @@
         </div>
 
         <div class="card">
-          <h3>Instant Access Alerts (ntfy Push)</h3>
-          <label class="toggle-row"><input type="checkbox" id="adminNtfyEnabled" /> Notify me whenever a Trainer or Student runs the app</label>
+          <h3>Instant Online &amp; Join Alerts (ntfy)</h3>
+          <label class="toggle-row"><input type="checkbox" id="adminNtfyEnabled" /> Alert when Colleagues / Students join or come online</label>
+          <label class="toggle-row"><input type="checkbox" id="adminNtfyOnAdmin" checked /> Also alert when I (Admin) come online / open a project</label>
+          <label class="toggle-row"><input type="checkbox" id="adminNtfyOnProject" checked /> Alert whenever anyone joins / switches a project</label>
           <div class="row gap-xs mt-xs">
             <input id="adminNtfyTopic" type="text" class="flex-1" placeholder="Private ntfy.sh topic name..." />
-            <button id="btnSaveNtfyCfg" class="btn btn-accent btn-xs">Save Alert</button>
+            <button id="btnSaveNtfyCfg" class="btn btn-primary btn-xs">Save</button>
+          </div>
+          <div class="row gap-xs mt-xs">
+            <button id="btnSendOnlineSummary" class="btn btn-accent btn-xs flex-1">Send Online &amp; Recent Summary to ntfy</button>
+            <button id="btnTestNtfy" class="btn btn-xs">Test ntfy</button>
           </div>
         </div>
 
         <div class="card">
           <div class="row space-between">
-            <h3>Joined Trainers &amp; Students <span id="adminUsersCount" class="pill">0</span></h3>
+            <h3>Online Now &amp; Joined Roster</h3>
+            <div class="row gap-xs">
+              <span id="adminOnlineCount" class="pill pill-ok">0 online</span>
+              <span id="adminUsersCount" class="pill">0 total</span>
+            </div>
           </div>
-          <div id="adminUsersList" class="item-list" style="max-height:150px"></div>
+          <div id="adminUsersList" class="item-list" style="max-height:170px"></div>
         </div>
 
         <div class="card flex-col-grow">
@@ -295,7 +305,10 @@
   <div id="specModal" class="modal hidden">
     <div class="modal-card modal-wide">
       <div class="modal-header">
-        <h2 id="specModalTitle">Component Specification</h2>
+        <div class="row gap-sm">
+          <h2 id="specModalTitle">Component Specification</h2>
+          <span id="specPreviewBadge" class="pill pill-warn hidden">PREVIEW — NOT SAVED YET</span>
+        </div>
         <div class="row gap-xs">
           <button id="btnDeleteSpec" class="btn btn-danger btn-xs hidden" title="Delete this component from Dev/">Delete Part</button>
           <button class="btn btn-xs" id="btnCloseSpec">✕</button>

@@ -1,8 +1,6 @@
 /**
- * IO Dev Agent — Firebase Google Sign-In Gate, Live Trainer/Student Oversight,
- * Admin-Only Dev/ Library Approvals, and Instant ntfy Push Notifications.
- *
- * Requires active internet connectivity to verify Google Sign-In and sync Dev/.
+ * IO Dev Agent — Firebase Google Sign-In Gate, Live Online Presence,
+ * Project-Join & Recent-Join ntfy Push Alerts, and Admin-Only Dev/ Approvals.
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
@@ -36,13 +34,17 @@ const $ = (id) => document.getElementById(id);
 
 export const cloudState = {
   ready: false,
-  user: null,          // Firebase user
-  profile: null,       // { uid, name, email, role, blocked }
+  user: null,
+  profile: null,
   isAdmin: false,
   osInfo: "Unknown OS",
+  activeProject: "",
   db: null,
   auth: null,
   unsubs: [],
+  heartbeatTimer: null,
+  latestUsers: [],
+  ntfyConfig: null,
 };
 
 function isConfigured() {
@@ -68,6 +70,64 @@ function lockWorkspace(showRoleStep = false) {
   $("authRoleStep")?.classList.toggle("hidden", !showRoleStep);
 }
 
+function isUserOnline(u) {
+  if (!u || !u.online) return false;
+  const ts = u.lastSeenAt || u.lastLoginAt;
+  if (!ts) return true;
+  const ms = typeof ts.toMillis === "function" ? ts.toMillis() : Date.parse(ts);
+  if (!ms || Number.isNaN(ms)) return true;
+  // Consider online if heartbeat seen within last 3 minutes
+  return Date.now() - ms < 180_000;
+}
+
+function isRecentlyJoined(u) {
+  if (!u || !u.createdAt) return false;
+  const ms = typeof u.createdAt.toMillis === "function" ? u.createdAt.toMillis() : Date.parse(u.createdAt);
+  if (!ms || Number.isNaN(ms)) return false;
+  return Date.now() - ms < 24 * 60 * 60 * 1000; // last 24 hours
+}
+
+function clearAdminListeners() {
+  for (const u of cloudState.unsubs) {
+    try { u(); } catch {}
+  }
+  cloudState.unsubs = [];
+}
+
+function stopPresenceHeartbeat() {
+  if (cloudState.heartbeatTimer) {
+    clearInterval(cloudState.heartbeatTimer);
+    cloudState.heartbeatTimer = null;
+  }
+}
+
+async function markOffline() {
+  stopPresenceHeartbeat();
+  if (!cloudState.db || !cloudState.user) return;
+  try {
+    await updateDoc(doc(cloudState.db, "users", cloudState.user.uid), {
+      online: false,
+      lastSeenAt: serverTimestamp(),
+    });
+  } catch {}
+}
+
+function startPresenceHeartbeat() {
+  stopPresenceHeartbeat();
+  const beat = async () => {
+    if (!cloudState.db || !cloudState.user) return;
+    try {
+      await updateDoc(doc(cloudState.db, "users", cloudState.user.uid), {
+        online: true,
+        lastSeenAt: serverTimestamp(),
+        activeProject: (cloudState.activeProject || "").slice(0, 120),
+      });
+    } catch {}
+  };
+  cloudState.heartbeatTimer = setInterval(beat, 45_000);
+  window.addEventListener("pagehide", () => { markOffline(); }, { once: true });
+}
+
 function updateUserBadge() {
   const badge = $("userAccountBadge");
   if (!badge || !cloudState.profile) return;
@@ -80,6 +140,7 @@ function updateUserBadge() {
   `;
   badge.classList.remove("hidden");
   $("btnSignOut")?.addEventListener("click", async () => {
+    await markOffline();
     clearAdminListeners();
     await signOut(cloudState.auth);
     cloudState.user = null;
@@ -90,23 +151,13 @@ function updateUserBadge() {
     lockWorkspace(false);
   });
 
-  // Show Admin Oversight tab ONLY for Admin
   $("tabBtnAdmin")?.classList.toggle("hidden", !cloudState.isAdmin);
-
-  // Update Dev Library edit button wording for non-admins
   const saveSpecBtn = $("btnSaveSpecJson");
   if (saveSpecBtn) {
     saveSpecBtn.textContent = cloudState.isAdmin
       ? "Save Directly to Official Dev/"
       : "Submit Proposal to Admin for Approval";
   }
-}
-
-function clearAdminListeners() {
-  for (const u of cloudState.unsubs) {
-    try { u(); } catch {}
-  }
-  cloudState.unsubs = [];
 }
 
 async function fetchSystemOs() {
@@ -119,13 +170,22 @@ async function fetchSystemOs() {
   } catch {}
 }
 
-async function sendAdminNotification(title, message) {
+async function getNtfyConfig() {
   try {
     const cfgSnap = await getDoc(doc(cloudState.db, "app_config", "notifications"));
-    if (!cfgSnap.exists()) return;
-    const cfg = cfgSnap.data();
-    if (!cfg.ntfyEnabled || !cfg.ntfyTopic) return;
-    await fetch("/api/notify/access", {
+    if (!cfgSnap.exists()) return null;
+    cloudState.ntfyConfig = cfgSnap.data();
+    return cloudState.ntfyConfig;
+  } catch {
+    return null;
+  }
+}
+
+async function postNtfy(title, message, explicitTopic = null) {
+  try {
+    const cfg = explicitTopic ? { ntfyEnabled: true, ntfyServer: "https://ntfy.sh", ntfyTopic: explicitTopic } : await getNtfyConfig();
+    if (!cfg || !cfg.ntfyEnabled || !cfg.ntfyTopic) return false;
+    const res = await fetch("/api/notify/access", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -135,31 +195,78 @@ async function sendAdminNotification(title, message) {
         message,
       }),
     });
+    const j = await res.json();
+    return Boolean(j.ok);
   } catch (err) {
     console.warn("Notification skipped:", err);
+    return false;
   }
 }
 
 async function logUserSessionAndNotify(profile, isFirstJoin) {
-  if (cloudState.isAdmin) return;
+  const cfg = await getNtfyConfig();
+  const roleLabel = cloudState.isAdmin ? "Admin" : (profile.role || "Student");
+  const shouldAlert = Boolean(cfg && cfg.ntfyEnabled && cfg.ntfyTopic && (!cloudState.isAdmin || cfg.alertOnAdmin !== false));
+
   try {
     await addDoc(collection(cloudState.db, "access_logs"), {
       uid: profile.uid,
       name: profile.name,
       email: profile.email,
-      role: profile.role,
+      role: roleLabel,
       os: cloudState.osInfo,
       event: isFirstJoin ? "joined" : "opened",
+      projectName: (cloudState.activeProject || "").slice(0, 120),
       timestamp: serverTimestamp(),
       clientTime: new Date().toISOString(),
     });
-    const verb = isFirstJoin ? "JOINED" : "OPENED";
-    await sendAdminNotification(
-      `IO Dev Agent: ${profile.role} ${verb}`,
-      `Name: ${profile.name}\nEmail: ${profile.email}\nPosition: ${profile.role}\nSystem: ${cloudState.osInfo}`
-    );
   } catch (err) {
     console.warn("Could not write access log:", err);
+  }
+
+  if (shouldAlert) {
+    const verb = isFirstJoin ? "NEW JOIN" : "ONLINE NOW";
+    await postNtfy(
+      `IO DEV [${verb}] — ${profile.name} (${roleLabel})`,
+      `Status: ${isFirstJoin ? "Joined IO Dev Agent for the first time" : "Came online"}\nName: ${profile.name}\nEmail: ${profile.email}\nPosition: ${roleLabel}\nSystem: ${cloudState.osInfo}`
+    );
+  }
+}
+
+export async function notifyProjectJoined(projectName) {
+  const clean = (projectName || "").trim().slice(0, 120);
+  if (!clean || clean === cloudState.activeProject) return;
+  cloudState.activeProject = clean;
+  if (!cloudState.db || !cloudState.profile || !cloudState.user) return;
+
+  const roleLabel = cloudState.isAdmin ? "Admin" : (cloudState.profile.role || "Student");
+  try {
+    await updateDoc(doc(cloudState.db, "users", cloudState.user.uid), {
+      online: true,
+      lastSeenAt: serverTimestamp(),
+      activeProject: clean,
+    });
+    await addDoc(collection(cloudState.db, "access_logs"), {
+      uid: cloudState.profile.uid,
+      name: cloudState.profile.name,
+      email: cloudState.profile.email,
+      role: roleLabel,
+      os: cloudState.osInfo,
+      event: "project",
+      projectName: clean,
+      timestamp: serverTimestamp(),
+      clientTime: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.warn("Could not update project presence:", err);
+  }
+
+  const cfg = await getNtfyConfig();
+  if (cfg && cfg.ntfyEnabled && cfg.ntfyTopic && cfg.alertOnProject !== false && (!cloudState.isAdmin || cfg.alertOnAdmin !== false)) {
+    await postNtfy(
+      `IO DEV [PROJECT] — ${cloudState.profile.name} (${roleLabel})`,
+      `Project: ${clean}\nName: ${cloudState.profile.name}\nEmail: ${cloudState.profile.email}\nPosition: ${roleLabel}\nSystem: ${cloudState.osInfo}`
+    );
   }
 }
 
@@ -218,9 +325,9 @@ export async function submitSpecForApproval(spec) {
     submittedByRole: cloudState.profile.role,
     createdAt: serverTimestamp(),
   });
-  await sendAdminNotification(
-    `IO Dev Agent: New Dev/ Proposal (${spec.name || spec.id})`,
-    `${cloudState.profile.name} (${cloudState.profile.email}, ${cloudState.profile.role}) submitted "${spec.name || spec.id}" for your approval.`
+  await postNtfy(
+    `IO DEV [APPROVAL NEEDED] — ${spec.name || spec.id}`,
+    `${cloudState.profile.name} (${cloudState.profile.email}, ${cloudState.profile.role}) proposed "${spec.name || spec.id}" for official Dev/.`
   );
 }
 
@@ -229,41 +336,58 @@ function startAdminOversight() {
   if (!cloudState.isAdmin || !cloudState.db) return;
   clearAdminListeners();
 
-  // 1. Live Joined Users Roster
+  // 1. Live Online & Joined Roster
   const unsubUsers = onSnapshot(
     query(collection(cloudState.db, "users"), orderBy("lastLoginAt", "desc"), limit(100)),
     (snap) => {
       const wrap = $("adminUsersList");
       if (!wrap) return;
+      const users = [];
+      snap.forEach((d) => users.push({ id: d.id, ...d.data() }));
+      cloudState.latestUsers = users;
+
+      // Sort online users to the top!
+      users.sort((a, b) => (isUserOnline(b) ? 1 : 0) - (isUserOnline(a) ? 1 : 0));
+
       wrap.innerHTML = "";
-      let count = 0;
-      snap.forEach((d) => {
-        const u = d.data();
-        count++;
+      let onlineCount = 0;
+      for (const u of users) {
         const isMe = u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        const online = isUserOnline(u);
+        const recent = isRecentlyJoined(u);
+        if (online) onlineCount++;
         const roleCls = isMe ? "pill-ok" : u.role === "Trainer" ? "pill-warn" : "pill";
+        const projPart = u.activeProject ? ` • Project: ${u.activeProject}` : "";
         const row = document.createElement("div");
         row.className = "list-row";
         row.innerHTML = `
           <div class="list-row-main">
-            <div class="list-row-title">${u.name || "Unknown"} <span class="pill ${roleCls}">${isMe ? "Admin" : (u.role || "?")}</span> ${u.blocked ? '<span class="pill pill-err">BLOCKED</span>' : ""}</div>
-            <div class="list-row-sub">${u.email || ""} • ${u.runCount || 1} runs • ${u.os || ""}</div>
+            <div class="list-row-title">
+              <span style="color:${online ? "#22C55E" : "#64748B"}">●</span>
+              ${u.name || "Unknown"}
+              <span class="pill ${roleCls}">${isMe ? "Admin" : (u.role || "?")}</span>
+              ${online ? '<span class="pill pill-ok">ONLINE</span>' : ""}
+              ${recent ? '<span class="pill pill-warn">NEW</span>' : ""}
+              ${u.blocked ? '<span class="pill pill-err">BLOCKED</span>' : ""}
+            </div>
+            <div class="list-row-sub">${u.email || ""} • ${u.runCount || 1} runs${projPart}</div>
           </div>
-          ${isMe ? "" : `<button class="btn btn-xs ${u.blocked ? "btn-primary" : "btn-danger"}" data-uid="${d.id}">${u.blocked ? "Unblock" : "Block"}</button>`}
+          ${isMe ? "" : `<button class="btn btn-xs ${u.blocked ? "btn-primary" : "btn-danger"}" data-uid="${u.id}">${u.blocked ? "Unblock" : "Block"}</button>`}
         `;
         row.querySelector("button")?.addEventListener("click", async () => {
-          await updateDoc(doc(cloudState.db, "users", d.id), { blocked: !u.blocked });
+          await updateDoc(doc(cloudState.db, "users", u.id), { blocked: !u.blocked });
         });
         wrap.appendChild(row);
-      });
-      $("adminUsersCount").textContent = String(count);
+      }
+      if ($("adminUsersCount")) $("adminUsersCount").textContent = `${users.length} total`;
+      if ($("adminOnlineCount")) $("adminOnlineCount").textContent = `${onlineCount} online`;
     }
   );
   cloudState.unsubs.push(unsubUsers);
 
-  // 2. Live Access Log Feed
+  // 2. Live Access & Project-Join Feed
   const unsubLogs = onSnapshot(
-    query(collection(cloudState.db, "access_logs"), orderBy("timestamp", "desc"), limit(40)),
+    query(collection(cloudState.db, "access_logs"), orderBy("timestamp", "desc"), limit(50)),
     (snap) => {
       const wrap = $("adminLogsList");
       if (!wrap) return;
@@ -271,11 +395,17 @@ function startAdminOversight() {
       snap.forEach((d) => {
         const l = d.data();
         const when = l.clientTime ? new Date(l.clientTime).toLocaleString() : "just now";
+        const action =
+          l.event === "joined"
+            ? "Joined (New)"
+            : l.event === "project"
+            ? `Joined Project: ${l.projectName || "?"}`
+            : "Came Online";
         const row = document.createElement("div");
         row.className = "list-row";
         row.innerHTML = `
           <div class="list-row-main">
-            <div class="list-row-title">${l.name} (${l.role}) — ${l.event === "joined" ? "Joined" : "Opened App"}</div>
+            <div class="list-row-title">${l.name} (${l.role}) — ${action}</div>
             <div class="list-row-sub">${l.email} • ${l.os || ""} • ${when}</div>
           </div>
         `;
@@ -285,7 +415,7 @@ function startAdminOversight() {
   );
   cloudState.unsubs.push(unsubLogs);
 
-  // 3. Pending Dev/ Submissions Approval Queue
+  // 3. Pending Dev/ Submissions Queue
   const unsubSubs = onSnapshot(
     query(collection(cloudState.db, "dev_submissions"), orderBy("createdAt", "desc"), limit(40)),
     (snap) => {
@@ -345,11 +475,13 @@ function startAdminOversight() {
   );
   cloudState.unsubs.push(unsubSubs);
 
-  // 4. Load Admin ntfy Settings
+  // 4. Load Admin ntfy Config
   getDoc(doc(cloudState.db, "app_config", "notifications")).then((snap) => {
     if (snap.exists()) {
       const d = snap.data();
       if ($("adminNtfyEnabled")) $("adminNtfyEnabled").checked = !!d.ntfyEnabled;
+      if ($("adminNtfyOnAdmin")) $("adminNtfyOnAdmin").checked = d.alertOnAdmin !== false;
+      if ($("adminNtfyOnProject")) $("adminNtfyOnProject").checked = d.alertOnProject !== false;
       if ($("adminNtfyTopic")) $("adminNtfyTopic").value = d.ntfyTopic || "";
     }
   });
@@ -379,14 +511,48 @@ function bindAdminActions() {
     try {
       await setDoc(doc(cloudState.db, "app_config", "notifications"), {
         ntfyEnabled: !!$("adminNtfyEnabled")?.checked,
+        alertOnAdmin: !!$("adminNtfyOnAdmin")?.checked,
+        alertOnProject: !!$("adminNtfyOnProject")?.checked,
         ntfyServer: "https://ntfy.sh",
         ntfyTopic: ($("adminNtfyTopic")?.value || "").trim(),
         updatedAt: serverTimestamp(),
       });
-      alert("Instant alert settings saved!");
+      alert("ntfy alert settings saved!");
     } catch (err) {
       alert(`Save failed: ${err.message}`);
     }
+  });
+
+  $("btnTestNtfy")?.addEventListener("click", async () => {
+    const topic = ($("adminNtfyTopic")?.value || "").trim();
+    if (!topic) return alert("Enter your private ntfy.sh topic name first!");
+    const ok = await postNtfy(
+      "IO DEV — Test Alert",
+      `Test from ${cloudState.profile?.name || "Admin"} (${cloudState.osInfo}). ntfy alerts are active!`,
+      topic
+    );
+    alert(ok ? `Test push sent to ntfy.sh/${topic}!` : "Could not send test push — check internet & topic name.");
+  });
+
+  $("btnSendOnlineSummary")?.addEventListener("click", async () => {
+    const topic = ($("adminNtfyTopic")?.value || "").trim();
+    if (!topic) return alert("Enter your private ntfy.sh topic name first!");
+    const online = cloudState.latestUsers.filter(isUserOnline);
+    const recent = cloudState.latestUsers.filter(isRecentlyJoined);
+    const lines = [];
+    lines.push(`ONLINE NOW (${online.length}):`);
+    if (!online.length) lines.push("  (None)");
+    for (const u of online) {
+      lines.push(`  • ${u.name} [${u.role}] (${u.email})${u.activeProject ? ` — Project: ${u.activeProject}` : ""}`);
+    }
+    lines.push("");
+    lines.push(`RECENTLY JOINED 24h (${recent.length}):`);
+    if (!recent.length) lines.push("  (None)");
+    for (const u of recent) {
+      lines.push(`  • ${u.name} [${u.role}] (${u.email})`);
+    }
+    const ok = await postNtfy("IO DEV — Online & Recent Roster", lines.join("\n"), topic);
+    alert(ok ? "Online & Recent Summary sent to ntfy!" : "Failed to send summary to ntfy.");
   });
 }
 
@@ -396,10 +562,9 @@ export async function initFirebaseAuthGate() {
   bindAdminActions();
 
   if (!REQUIRE_GOOGLE_AUTH || !isConfigured()) {
-    // Allow fallback message if config not provisioned yet
     if (REQUIRE_GOOGLE_AUTH) {
       lockWorkspace(false);
-      setAuthMessage("Firebase config is not set yet. Ask Admin to complete Firebase setup.", true);
+      setAuthMessage("Firebase config is not set yet. Ask Admin to complete setup.", true);
       return;
     }
     unlockWorkspace();
@@ -439,13 +604,17 @@ export async function initFirebaseAuthGate() {
       role,
       os: cloudState.osInfo,
       blocked: false,
+      online: true,
+      activeProject: "",
       runCount: 1,
       createdAt: serverTimestamp(),
       lastLoginAt: serverTimestamp(),
+      lastSeenAt: serverTimestamp(),
     };
     await setDoc(doc(db, "users", user.uid), profile);
     cloudState.profile = profile;
     updateUserBadge();
+    startPresenceHeartbeat();
     await logUserSessionAndNotify(profile, true);
     await syncOfficialDevFromCloud();
     unlockWorkspace();
@@ -453,6 +622,7 @@ export async function initFirebaseAuthGate() {
 
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
+      stopPresenceHeartbeat();
       lockWorkspace(false);
       setAuthMessage("Internet & Google Account required to access IO Dev Agent.");
       return;
@@ -475,11 +645,14 @@ export async function initFirebaseAuthGate() {
         }
         await updateDoc(uRef, {
           lastLoginAt: serverTimestamp(),
+          lastSeenAt: serverTimestamp(),
+          online: true,
           os: cloudState.osInfo,
           runCount: increment(1),
         });
         cloudState.profile = { ...data, uid: user.uid, email: user.email || data.email };
         updateUserBadge();
+        startPresenceHeartbeat();
         await logUserSessionAndNotify(cloudState.profile, false);
         await syncOfficialDevFromCloud();
         if (cloudState.isAdmin) startAdminOversight();
@@ -492,18 +665,22 @@ export async function initFirebaseAuthGate() {
           role: "Admin",
           os: cloudState.osInfo,
           blocked: false,
+          online: true,
+          activeProject: "",
           runCount: 1,
           createdAt: serverTimestamp(),
           lastLoginAt: serverTimestamp(),
+          lastSeenAt: serverTimestamp(),
         };
         await setDoc(uRef, adminProfile);
         cloudState.profile = adminProfile;
         updateUserBadge();
+        startPresenceHeartbeat();
+        await logUserSessionAndNotify(adminProfile, true);
         await syncOfficialDevFromCloud();
         startAdminOversight();
         unlockWorkspace();
       } else {
-        // First-time Trainer or Student: prompt for Full Name + Position (Trainer / Student)
         if ($("regNameInput")) $("regNameInput").value = user.displayName || "";
         if ($("regEmailDisplay")) $("regEmailDisplay").textContent = user.email || "";
         lockWorkspace(true);
@@ -516,13 +693,13 @@ export async function initFirebaseAuthGate() {
   });
 }
 
-// Expose globally for app.js
 window.IOCloud = {
   state: cloudState,
   init: initFirebaseAuthGate,
   syncDev: syncOfficialDevFromCloud,
   publishOfficialDev: publishSpecToOfficialDev,
   submitForApproval: submitSpecForApproval,
+  notifyProjectJoined,
 };
 
 initFirebaseAuthGate();

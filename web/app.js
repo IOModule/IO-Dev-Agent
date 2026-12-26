@@ -766,9 +766,22 @@ async function syncAllUI() {
   await refreshErcAndCode();
 }
 
-// ---- Spec Inspector / Visual Pin Editor Modal ----
+// ---- Spec Inspector / Visual Pin Editor & Unsaved Preview Modal ----
 let editingSpecObj = null;
 let specEditMode = "visual";
+let specIsUnsavedPreview = false;
+
+async function refreshLivePreviewSvg() {
+  if (!editingSpecObj) return;
+  try {
+    const res = await api("/api/dev/preview-svg", {
+      method: "POST",
+      body: JSON.stringify({ spec: editingSpecObj }),
+    });
+    const uri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(res.svg)}`;
+    $("specPreviewSvg").innerHTML = `<img src="${uri}" alt="${editingSpecObj.name || "Preview"}" />`;
+  } catch {}
+}
 
 function inferCapsForType(pinType, pinName) {
   const n = (pinName || "").trim().toUpperCase();
@@ -818,6 +831,7 @@ function renderVisualPinEditor() {
           p.capabilities = inferCapsForType(p.type, p.name);
         }
         $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+        refreshLivePreviewSvg();
       });
     });
     row.querySelector("button").addEventListener("click", () => {
@@ -825,6 +839,7 @@ function renderVisualPinEditor() {
       editingSpecObj.pins.forEach((pin, i) => { pin.num = i + 1; });
       $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
       renderVisualPinEditor();
+      refreshLivePreviewSvg();
     });
     wrap.appendChild(row);
   });
@@ -836,24 +851,45 @@ function syncVisualEditsIntoSpec() {
   editingSpecObj.short_name = editingSpecObj.name.slice(0, 14);
   editingSpecObj.visual = { ...(editingSpecObj.visual || {}), style: $("edSpecStyle").value };
   $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+  refreshLivePreviewSvg();
 }
 
-async function openSpecModal(devId) {
-  const spec = await ensureSpecLoaded(devId);
-  state.inspectingDevId = devId;
+async function openSpecModal(devId, previewData = null) {
+  let spec;
+  let previewSvg = null;
+  specIsUnsavedPreview = Boolean(previewData && previewData.status === "preview");
+  if (previewData && previewData.spec) {
+    spec = previewData.spec;
+    previewSvg = previewData.svg || null;
+  } else {
+    spec = await ensureSpecLoaded(devId);
+  }
+  state.inspectingDevId = spec.id;
   editingSpecObj = JSON.parse(JSON.stringify(spec));
   specEditMode = "visual";
   $("btnSpecModeVisual").classList.add("active");
   $("btnSpecModeJson").classList.remove("active");
   $("specVisualEditor").classList.remove("hidden");
   $("specJsonEditor").classList.add("hidden");
+  $("specPreviewBadge")?.classList.toggle("hidden", !specIsUnsavedPreview);
 
   const isAdmin = !window.IOCloud || !window.IOCloud.state || !window.IOCloud.state.db || window.IOCloud.state.isAdmin;
-  $("btnDeleteSpec")?.classList.toggle("hidden", !isAdmin);
+  $("btnDeleteSpec")?.classList.toggle("hidden", !isAdmin || specIsUnsavedPreview);
+  if ($("btnSaveSpecJson")) {
+    $("btnSaveSpecJson").textContent = isAdmin
+      ? (specIsUnsavedPreview ? "Approve & Save to Official Dev/" : "Save Changes to Official Dev/")
+      : "Submit Proposal to Admin for Approval";
+  }
 
   $("specModalTitle").textContent = `${spec.name} (${spec.id})`;
-  $("specPreviewSvg").innerHTML = `<img src="/api/dev/${encodeURIComponent(devId)}/svg?t=${Date.now()}" alt="${spec.name}" />`;
+  if (previewSvg) {
+    $("specPreviewSvg").innerHTML = `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(previewSvg)}" alt="${spec.name}" />`;
+  } else {
+    $("specPreviewSvg").innerHTML = `<img src="/api/dev/${encodeURIComponent(spec.id)}/svg?t=${Date.now()}" alt="${spec.name}" />`;
+  }
+  const srcNote = previewData && previewData.source ? `<div><b>Source:</b> ${previewData.source}</div>` : "";
   $("specMeta").innerHTML = `
+    ${srcNote}
     <div><b>Variant:</b> ${spec.variant || "-"}</div>
     <div><b>Voltage:</b> ${spec.operating_voltage || "-"} | <b>Logic:</b> ${spec.logic_level || "-"}</div>
     <div><b>Default Label:</b> ${spec.default_label || "-"} | <b>Pins:</b> ${(spec.pins || []).length}</div>
@@ -972,6 +1008,7 @@ function bindEvents() {
         .map((s) => `<div class="ok">• ${s.name} → ${s.status} (${s.source})</div>`)
         .join("");
       $("agentLog").innerHTML = logHtml;
+      window.IOCloud?.notifyProjectJoined(name);
       showToast(`Project "${name}" ready!`);
     } catch (err) {
       showToast(`Error: ${err.message}`);
@@ -1021,35 +1058,30 @@ function bindEvents() {
     }
   });
 
-  // Dev Library Scout & Search
+  // Dev Library Research & Preview (NEVER auto-saves before user inspects/edits!)
   $("btnScoutNew").addEventListener("click", async () => {
     const query = $("scoutQueryInput").value.trim();
     if (!query) return;
     $("btnScoutNew").disabled = true;
-    $("btnScoutNew").textContent = "Scouting…";
+    $("btnScoutNew").textContent = "Researching…";
     try {
-      const res = await api("/api/dev/scout", { method: "POST", body: JSON.stringify({ query }) });
+      const res = await api("/api/dev/scout", {
+        method: "POST",
+        body: JSON.stringify({ query, save: false }),
+      });
       $("scoutQueryInput").value = "";
-      if (window.IOCloud && window.IOCloud.state && window.IOCloud.state.db) {
-        if (window.IOCloud.state.isAdmin) {
-          await window.IOCloud.publishOfficialDev(res.spec);
-          showToast(`Admin saved & published ${res.spec.name} to shared Dev/!`);
-        } else if (res.status !== "cached") {
-          await window.IOCloud.submitForApproval(res.spec);
-          showToast(`Submitted ${res.spec.name} to Admin for official Dev/ approval!`);
-        } else {
-          showToast(`Loaded ${res.spec.name} from verified Dev/ cache.`);
-        }
+      if (res.status === "cached") {
+        showToast(`Found "${res.spec.name}" already verified in Dev/ (${(res.spec.pins || []).length} pins).`);
+        openSpecModal(res.spec.id);
       } else {
-        showToast(`${res.spec.name}: ${res.status} (${res.source})`);
+        showToast(`Preview ready: ${res.spec.name} (${(res.spec.pins || []).length} pins) — review or edit, then Save!`);
+        openSpecModal(res.spec.id, res);
       }
-      await refreshDevLibrary();
-      openSpecModal(res.spec.id);
     } catch (err) {
-      showToast(`Scout failed: ${err.message}`);
+      showToast(`Research failed: ${err.message}`);
     } finally {
       $("btnScoutNew").disabled = false;
-      $("btnScoutNew").textContent = "Scout & Save";
+      $("btnScoutNew").textContent = "Research & Preview";
     }
   });
   $("libSearchInput").addEventListener("input", refreshDevLibrary);
@@ -1094,6 +1126,7 @@ function bindEvents() {
     });
     $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
     renderVisualPinEditor();
+    refreshLivePreviewSvg();
   });
   $("btnDeleteSpec").addEventListener("click", async () => {
     if (!state.inspectingDevId) return;
@@ -1146,6 +1179,7 @@ function bindEvents() {
     state.project = res.project;
     await syncAllUI();
     fitView();
+    window.IOCloud?.notifyProjectJoined(state.project.project_name);
     showToast(`Loaded "${state.project.project_name}"`);
   });
 

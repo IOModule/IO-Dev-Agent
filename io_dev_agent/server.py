@@ -137,8 +137,17 @@ class _APIHandler(BaseHTTPRequestHandler):
                 res = self.orch.scout.ensure_component(
                     query,
                     force_refresh=bool(body.get("force_refresh", False)),
+                    save=bool(body.get("save", True)),
                 )
                 return self._send_json(res)
+
+            if path == "/api/dev/preview-svg":
+                spec = body.get("spec")
+                if not isinstance(spec, dict):
+                    return self._send_json({"error": "spec object required"}, status=400)
+                from .board_artist import generate_board_svg
+                svg_text, updated = generate_board_svg(self.orch.scout._normalize_spec(spec))
+                return self._send_json({"svg": svg_text, "spec": updated})
 
             if path == "/api/dev/save":
                 spec = body.get("spec")
