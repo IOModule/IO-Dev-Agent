@@ -406,6 +406,15 @@ class PinoutScout:
         elif any(k in q_low for k in ("lora", "rf", "nrf24", "cc1101", "sx1262", "sx1278")):
             category = "rf"
             style = "lora"
+        elif "rgb" in q_low:
+            category = "actuator"
+            style = "rgb"
+            pins = [
+                {"num": 1, "name": "R", "aliases": ["RED"], "side": "bottom", "type": "pwm", "voltage": "3.3V-5V", "capabilities": ["PWM_IN"], "notes": "Red channel (220Ω resistor)"},
+                {"num": 2, "name": "G", "aliases": ["GREEN"], "side": "bottom", "type": "pwm", "voltage": "3.3V-5V", "capabilities": ["PWM_IN"], "notes": "Green channel (220Ω resistor)"},
+                {"num": 3, "name": "B", "aliases": ["BLUE"], "side": "bottom", "type": "pwm", "voltage": "3.3V-5V", "capabilities": ["PWM_IN"], "notes": "Blue channel (220Ω resistor)"},
+                {"num": 4, "name": "-", "aliases": ["GND", "CATHODE"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Common cathode (-) to GND"},
+            ]
         elif any(k in q_low for k in ("relay", "servo", "motor", "led", "buzzer")):
             category = "actuator"
 

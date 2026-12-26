@@ -22,13 +22,13 @@
   <rect x="88.0" y="76" width="10" height="6" rx="1" fill="#0F172A" stroke="#CBD5E1" stroke-width="0.8"/>
   <text x="76.0" y="95" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700">RGB SMD</text>
   <circle cx="24.0" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
-  <circle cx="24.0" cy="121.0" r="2.6" fill="#F97316"/>
+  <circle cx="24.0" cy="121.0" r="2.6" fill="#EF4444"/>
   <text x="24.0" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">R</text>
   <circle cx="58.67" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
-  <circle cx="58.67" cy="121.0" r="2.6" fill="#1F2937"/>
+  <circle cx="58.67" cy="121.0" r="2.6" fill="#22C55E"/>
   <text x="58.7" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">G</text>
   <circle cx="93.33" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
-  <circle cx="93.33" cy="121.0" r="2.6" fill="#F97316"/>
+  <circle cx="93.33" cy="121.0" r="2.6" fill="#3B82F6"/>
   <text x="93.3" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">B</text>
   <circle cx="128.0" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
   <circle cx="128.0" cy="121.0" r="2.6" fill="#1F2937"/>

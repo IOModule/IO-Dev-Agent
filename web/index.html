@@ -291,12 +291,15 @@
     </div>
   </div>
 
-  <!-- Dev Component Inspector / Editor Modal -->
+  <!-- Dev Component Inspector / Visual Pin Editor Modal -->
   <div id="specModal" class="modal hidden">
     <div class="modal-card modal-wide">
       <div class="modal-header">
         <h2 id="specModalTitle">Component Specification</h2>
-        <button class="btn btn-xs" id="btnCloseSpec">✕</button>
+        <div class="row gap-xs">
+          <button id="btnDeleteSpec" class="btn btn-danger btn-xs hidden" title="Delete this component from Dev/">Delete Part</button>
+          <button class="btn btn-xs" id="btnCloseSpec">✕</button>
+        </div>
       </div>
       <div class="modal-body spec-grid">
         <div>
@@ -305,12 +308,50 @@
           <h4 class="mt-sm">Hardware Notes &amp; Trusted Sources</h4>
           <ul id="specNotes" class="spec-notes"></ul>
         </div>
-        <div>
+        <div style="display:flex;flex-direction:column;min-width:0;">
           <div class="row space-between mb-xs">
-            <h4>Pinout Table (Editable JSON Spec)</h4>
+            <div class="row gap-xs">
+              <button id="btnSpecModeVisual" class="btn btn-xs active">Visual Pin Editor</button>
+              <button id="btnSpecModeJson" class="btn btn-xs">Raw JSON</button>
+            </div>
             <button id="btnSaveSpecJson" class="btn btn-primary btn-xs">Save Changes to Dev/</button>
           </div>
-          <textarea id="specJsonEditor" rows="20" class="code-editor"></textarea>
+
+          <!-- Visual Pin Editor -->
+          <div id="specVisualEditor">
+            <div class="grid-2 gap-xs mb-xs">
+              <div>
+                <label class="tiny-lbl">Component Name</label>
+                <input id="edSpecName" type="text" />
+              </div>
+              <div>
+                <label class="tiny-lbl">Drawing Style</label>
+                <select id="edSpecStyle">
+                  <option value="generic">Generic Breakout</option>
+                  <option value="rgb">RGB SMD LED</option>
+                  <option value="esp32_mini">ESP32 Mini / SuperMini</option>
+                  <option value="esp32_devkit">ESP32 DevKit</option>
+                  <option value="arduino_uno">Arduino Uno</option>
+                  <option value="mcu">MCU Dual-Row</option>
+                  <option value="oled">OLED Display</option>
+                  <option value="dht">DHT22 Sensor</option>
+                  <option value="buzzer">Piezo Buzzer</option>
+                  <option value="button">Push Button</option>
+                  <option value="ttl">USB-TTL Adapter</option>
+                  <option value="rf">RF 433 Module</option>
+                  <option value="lora">LoRa Module</option>
+                </select>
+              </div>
+            </div>
+            <div class="row space-between mb-xs">
+              <h4>Pins (<span id="edPinCount">0</span>)</h4>
+              <button id="btnAddPinRow" class="btn btn-accent btn-xs">+ Add Pin</button>
+            </div>
+            <div id="edPinRows" class="pin-editor-rows"></div>
+          </div>
+
+          <!-- Raw JSON Editor -->
+          <textarea id="specJsonEditor" rows="19" class="code-editor hidden"></textarea>
         </div>
       </div>
     </div>

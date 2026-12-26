@@ -766,10 +766,91 @@ async function syncAllUI() {
   await refreshErcAndCode();
 }
 
-// ---- Spec Inspector / Editor Modal ----
+// ---- Spec Inspector / Visual Pin Editor Modal ----
+let editingSpecObj = null;
+let specEditMode = "visual";
+
+function inferCapsForType(pinType, pinName) {
+  const n = (pinName || "").trim().toUpperCase();
+  if (pinType === "gnd" || n === "-" || n === "GND") return ["GND"];
+  if (pinType === "power") return n.includes("5V") ? ["POWER_5V"] : n.includes("3V") || n.includes("3.3") ? ["POWER_3V3"] : ["POWER_IN"];
+  if (pinType === "pwm") return ["PWM_IN"];
+  if (pinType === "i2c") return n.includes("SCL") ? ["I2C_SCL"] : ["I2C_SDA"];
+  if (pinType === "uart") return n.includes("RX") ? ["UART_RX"] : ["UART_TX"];
+  if (pinType === "spi") {
+    if (n.includes("MOSI")) return ["SPI_MOSI"];
+    if (n.includes("MISO")) return ["SPI_MISO"];
+    if (n.includes("SCK") || n.includes("CLK")) return ["SPI_SCK"];
+    return ["SPI_CS"];
+  }
+  return ["GPIO", "DIGITAL_IN"];
+}
+
+function renderVisualPinEditor() {
+  if (!editingSpecObj) return;
+  $("edSpecName").value = editingSpecObj.name || "";
+  $("edSpecStyle").value = (editingSpecObj.visual && editingSpecObj.visual.style) || "generic";
+  const pins = editingSpecObj.pins || [];
+  $("edPinCount").textContent = String(pins.length);
+  const wrap = $("edPinRows");
+  wrap.innerHTML = "";
+  pins.forEach((p, idx) => {
+    const row = document.createElement("div");
+    row.className = "pin-ed-row";
+    row.innerHTML = `
+      <input type="text" value="${p.num ?? idx + 1}" title="Pin #" data-f="num" />
+      <input type="text" value="${p.name || ""}" placeholder="Pin Name (e.g. R, G, B, -)" data-f="name" />
+      <select data-f="side">
+        ${["bottom", "left", "right", "top"].map((s) => `<option value="${s}" ${(p.side || "bottom") === s ? "selected" : ""}>${s}</option>`).join("")}
+      </select>
+      <select data-f="type">
+        ${["pwm", "gnd", "power", "gpio", "signal", "i2c", "spi", "uart", "adc", "reset"].map((t) => `<option value="${t}" ${(p.type || "gpio") === t ? "selected" : ""}>${t}</option>`).join("")}
+      </select>
+      <input type="text" value="${p.voltage || "3.3V-5V"}" placeholder="Voltage" data-f="voltage" />
+      <button class="btn btn-xs btn-danger" title="Delete Pin">✕</button>
+    `;
+    row.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("change", () => {
+        const field = el.dataset.f;
+        if (field === "num") p.num = parseInt(el.value, 10) || idx + 1;
+        else p[field] = el.value.trim();
+        if (field === "type" || field === "name") {
+          p.capabilities = inferCapsForType(p.type, p.name);
+        }
+        $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+      });
+    });
+    row.querySelector("button").addEventListener("click", () => {
+      editingSpecObj.pins.splice(idx, 1);
+      editingSpecObj.pins.forEach((pin, i) => { pin.num = i + 1; });
+      $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+      renderVisualPinEditor();
+    });
+    wrap.appendChild(row);
+  });
+}
+
+function syncVisualEditsIntoSpec() {
+  if (!editingSpecObj) return;
+  editingSpecObj.name = $("edSpecName").value.trim() || editingSpecObj.name;
+  editingSpecObj.short_name = editingSpecObj.name.slice(0, 14);
+  editingSpecObj.visual = { ...(editingSpecObj.visual || {}), style: $("edSpecStyle").value };
+  $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+}
+
 async function openSpecModal(devId) {
   const spec = await ensureSpecLoaded(devId);
   state.inspectingDevId = devId;
+  editingSpecObj = JSON.parse(JSON.stringify(spec));
+  specEditMode = "visual";
+  $("btnSpecModeVisual").classList.add("active");
+  $("btnSpecModeJson").classList.remove("active");
+  $("specVisualEditor").classList.remove("hidden");
+  $("specJsonEditor").classList.add("hidden");
+
+  const isAdmin = !window.IOCloud || !window.IOCloud.state || !window.IOCloud.state.db || window.IOCloud.state.isAdmin;
+  $("btnDeleteSpec")?.classList.toggle("hidden", !isAdmin);
+
   $("specModalTitle").textContent = `${spec.name} (${spec.id})`;
   $("specPreviewSvg").innerHTML = `<img src="/api/dev/${encodeURIComponent(devId)}/svg?t=${Date.now()}" alt="${spec.name}" />`;
   $("specMeta").innerHTML = `
@@ -789,7 +870,8 @@ async function openSpecModal(devId) {
     li.innerHTML = `Source: <a href="${s.url}" target="_blank" rel="noopener">${s.name || s.url}</a>`;
     notesEl.appendChild(li);
   }
-  $("specJsonEditor").value = JSON.stringify(spec, null, 2);
+  $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+  renderVisualPinEditor();
   $("specModal").classList.remove("hidden");
 }
 
@@ -973,10 +1055,59 @@ function bindEvents() {
   $("libSearchInput").addEventListener("input", refreshDevLibrary);
   $("libCategoryFilter").addEventListener("change", refreshDevLibrary);
 
-  // Spec Modal
+  // Spec Modal (Visual Pin Editor + Raw JSON + Delete)
   $("btnCloseSpec").addEventListener("click", () => $("specModal").classList.add("hidden"));
+  $("btnSpecModeVisual").addEventListener("click", () => {
+    try {
+      editingSpecObj = JSON.parse($("specJsonEditor").value);
+    } catch {}
+    specEditMode = "visual";
+    $("btnSpecModeVisual").classList.add("active");
+    $("btnSpecModeJson").classList.remove("active");
+    $("specVisualEditor").classList.remove("hidden");
+    $("specJsonEditor").classList.add("hidden");
+    renderVisualPinEditor();
+  });
+  $("btnSpecModeJson").addEventListener("click", () => {
+    syncVisualEditsIntoSpec();
+    specEditMode = "json";
+    $("btnSpecModeJson").classList.add("active");
+    $("btnSpecModeVisual").classList.remove("active");
+    $("specVisualEditor").classList.add("hidden");
+    $("specJsonEditor").classList.remove("hidden");
+  });
+  $("edSpecName").addEventListener("change", syncVisualEditsIntoSpec);
+  $("edSpecStyle").addEventListener("change", syncVisualEditsIntoSpec);
+  $("btnAddPinRow").addEventListener("click", () => {
+    if (!editingSpecObj) return;
+    editingSpecObj.pins = editingSpecObj.pins || [];
+    const nextNum = editingSpecObj.pins.length + 1;
+    editingSpecObj.pins.push({
+      num: nextNum,
+      name: `PIN${nextNum}`,
+      aliases: [],
+      side: "bottom",
+      type: "gpio",
+      voltage: "3.3V-5V",
+      capabilities: ["GPIO"],
+      notes: "",
+    });
+    $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
+    renderVisualPinEditor();
+  });
+  $("btnDeleteSpec").addEventListener("click", async () => {
+    if (!state.inspectingDevId) return;
+    if (!confirm(`Delete "${state.inspectingDevId}" from Dev/ library?`)) return;
+    await api(`/api/dev/${encodeURIComponent(state.inspectingDevId)}`, { method: "DELETE" });
+    delete state.specCache[state.inspectingDevId];
+    delete state.svgCache[state.inspectingDevId];
+    $("specModal").classList.add("hidden");
+    await refreshDevLibrary();
+    showToast(`Deleted ${state.inspectingDevId} from Dev/`);
+  });
   $("btnSaveSpecJson").addEventListener("click", async () => {
     try {
+      if (specEditMode === "visual") syncVisualEditsIntoSpec();
       const parsed = JSON.parse($("specJsonEditor").value);
       if (window.IOCloud && window.IOCloud.state && window.IOCloud.state.db && !window.IOCloud.state.isAdmin) {
         await window.IOCloud.submitForApproval(parsed);

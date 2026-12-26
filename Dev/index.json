@@ -1,7 +1,64 @@
 {
-  "updated_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-26T23:16:12+00:00",
   "count": 11,
   "components": {
+    "active-buzzer": {
+      "id": "active-buzzer",
+      "name": "Piezo Buzzer (2-Pin)",
+      "variant": "5V/3.3V Active/Passive Piezo",
+      "category": "actuator",
+      "default_label": "Bzr",
+      "aliases": [
+        "buzzer",
+        "bzr",
+        "piezo",
+        "piezo buzzer",
+        "active buzzer",
+        "passive buzzer"
+      ],
+      "operating_voltage": "3.3V–5V",
+      "logic_level": "3.3V-5V",
+      "pin_count": 2,
+      "verified": true,
+      "updated_at": "2026-12-26T23:16:12+00:00"
+    },
+    "arduino-uno-r3": {
+      "id": "arduino-uno-r3",
+      "name": "Arduino Uno R3",
+      "variant": "ATmega328P DIP (5V)",
+      "category": "mcu",
+      "default_label": "UNO",
+      "aliases": [
+        "arduino uno",
+        "uno",
+        "uno r3",
+        "atmega328p"
+      ],
+      "operating_voltage": "5V (7–12V VIN)",
+      "logic_level": "5V",
+      "pin_count": 24,
+      "verified": true,
+      "updated_at": "2026-12-26T23:16:12+00:00"
+    },
+    "dht22": {
+      "id": "dht22",
+      "name": "DHT22 Temperature & Humidity Sensor",
+      "variant": "AM2302 4-pin Bare Sensor",
+      "category": "sensor",
+      "default_label": "DHT22",
+      "aliases": [
+        "dht22",
+        "am2302",
+        "dht-22",
+        "temp sensor",
+        "humidity sensor"
+      ],
+      "operating_voltage": "3.3V–5V",
+      "logic_level": "3.3V-5V",
+      "pin_count": 4,
+      "verified": true,
+      "updated_at": "2026-12-26T23:16:12+00:00"
+    },
     "esp32-c3-supermini": {
       "id": "esp32-c3-supermini",
       "name": "ESP32-C3 SuperMini",
@@ -19,7 +76,7 @@
       "logic_level": "3.3V",
       "pin_count": 16,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
     },
     "esp32-s3-devkitc1": {
       "id": "esp32-s3-devkitc1",
@@ -39,105 +96,27 @@
       "logic_level": "3.3V",
       "pin_count": 28,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
     },
-    "arduino-uno-r3": {
-      "id": "arduino-uno-r3",
-      "name": "Arduino Uno R3",
-      "variant": "ATmega328P DIP (5V)",
-      "category": "mcu",
-      "default_label": "UNO",
+    "lora-ra02-sx1278": {
+      "id": "lora-ra02-sx1278",
+      "name": "LoRa Ra-02 SX1278 (433 MHz)",
+      "variant": "Ai-Thinker Ra-02 SPI Module",
+      "category": "rf",
+      "default_label": "LoRa",
       "aliases": [
-        "arduino uno",
-        "uno",
-        "uno r3",
-        "atmega328p"
+        "lora",
+        "sx1278",
+        "ra-02",
+        "ra02",
+        "lora 433",
+        "lora module"
       ],
-      "operating_voltage": "5V (7–12V VIN)",
-      "logic_level": "5V",
-      "pin_count": 24,
-      "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
-    },
-    "usb-ttl-ft232": {
-      "id": "usb-ttl-ft232",
-      "name": "USB-to-TTL Serial Adapter",
-      "variant": "FT232RL / CP2102 6-pin",
-      "category": "interface",
-      "default_label": "TTL",
-      "aliases": [
-        "ttl",
-        "usb ttl",
-        "usb-ttl",
-        "ftdi",
-        "ft232",
-        "cp2102",
-        "uart adapter"
-      ],
-      "operating_voltage": "3.3V / 5V selectable",
+      "operating_voltage": "3.3V ONLY",
       "logic_level": "3.3V",
-      "pin_count": 6,
+      "pin_count": 8,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
-    },
-    "dht22": {
-      "id": "dht22",
-      "name": "DHT22 Temperature & Humidity Sensor",
-      "variant": "AM2302 4-pin Bare Sensor",
-      "category": "sensor",
-      "default_label": "DHT22",
-      "aliases": [
-        "dht22",
-        "am2302",
-        "dht-22",
-        "temp sensor",
-        "humidity sensor"
-      ],
-      "operating_voltage": "3.3V–5V",
-      "logic_level": "3.3V-5V",
-      "pin_count": 4,
-      "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
-    },
-    "active-buzzer": {
-      "id": "active-buzzer",
-      "name": "Piezo Buzzer (2-Pin)",
-      "variant": "5V/3.3V Active/Passive Piezo",
-      "category": "actuator",
-      "default_label": "Bzr",
-      "aliases": [
-        "buzzer",
-        "bzr",
-        "piezo",
-        "piezo buzzer",
-        "active buzzer",
-        "passive buzzer"
-      ],
-      "operating_voltage": "3.3V–5V",
-      "logic_level": "3.3V-5V",
-      "pin_count": 2,
-      "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
-    },
-    "rgb-led-smd": {
-      "id": "rgb-led-smd",
-      "name": "RGB SMD 5050 LED Module",
-      "variant": "4-pin Common Cathode (R, G, B, -)",
-      "category": "actuator",
-      "default_label": "RGB",
-      "aliases": [
-        "rgb",
-        "rgb smd",
-        "rgb led",
-        "rgb_smd",
-        "ky-009",
-        "5050 rgb"
-      ],
-      "operating_voltage": "3.3V–5V",
-      "logic_level": "3.3V-5V",
-      "pin_count": 4,
-      "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
     },
     "oled-ssd1306-i2c": {
       "id": "oled-ssd1306-i2c",
@@ -157,7 +136,7 @@
       "logic_level": "3.3V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
     },
     "push-button-module": {
       "id": "push-button-module",
@@ -179,7 +158,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
     },
     "rf433-tx-fs1000a": {
       "id": "rf433-tx-fs1000a",
@@ -199,27 +178,48 @@
       "logic_level": "3.3V-5V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
     },
-    "lora-ra02-sx1278": {
-      "id": "lora-ra02-sx1278",
-      "name": "LoRa Ra-02 SX1278 (433 MHz)",
-      "variant": "Ai-Thinker Ra-02 SPI Module",
-      "category": "rf",
-      "default_label": "LoRa",
+    "rgb-led-smd": {
+      "id": "rgb-led-smd",
+      "name": "RGB SMD 5050 LED Module",
+      "variant": "4-pin Common Cathode (R, G, B, -)",
+      "category": "actuator",
+      "default_label": "RGB",
       "aliases": [
-        "lora",
-        "sx1278",
-        "ra-02",
-        "ra02",
-        "lora 433",
-        "lora module"
+        "rgb",
+        "rgb smd",
+        "rgb led",
+        "rgb_smd",
+        "ky-009",
+        "5050 rgb"
       ],
-      "operating_voltage": "3.3V ONLY",
-      "logic_level": "3.3V",
-      "pin_count": 8,
+      "operating_voltage": "3.3V–5V",
+      "logic_level": "3.3V-5V",
+      "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-26T21:31:07+00:00"
+      "updated_at": "2026-12-26T23:16:12+00:00"
+    },
+    "usb-ttl-ft232": {
+      "id": "usb-ttl-ft232",
+      "name": "USB-to-TTL Serial Adapter",
+      "variant": "FT232RL / CP2102 6-pin",
+      "category": "interface",
+      "default_label": "TTL",
+      "aliases": [
+        "ttl",
+        "usb ttl",
+        "usb-ttl",
+        "ftdi",
+        "ft232",
+        "cp2102",
+        "uart adapter"
+      ],
+      "operating_voltage": "3.3V / 5V selectable",
+      "logic_level": "3.3V",
+      "pin_count": 6,
+      "verified": true,
+      "updated_at": "2026-12-26T23:16:12+00:00"
     }
   }
 }

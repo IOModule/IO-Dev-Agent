@@ -29,11 +29,17 @@ PIN_TYPE_COLORS: dict[str, str] = {
 
 def _pin_color(pin: dict[str, Any]) -> str:
     ptype = (pin.get("type") or "gpio").lower()
-    name = (pin.get("name") or "").upper()
+    name = (pin.get("name") or "").strip().upper()
     if ptype == "power" or any(k in name for k in ("3V3", "3.3V", "5V", "VCC", "VIN", "VBUS")):
         return PIN_TYPE_COLORS["power"]
-    if ptype == "gnd" or name in ("GND", "-", "VSS", "G"):
+    if ptype == "gnd" or name in ("GND", "-", "VSS"):
         return PIN_TYPE_COLORS["gnd"]
+    if name == "R":
+        return "#EF4444"
+    if name == "G":
+        return "#22C55E"
+    if name == "B":
+        return "#3B82F6"
     return PIN_TYPE_COLORS.get(ptype, "#F59E0B")
 
 

@@ -78,12 +78,39 @@ class DevLibrary:
                 if cand and normalize_token(cand) == q_norm:
                     return self.get(cid)
 
-        # 3. Token-subset match (e.g. "esp32 c3" matches "esp32-c3-supermini" if unique or best score)
-        q_tokens = [t for t in re_split_tokens(q_raw) if t]
-        if not q_tokens:
+        # 2b. Verified alias contained inside a longer descriptive prompt
+        # e.g. "RGB SMD 4 pins common -" -> matches alias "rgb smd" on rgb-led-smd!
+        # e.g. "DHT22 temp humidity module" -> matches alias "dht22" on dht22!
+        filler = {
+            "module", "board", "sensor", "pin", "pins", "inch", "common",
+            "cathode", "anode", "negative", "positive", "with", "for", "the", "a", "an",
+            "led", "temp", "humidity", "display", "screen", "switch",
+        }
+        q_raw_tokens = re_split_tokens(q_raw)
+        q_core_tokens = [t for t in q_raw_tokens if t not in filler] or q_raw_tokens
+
+        alias_hits: list[tuple[int, int, str]] = []
+        for cid, meta in comps.items():
+            is_verified = 1 if meta.get("verified") else 0
+            for al in [meta.get("name", ""), cid] + list(meta.get("aliases", [])):
+                al_tokens = re_split_tokens(al)
+                if not al_tokens:
+                    continue
+                # Avoid tiny 1-2 char aliases matching accidentally inside unrelated phrases
+                if len(al_tokens) == 1 and len(al_tokens[0]) <= 2:
+                    continue
+                if all(t in q_raw_tokens for t in al_tokens):
+                    alias_hits.append((is_verified, len(al_tokens), cid))
+
+        if alias_hits:
+            alias_hits.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            return self.get(alias_hits[0][2])
+
+        # 3. Core token-subset match (ignoring descriptive filler words)
+        if not q_core_tokens:
             return None
 
-        scored: list[tuple[float, str]] = []
+        scored: list[tuple[int, float, str]] = []
         for cid, meta in comps.items():
             haystack_parts = [cid, meta.get("name", ""), meta.get("variant", "")]
             haystack_parts.extend(meta.get("aliases", []))
@@ -92,20 +119,18 @@ class DevLibrary:
                 haystack_tokens.update(re_split_tokens(part))
             haystack_norm = normalize_token(" ".join(haystack_parts))
 
-            # All query tokens must appear either as token or substring in normalized haystack
             matched = sum(
-                1 for t in q_tokens if t in haystack_tokens or t in haystack_norm
+                1 for t in q_core_tokens if t in haystack_tokens or t in haystack_norm
             )
-            if matched == len(q_tokens):
-                # Prefer tighter matches (fewer extra tokens)
+            if matched == len(q_core_tokens):
                 score = matched / max(1, len(haystack_tokens)) + (
                     0.5 if q_norm in haystack_norm else 0.0
                 )
-                scored.append((score, cid))
+                scored.append((1 if meta.get("verified") else 0, score, cid))
 
         if scored:
-            scored.sort(key=lambda x: x[0], reverse=True)
-            return self.get(scored[0][1])
+            scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            return self.get(scored[0][2])
 
         return None
 
@@ -218,10 +243,11 @@ class DevLibrary:
                     return p
 
         # 3. Normalized name/alias match (e.g. 3.3V vs 3V3)
+        # Note: Do NOT map single-letter 'G' to GND here because RGB LEDs use 'G' for Green!
         vol_aliases = {
             "33v": {"3v3", "33v", "vcc33", "3v"},
             "3v3": {"3v3", "33v", "vcc33", "3v"},
-            "gnd": {"gnd", "ground", "g", "vss"},
+            "gnd": {"gnd", "ground", "vss"},
             "vcc": {"vcc", "vdd", "vin", "v"},
         }
         equiv = vol_aliases.get(q_norm, {q_norm})

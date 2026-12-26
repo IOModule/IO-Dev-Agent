@@ -247,6 +247,15 @@ input[type="color"] {
 .spec-notes { margin: 0; padding-left: 16px; font-size: 11px; color: #CBD5E1; line-height: 1.45; }
 .spec-notes a { color: #38BDF8; }
 .code-editor { font-family: var(--mono); font-size: 11px; line-height: 1.4; }
+.pin-editor-rows {
+  display: flex; flex-direction: column; gap: 5px; max-height: 310px; overflow-y: auto;
+  padding-right: 2px;
+}
+.pin-ed-row {
+  display: grid; grid-template-columns: 38px 1fr 84px 86px 76px 28px; gap: 5px; align-items: center;
+  background: #141A24; border: 1px solid #273244; border-radius: 6px; padding: 5px 6px;
+}
+.pin-ed-row input, .pin-ed-row select { padding: 4px 5px; font-size: 11px; }
 
 .toast {
   position: fixed; bottom: 18px; right: 18px; background: #1E293B; color: #F8FAFC;
