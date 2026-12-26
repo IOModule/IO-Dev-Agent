@@ -160,6 +160,35 @@ class _PageCanvas:
         return ("\n".join(self.ops) + "\n").encode("latin-1", errors="replace")
 
 
+def _draw_io_dev_logo(c: _PageCanvas, x: float, y: float, size: float = 30.0) -> None:
+    """Draw a crisp vector 'IO DEV' microchip/PCB emblem inside the PDF header."""
+    # Gold IC pins protruding left & right
+    pin_len = size * 0.14
+    pin_h = max(1.6, size * 0.085)
+    for frac in (0.24, 0.50, 0.76):
+        py = y + size * frac - pin_h / 2.0
+        c.rect(x, py, pin_len, pin_h, fill="#FBBF24")
+        c.rect(x + size - pin_len, py, pin_len, pin_h, fill="#FBBF24")
+
+    # Outer cyan/blue chip package body
+    bx = x + pin_len * 0.75
+    bw = size - pin_len * 1.5
+    c.rect(bx, y + 1.0, bw, size - 2.0, fill="#1E3A8A", stroke="#38BDF8", line_w=1.1)
+
+    # Inner dark silicon core
+    pad = size * 0.11
+    c.rect(bx + pad, y + 1.0 + pad, bw - pad * 2, size - 2.0 - pad * 2, fill="#0B1220", stroke="#60A5FA", line_w=0.6)
+
+    # Bold "IO" monogram + cyan "DEV" sub-badge
+    cx = x + size / 2.0
+    c.text(cx, y + size * 0.50, "IO", size=size * 0.36, color="#FFFFFF", font="F2", align="center")
+    c.rect(bx + pad + 1.5, y + size * 0.59, bw - (pad + 1.5) * 2, size * 0.22, fill="#0284C7")
+    c.text(cx, y + size * 0.76, "DEV", size=size * 0.18, color="#FFFFFF", font="F2", align="center")
+
+    # Tiny green status LED dot at top-right corner of chip
+    c.circle(bx + bw - pad - 2.0, y + 1.0 + pad + 2.0, max(1.1, size * 0.045), fill="#22C55E")
+
+
 def _build_pdf_document(page_streams: list[bytes]) -> bytes:
     objects: list[bytes] = []
 
@@ -363,19 +392,21 @@ def _render_diagram_page(project: dict[str, Any], lib: DevLibrary, erc: dict[str
     comps = project.get("components", [])
     wires = project.get("wires", [])
 
-    # White page + top header banner
+    # White page + top header banner with crisp vector IO DEV logo
     c.rect(0, 0, PAGE_W, PAGE_H, fill="#FFFFFF")
-    c.rect(24, 16, PAGE_W - 48, 42, fill="#0F172A")
-    c.text(38, 35, proj_name, size=15.5, color="#FFFFFF", font="F2")
-    c.text(38, 49, f"IO Dev Agent  |  Student Wiring Diagram (Clean Schematic View)  |  {today}", size=8.2, color="#94A3B8", font="F1")
+    c.rect(24, 16, PAGE_W - 48, 44, fill="#0F172A")
+    _draw_io_dev_logo(c, 34, 22, size=32.0)
+    c.text(76, 36, proj_name, size=15.5, color="#FFFFFF", font="F2")
+    author_part = f"  |  By {project['author']}" if project.get("author") else ""
+    c.text(76, 51, f"IO DEV  |  Wiring Schematic Diagram{author_part}  |  {today}", size=8.2, color="#94A3B8", font="F1")
 
     erc_err = erc["counts"]["errors"]
     erc_warn = erc["counts"]["warnings"]
     badge_bg = "#16A34A" if erc_err == 0 and erc_warn == 0 else ("#DC2626" if erc_err > 0 else "#D97706")
     badge_txt = "ERC PASS" if erc_err == 0 and erc_warn == 0 else f"ERC: {erc_err}E / {erc_warn}W"
-    c.rect(PAGE_W - 144, 26, 108, 22, fill=badge_bg)
-    c.text(PAGE_W - 90, 40, badge_txt, size=8.8, color="#FFFFFF", font="F2", align="center")
-    c.text(PAGE_W - 156, 40, f"{len(comps)} parts  *  {len(wires)} connections", size=8.3, color="#E2E8F0", font="F1", align="right")
+    c.rect(PAGE_W - 144, 27, 108, 22, fill=badge_bg)
+    c.text(PAGE_W - 90, 41, badge_txt, size=8.8, color="#FFFFFF", font="F2", align="center")
+    c.text(PAGE_W - 156, 41, f"{len(comps)} parts  *  {len(wires)} connections", size=8.3, color="#E2E8F0", font="F1", align="right")
 
     # Classify wires into power/GND flags vs routed signal wires (keep original 1-based wire index!)
     comp_specs: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
@@ -409,8 +440,8 @@ def _render_diagram_page(project: dict[str, Any], lib: DevLibrary, erc: dict[str
 
     # Optional clean Shared Power/GND explanation bar at top of diagram frame
     banner_h = 22.0 if rail_pins else 0.0
-    frame_x, frame_y = 24.0, 66.0
-    frame_w, frame_h = PAGE_W - 48.0, PAGE_H - 104.0
+    frame_x, frame_y = 24.0, 68.0
+    frame_w, frame_h = PAGE_W - 48.0, PAGE_H - 106.0
     c.rect(frame_x, frame_y, frame_w, frame_h, fill="#FFFFFF", stroke="#CBD5E1", line_w=1.0)
 
     if rail_pins:
@@ -700,12 +731,13 @@ def _render_worksheet_page(
     proj_name = project.get("project_name", "Untitled Project")
     c.rect(0, 0, PAGE_W, PAGE_H, fill="#FFFFFF")
 
-    c.rect(24, 16, PAGE_W - 48, 34, fill="#0F172A")
-    c.text(36, 37, f"{proj_name}  -  Student Wiring Checklist, BOM & Safety Notes", size=12.5, color="#FFFFFF", font="F2")
+    c.rect(24, 16, PAGE_W - 48, 38, fill="#0F172A")
+    _draw_io_dev_logo(c, 32, 22, size=26.0)
+    c.text(66, 39, f"{proj_name}  -  Wiring Checklist, BOM & Technical Notes", size=12.5, color="#FFFFFF", font="F2")
 
     # Left column: Numbered Pin-to-Pin Wiring Checklist Table
     left_x, left_w = 24.0, 470.0
-    y = 66.0
+    y = 68.0
     c.text(left_x, y, "1. Pin-to-Pin Wiring Checklist (Numbers match Page 1 diagram)", size=10.2, color="#0F172A", font="F2")
     y += 8
 
@@ -756,7 +788,7 @@ def _render_worksheet_page(
         ry += 15
 
     ry += 12
-    c.text(rx, ry, "3. Electrical Safety Checks & Teaching Notes", size=10.2, color="#0F172A", font="F2")
+    c.text(rx, ry, "3. Electrical Safety Checks & Hardware Notes", size=10.2, color="#0F172A", font="F2")
     ry += 8
     issues = erc.get("issues", [])
     if not issues:
@@ -786,6 +818,6 @@ def _render_worksheet_page(
             cy_line += 9.8
 
     c.line(24, PAGE_H - 34, PAGE_W - 24, PAGE_H - 34, "#CBD5E1", 0.8)
-    c.text(24, PAGE_H - 20, "IO Dev Agent by nelhorr  |  Verify physical silkscreen before powering on!", size=7.5, color="#64748B")
-    c.text(PAGE_W - 24, PAGE_H - 20, "Page 2  |  Student Lab Worksheet", size=7.5, color="#64748B", align="right")
+    c.text(24, PAGE_H - 20, "IO DEV by nelhorr  |  Verify physical silkscreen before powering on!", size=7.5, color="#64748B")
+    c.text(PAGE_W - 24, PAGE_H - 20, "Page 2  |  Wiring Checklist & Technical Sheet", size=7.5, color="#64748B", align="right")
     return c.stream_bytes()

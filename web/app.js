@@ -796,6 +796,10 @@ async function openSpecModal(devId) {
 // ---- Export Actions ----
 async function exportLandscapePdf() {
   state.project.project_name = $("projectNameInput").value.trim() || "Untitled Project";
+  if (window.IOCloud && window.IOCloud.state && window.IOCloud.state.profile) {
+    const p = window.IOCloud.state.profile;
+    state.project.author = `${p.name} (${window.IOCloud.state.isAdmin ? "Admin" : p.role})`;
+  }
   showToast("Generating A4 Landscape PDF…");
   const res = await fetch("/api/export/pdf", {
     method: "POST",
