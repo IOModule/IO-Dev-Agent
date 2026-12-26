@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 132" width="152" height="132">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#171f2e" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="144" height="124" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="8" y="8" width="136" height="116" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="54.0" y="24" width="44" height="44" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="76.0" cy="46" r="15" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="70.0" cy="43" r="4.5" fill="#EF4444"/>
+  <circle cx="82.0" cy="43" r="4.5" fill="#22C55E"/>
+  <circle cx="76.0" cy="53" r="4.5" fill="#3B82F6"/>
+  <rect x="54.0" y="76" width="10" height="6" rx="1" fill="#0F172A" stroke="#CBD5E1" stroke-width="0.8"/>
+  <rect x="71.0" y="76" width="10" height="6" rx="1" fill="#0F172A" stroke="#CBD5E1" stroke-width="0.8"/>
+  <rect x="88.0" y="76" width="10" height="6" rx="1" fill="#0F172A" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="76.0" y="95" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="9" font-weight="700">RGB SMD</text>
+  <circle cx="24.0" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="24.0" cy="121.0" r="2.6" fill="#F97316"/>
+  <text x="24.0" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">R</text>
+  <circle cx="58.67" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="58.67" cy="121.0" r="2.6" fill="#1F2937"/>
+  <text x="58.7" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">G</text>
+  <circle cx="93.33" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="93.33" cy="121.0" r="2.6" fill="#F97316"/>
+  <text x="93.3" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">B</text>
+  <circle cx="128.0" cy="121.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="128.0" cy="121.0" r="2.6" fill="#1F2937"/>
+  <text x="128.0" y="112.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">-</text>
+</svg>

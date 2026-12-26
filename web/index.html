@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IO Dev Agent — Electronics Wiring &amp; Dev Library Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">IO</span>
+      <div>
+        <div class="brand-title">IO Dev Agent Studio</div>
+        <div class="brand-sub">Multi-Agent Dev Library &amp; Student Wiring Mapper</div>
+      </div>
+    </div>
+
+    <div class="project-bar">
+      <label class="inline-lbl" for="projectNameInput">Project:</label>
+      <input id="projectNameInput" type="text" class="project-name-input" placeholder="Enter Project Name..." value="ESP32 Student Lab" />
+      <select id="projectSelect" class="select-sm" title="Load Saved Project">
+        <option value="">Load Project…</option>
+      </select>
+      <button id="btnNewWizard" class="btn btn-accent">+ New Project</button>
+      <button id="btnSaveProject" class="btn">Save</button>
+    </div>
+
+    <div class="export-bar">
+      <div id="userAccountBadge" class="user-badge hidden"></div>
+      <button id="btnExportPdf" class="btn btn-primary" title="Download crisp A4 Landscape PDF">Export Landscape PDF</button>
+      <button id="btnPrintPdf" class="btn" title="Print / Save Vector PDF via Browser">Print</button>
+      <button id="btnExportSvg" class="btn" title="Download SVG">SVG</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="agent">Agent</button>
+        <button class="tab" data-tab="library">Dev <span id="libCountBadge" class="pill">0</span></button>
+        <button class="tab" data-tab="wiring">Wiring <span id="wireCountBadge" class="pill">0</span></button>
+        <button class="tab" data-tab="safety">Safety <span id="ercCountBadge" class="pill pill-ok">OK</span></button>
+        <button class="tab hidden" id="tabBtnAdmin" data-tab="admin">Admin <span id="adminPendingBadge" class="pill pill-ok">0</span></button>
+      </nav>
+
+      <!-- TAB 1: AGENT & PROJECT -->
+      <section class="tab-panel active" id="panel-agent">
+        <div class="card">
+          <h3>Add Devices (Cache-First Dev Library)</h3>
+          <p class="hint">Type devices &amp; short labels — e.g. <code>esp32 c3 as C3, dht22 as TEMP, buzzer as Bzr, oled as OLED</code>. Cached parts load instantly; new parts are researched, drawn, and saved in <b>Dev/</b> permanently.</p>
+          <textarea id="agentCompPrompt" rows="3" placeholder="esp32 c3 as C3&#10;oled as OLED&#10;dht22 as TEMP&#10;buzzer as Bzr"></textarea>
+          <div class="row gap-sm mt-xs">
+            <button id="btnAgentAddComps" class="btn btn-primary flex-1">Build / Add to Project</button>
+            <button id="btnAutoWireQuick" class="btn btn-accent" title="Automatically suggest safe pin mapping">Auto-Wire</button>
+          </div>
+          <div id="agentLog" class="mini-log"></div>
+        </div>
+
+        <div class="card">
+          <h3>Student Options (Toggle Anytime)</h3>
+          <label class="toggle-row"><input type="checkbox" id="optErc" checked /> Electrical Safety Checks (ERC)</label>
+          <label class="toggle-row"><input type="checkbox" id="optCleanRails" checked /> Clean Power/GND Flags (No Spaghetti Rails)</label>
+          <label class="toggle-row"><input type="checkbox" id="optAutoSuggest" checked /> Enable Auto-Suggest Wiring Explanations</label>
+          <label class="toggle-row"><input type="checkbox" id="optPdfWorksheet" checked /> Landscape PDF Page 2: Checklist, BOM &amp; Notes</label>
+          <label class="toggle-row"><input type="checkbox" id="optPdfCode" checked /> Include Arduino Pin Definitions in PDF</label>
+        </div>
+
+        <div class="card flex-col-grow">
+          <div class="row space-between">
+            <h3>Project Components</h3>
+            <button id="btnArrange" class="btn btn-xs">Auto-Arrange</button>
+          </div>
+          <div id="projectCompList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DEV LIBRARY -->
+      <section class="tab-panel" id="panel-library">
+        <div class="card">
+          <h3>Research &amp; Save New Component to Dev/</h3>
+          <div class="row gap-sm">
+            <input id="scoutQueryInput" type="text" class="flex-1" placeholder="e.g. BME280, HC-SR04, Raspberry Pi Pico..." />
+            <button id="btnScoutNew" class="btn btn-primary">Scout &amp; Save</button>
+          </div>
+          <p class="hint mt-xs">Checks <b>Dev/</b> first. If new, searches trusted sources, draws a lightweight SVG board, and caches it forever.</p>
+        </div>
+
+        <div class="card flex-col-grow">
+          <div class="row gap-sm mb-xs">
+            <input id="libSearchInput" type="text" class="flex-1" placeholder="Filter Dev library..." />
+            <select id="libCategoryFilter" class="select-sm">
+              <option value="all">All</option>
+              <option value="mcu">MCU</option>
+              <option value="sensor">Sensor</option>
+              <option value="display">Display</option>
+              <option value="actuator">Actuator</option>
+              <option value="rf">RF / LoRa</option>
+              <option value="interface">Interface</option>
+              <option value="power">Power</option>
+            </select>
+          </div>
+          <div id="devLibList" class="lib-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: WIRING -->
+      <section class="tab-panel" id="panel-wiring">
+        <div class="card">
+          <div class="row space-between">
+            <h3>Quick Text Wiring</h3>
+            <button id="btnAutoWire" class="btn btn-accent btn-xs">Auto-Suggest Wiring</button>
+          </div>
+          <p class="hint">Format: <code>C3 RX to TTL TX</code> or <code>C3 GPIO4 -&gt; DHT22 DATA [10kΩ pull-up]</code></p>
+          <textarea id="quickWireText" rows="3" placeholder="C3 RX to TTL TX&#10;C3 TX to TTL RX&#10;C3 GND to TTL GND"></textarea>
+          <button id="btnParseWires" class="btn btn-primary full-w mt-xs">Map Text Wires</button>
+          <div id="wireFeedback" class="mini-log"></div>
+        </div>
+
+        <div class="card">
+          <h3>Manual Pin-to-Pin Wire</h3>
+          <div class="grid-2 gap-xs">
+            <div>
+              <label class="tiny-lbl">From Device</label>
+              <select id="selFromComp"></select>
+            </div>
+            <div>
+              <label class="tiny-lbl">From Pin</label>
+              <select id="selFromPin"></select>
+            </div>
+            <div>
+              <label class="tiny-lbl">To Device</label>
+              <select id="selToComp"></select>
+            </div>
+            <div>
+              <label class="tiny-lbl">To Pin</label>
+              <select id="selToPin"></select>
+            </div>
+          </div>
+          <div class="row gap-xs mt-xs">
+            <input id="wireNoteInput" type="text" class="flex-1" placeholder="Inline note (e.g. 220Ω, TX→RX)" />
+            <input id="wireColorInput" type="color" value="#2563EB" title="Signal color (Power=Red, GND=Black auto)" />
+            <button id="btnAddWire" class="btn btn-primary">+ Wire</button>
+          </div>
+        </div>
+
+        <div class="card flex-col-grow">
+          <div class="row space-between">
+            <h3>Mapped Wires</h3>
+            <button id="btnClearWires" class="btn btn-danger btn-xs">Clear All</button>
+          </div>
+          <div id="wireList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SAFETY (ERC) & STARTER CODE -->
+      <section class="tab-panel" id="panel-safety">
+        <div class="card">
+          <div class="row space-between">
+            <h3>Electrical Rules Check (ERC)</h3>
+            <button id="btnRunErc" class="btn btn-xs">Re-Check</button>
+          </div>
+          <div id="ercList" class="erc-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>BOM &amp; Required Passives</h3>
+          <div id="bomList" class="bom-list"></div>
+        </div>
+
+        <div class="card flex-col-grow">
+          <div class="row space-between mb-xs">
+            <h3>Starter Pin Code</h3>
+            <div class="row gap-xs">
+              <button class="btn btn-xs code-tab active" data-lang="arduino">Arduino C++</button>
+              <button class="btn btn-xs code-tab" data-lang="micropython">MicroPython</button>
+              <button id="btnCopyCode" class="btn btn-xs btn-accent">Copy</button>
+            </div>
+          </div>
+          <pre id="codePreview" class="code-box"></pre>
+        </div>
+      </section>
+
+      <!-- TAB 5: ADMIN OVERSIGHT (VISIBLE ONLY TO ADMIN) -->
+      <section class="tab-panel" id="panel-admin">
+        <div class="card">
+          <div class="row space-between">
+            <h3>Official Shared Dev/ Control</h3>
+            <button id="btnAdminSyncAllUp" class="btn btn-primary btn-xs">Push All Local Dev/ → Cloud</button>
+          </div>
+          <p class="hint">Only your Admin Google Account can publish or approve official Dev/ components. Trainers &amp; Students sync automatically on startup.</p>
+          <h4 class="mt-xs">Pending Dev/ Approvals</h4>
+          <div id="adminSubmissionsList" class="item-list" style="max-height:140px"></div>
+        </div>
+
+        <div class="card">
+          <h3>Instant Access Alerts (ntfy Push)</h3>
+          <label class="toggle-row"><input type="checkbox" id="adminNtfyEnabled" /> Notify me whenever a Trainer or Student runs the app</label>
+          <div class="row gap-xs mt-xs">
+            <input id="adminNtfyTopic" type="text" class="flex-1" placeholder="Private ntfy.sh topic name..." />
+            <button id="btnSaveNtfyCfg" class="btn btn-accent btn-xs">Save Alert</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row space-between">
+            <h3>Joined Trainers &amp; Students <span id="adminUsersCount" class="pill">0</span></h3>
+          </div>
+          <div id="adminUsersList" class="item-list" style="max-height:150px"></div>
+        </div>
+
+        <div class="card flex-col-grow">
+          <h3>Live Access Log (Every Run)</h3>
+          <div id="adminLogsList" class="item-list"></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Interactive Canvas Area -->
+    <main class="canvas-stage">
+      <div class="canvas-toolbar">
+        <div class="row gap-xs">
+          <button id="btnBgDark" class="btn btn-xs active">Dark Canvas</button>
+          <button id="btnBgLight" class="btn btn-xs">White (Print)</button>
+          <span class="sep">|</span>
+          <button id="btnZoomOut" class="btn btn-xs">−</button>
+          <span id="zoomReadout" class="zoom-txt">100%</span>
+          <button id="btnZoomIn" class="btn btn-xs">+</button>
+          <button id="btnFitView" class="btn btn-xs">Fit View</button>
+          <span class="sep">|</span>
+          <button id="btnUndo" class="btn btn-xs" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+          <button id="btnRedo" class="btn btn-xs" title="Redo (Cmd/Ctrl+Shift+Z)">Redo</button>
+        </div>
+        <div class="canvas-tip" id="canvasStatus">
+          Drag boards to arrange • Click two pins to wire • Drag diamond handle on any wire to route
+        </div>
+      </div>
+
+      <div id="canvasWrap" class="canvas-wrap theme-dark">
+        <svg id="wiringSvg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <defs>
+            <pattern id="gridPatternDark" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="12" cy="12" r="1" fill="#2A3342" />
+            </pattern>
+            <pattern id="gridPatternLight" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="12" cy="12" r="1" fill="#CBD5E1" />
+            </pattern>
+          </defs>
+          <rect id="canvasBgRect" x="-4000" y="-4000" width="10000" height="10000" fill="url(#gridPatternDark)" />
+          <g id="viewport">
+            <g id="layerComponents"></g>
+            <g id="layerWires"></g>
+            <g id="layerOverlay"></g>
+          </g>
+        </svg>
+        <div id="pinTooltip" class="pin-tooltip hidden"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New Project Wizard Modal -->
+  <div id="wizardModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Start New Electronics Project</h2>
+        <button class="btn btn-xs" id="btnCloseWizard">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-lbl">1. Project Name</label>
+        <input id="wizProjectName" type="text" placeholder="e.g. Smart Weather Station with LoRa" />
+
+        <label class="field-lbl mt-sm">2. Components &amp; Short Labels (one per line or comma-separated)</label>
+        <p class="hint">Known components load immediately from <b>Dev/</b>. Unknown components are researched, drawn, and permanently added to <b>Dev/</b>.</p>
+        <textarea id="wizComponents" rows="4" placeholder="esp32 c3 as C3&#10;oled as OLED&#10;dht22 as DHT22&#10;buzzer as Bzr&#10;rgb smd as RGB"></textarea>
+
+        <label class="field-lbl mt-sm">3. Optional Pin Mapping (or tick Auto-Suggest below)</label>
+        <textarea id="wizWires" rows="3" placeholder="Optional: e.g. C3 RX to TTL TX&#10;C3 TX to TTL RX"></textarea>
+
+        <label class="toggle-row mt-sm">
+          <input type="checkbox" id="wizAutoSuggest" checked />
+          Auto-suggest safe conflict-free wiring with student explanations
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btnCancelWizard">Cancel</button>
+        <button class="btn btn-primary" id="btnCreateFromWizard">Build Project Map</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dev Component Inspector / Editor Modal -->
+  <div id="specModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="specModalTitle">Component Specification</h2>
+        <button class="btn btn-xs" id="btnCloseSpec">✕</button>
+      </div>
+      <div class="modal-body spec-grid">
+        <div>
+          <div id="specPreviewSvg" class="spec-svg-box"></div>
+          <div id="specMeta" class="spec-meta"></div>
+          <h4 class="mt-sm">Hardware Notes &amp; Trusted Sources</h4>
+          <ul id="specNotes" class="spec-notes"></ul>
+        </div>
+        <div>
+          <div class="row space-between mb-xs">
+            <h4>Pinout Table (Editable JSON Spec)</h4>
+            <button id="btnSaveSpecJson" class="btn btn-primary btn-xs">Save Changes to Dev/</button>
+          </div>
+          <textarea id="specJsonEditor" rows="20" class="code-editor"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Google Account Sign-In Gate -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-logo">IO</div>
+      <h2>IO Dev Agent Studio</h2>
+      <p class="auth-sub">Sign in with your Google Account (internet required) to access the verified shared <b>Dev/</b> library and electronics wiring studio.</p>
+
+      <div id="authSignInStep">
+        <button id="btnGoogleSignIn" class="btn-google">
+          <span class="g-dot">G</span> Continue with Google Account
+        </button>
+      </div>
+
+      <div id="authRoleStep" class="hidden">
+        <div class="auth-email-pill" id="regEmailDisplay"></div>
+        <label class="field-lbl mt-sm">Your Full Name</label>
+        <input id="regNameInput" type="text" placeholder="Enter your full name" />
+        <label class="field-lbl mt-sm">Your Position</label>
+        <select id="regRoleSelect">
+          <option value="Trainer">Trainer / Colleague</option>
+          <option value="Student">Student</option>
+        </select>
+        <button id="btnCompleteRole" class="btn btn-primary full-w mt-sm">Enter IO Dev Agent</button>
+      </div>
+
+      <div id="authStatusMsg" class="auth-status">Checking Google Account session…</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="/firebase-auth-sync.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

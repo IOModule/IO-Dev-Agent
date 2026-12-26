@@ -1,0 +1,211 @@
+{
+  "id": "lora-ra02-sx1278",
+  "name": "LoRa Ra-02 SX1278 (433 MHz)",
+  "short_name": "LoRa SX1278",
+  "variant": "Ai-Thinker Ra-02 SPI Module",
+  "category": "rf",
+  "default_label": "LoRa",
+  "aliases": [
+    "lora",
+    "sx1278",
+    "ra-02",
+    "ra02",
+    "lora 433",
+    "lora module"
+  ],
+  "operating_voltage": "3.3V ONLY",
+  "logic_level": "3.3V",
+  "max_pin_current_ma": 120,
+  "verified": true,
+  "visual": {
+    "style": "lora",
+    "pcb_color": "#064E3B",
+    "subtitle": "SX1278 433"
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "3V3",
+      "aliases": [
+        "VCC",
+        "3.3V"
+      ],
+      "side": "left",
+      "type": "power",
+      "voltage": "3.3V",
+      "capabilities": [
+        "POWER_3V3"
+      ],
+      "notes": "3.3V ONLY (max 3.7V! 5V will destroy the chip)",
+      "svg_x": 11.0,
+      "svg_y": 38.0,
+      "nx": 0.0629,
+      "ny": 0.2235
+    },
+    {
+      "num": 2,
+      "name": "GND",
+      "aliases": [
+        "G"
+      ],
+      "side": "left",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Ground",
+      "svg_x": 11.0,
+      "svg_y": 73.33,
+      "nx": 0.0629,
+      "ny": 0.4314
+    },
+    {
+      "num": 3,
+      "name": "RST",
+      "aliases": [
+        "RESET"
+      ],
+      "side": "left",
+      "type": "reset",
+      "voltage": "3.3V",
+      "capabilities": [
+        "DIGITAL_IN"
+      ],
+      "notes": "Active-LOW reset to any free GPIO",
+      "svg_x": 11.0,
+      "svg_y": 108.67,
+      "nx": 0.0629,
+      "ny": 0.6392
+    },
+    {
+      "num": 4,
+      "name": "DIO0",
+      "aliases": [
+        "IRQ",
+        "G0"
+      ],
+      "side": "left",
+      "type": "signal",
+      "voltage": "3.3V",
+      "capabilities": [
+        "DIGITAL_OUT",
+        "INT"
+      ],
+      "notes": "Packet TX/RX interrupt pin to any free GPIO",
+      "svg_x": 11.0,
+      "svg_y": 144.0,
+      "nx": 0.0629,
+      "ny": 0.8471
+    },
+    {
+      "num": 5,
+      "name": "NSS",
+      "aliases": [
+        "CS",
+        "SS"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "SPI_CS"
+      ],
+      "notes": "SPI Chip Select",
+      "svg_x": 164.0,
+      "svg_y": 38.0,
+      "nx": 0.9371,
+      "ny": 0.2235
+    },
+    {
+      "num": 6,
+      "name": "MOSI",
+      "aliases": [
+        "SDI"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "SPI_MOSI"
+      ],
+      "notes": "SPI MOSI",
+      "svg_x": 164.0,
+      "svg_y": 73.33,
+      "nx": 0.9371,
+      "ny": 0.4314
+    },
+    {
+      "num": 7,
+      "name": "MISO",
+      "aliases": [
+        "SDO"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "SPI_MISO"
+      ],
+      "notes": "SPI MISO",
+      "svg_x": 164.0,
+      "svg_y": 108.67,
+      "nx": 0.9371,
+      "ny": 0.6392
+    },
+    {
+      "num": 8,
+      "name": "SCK",
+      "aliases": [
+        "SCLK"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "SPI_SCK"
+      ],
+      "notes": "SPI Clock",
+      "svg_x": 164.0,
+      "svg_y": 144.0,
+      "nx": 0.9371,
+      "ny": 0.8471
+    }
+  ],
+  "notes": [
+    "STRICTLY 3.3V power AND 3.3V logic! Never power from 5V and never connect directly to 5V Arduino pins without a level shifter.",
+    "NEVER transmit without an antenna attached to the IPEX/ANT connector — it can damage the RF power amplifier!",
+    "TX bursts draw up to ~120 mA; add a 10uF–100uF decoupling capacitor across 3V3 and GND."
+  ],
+  "recommended_passives": [
+    {
+      "type": "capacitor",
+      "value": "10µF–100µF",
+      "qty": 1,
+      "purpose": "Decoupling across LoRa 3.3V and GND for TX current spikes"
+    },
+    {
+      "type": "antenna",
+      "value": "433 MHz IPEX/SMA",
+      "qty": 1,
+      "purpose": "MANDATORY before transmitting"
+    }
+  ],
+  "trusted_sources": [
+    {
+      "name": "Ai-Thinker Ra-02 Specification",
+      "url": "https://docs.ai-thinker.com/en/lora"
+    },
+    {
+      "name": "Semtech SX1278 Datasheet",
+      "url": "https://www.semtech.com/products/wireless-rf/lora-connect/sx1278"
+    }
+  ],
+  "canvas_size": {
+    "width": 175,
+    "height": 170
+  },
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-26T21:31:07+00:00",
+  "drawing_file": "drawing.svg"
+}

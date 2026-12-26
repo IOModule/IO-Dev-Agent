@@ -1,0 +1,18 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "IO Dev Agent",
+        "supportEmail": "nasser.el.horr@gmail.com",
+        "authorizedRedirectUris": [
+          "https://nelhorr-private.firebaseapp.com/__/auth/handler",
+          "http://localhost:8765"
+        ]
+      }
+    }
+  }
+}

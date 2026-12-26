@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0",
+  "project_name": "Smart LoRa Weather Node",
+  "slug": "smart-lora-weather-node",
+  "author": "",
+  "notes": "",
+  "options": {
+    "enable_erc": true,
+    "enable_auto_suggest": true,
+    "pdf_include_worksheet": true,
+    "pdf_include_code": true,
+    "pdf_clean_power_rails": true,
+    "show_pin_numbers": true,
+    "show_wire_notes": true
+  },
+  "components": [
+    {
+      "label": "S3",
+      "dev_id": "esp32-s3-devkitc1",
+      "x": 466,
+      "y": 197,
+      "rotation": 0,
+      "width": 210,
+      "height": 318
+    },
+    {
+      "label": "OLED",
+      "dev_id": "oled-ssd1306-i2c",
+      "x": 60,
+      "y": 157,
+      "rotation": 0,
+      "width": 176,
+      "height": 150
+    },
+    {
+      "label": "DHT22",
+      "dev_id": "dht22",
+      "x": 906,
+      "y": 60,
+      "rotation": 0,
+      "width": 140,
+      "height": 165
+    },
+    {
+      "label": "LoRa",
+      "dev_id": "lora-ra02-sx1278",
+      "x": 61,
+      "y": 385,
+      "rotation": 0,
+      "width": 175,
+      "height": 170
+    },
+    {
+      "label": "BTN",
+      "dev_id": "push-button-module",
+      "x": 906,
+      "y": 303,
+      "rotation": 0,
+      "width": 136,
+      "height": 132
+    },
+    {
+      "label": "Bzr",
+      "dev_id": "active-buzzer",
+      "x": 906,
+      "y": 513,
+      "rotation": 0,
+      "width": 136,
+      "height": 140
+    }
+  ],
+  "wires": [
+    {
+      "id": "w_ad8e4c24",
+      "from_c": "S3",
+      "from_p": "GND",
+      "to_c": "OLED",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_740e3e80",
+      "from_c": "S3",
+      "from_p": "3V3",
+      "to_c": "OLED",
+      "to_p": "VCC",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_86cc3861",
+      "from_c": "S3",
+      "from_p": "GPIO9",
+      "to_c": "OLED",
+      "to_p": "SCL",
+      "color": "#D97706",
+      "note": "I2C SCL",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_cdc71548",
+      "from_c": "S3",
+      "from_p": "GPIO8",
+      "to_c": "OLED",
+      "to_p": "SDA",
+      "color": "#2563EB",
+      "note": "I2C SDA",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_771b7f74",
+      "from_c": "S3",
+      "from_p": "3V3",
+      "to_c": "DHT22",
+      "to_p": "VCC",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_c5f6f8da",
+      "from_c": "S3",
+      "from_p": "GND",
+      "to_c": "DHT22",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_6fddfa0d",
+      "from_c": "S3",
+      "from_p": "GPIO1",
+      "to_c": "DHT22",
+      "to_p": "DATA",
+      "color": "#CA8A04",
+      "note": "10kΩ pull-up",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_95973c21",
+      "from_c": "S3",
+      "from_p": "3V3",
+      "to_c": "LoRa",
+      "to_p": "3V3",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_c028af5e",
+      "from_c": "S3",
+      "from_p": "GND",
+      "to_c": "LoRa",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_1a095b59",
+      "from_c": "S3",
+      "from_p": "GPIO11",
+      "to_c": "LoRa",
+      "to_p": "MOSI",
+      "color": "#0284C7",
+      "note": "SPI MOSI",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_b016eb07",
+      "from_c": "S3",
+      "from_p": "GPIO13",
+      "to_c": "LoRa",
+      "to_p": "MISO",
+      "color": "#16A34A",
+      "note": "SPI MISO",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_07485b69",
+      "from_c": "S3",
+      "from_p": "GPIO12",
+      "to_c": "LoRa",
+      "to_p": "SCK",
+      "color": "#9333EA",
+      "note": "SPI SCK",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_bca14ba4",
+      "from_c": "S3",
+      "from_p": "GPIO10",
+      "to_c": "LoRa",
+      "to_p": "NSS",
+      "color": "#EA580C",
+      "note": "SPI CS",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_ebb0b7c3",
+      "from_c": "S3",
+      "from_p": "GPIO4",
+      "to_c": "LoRa",
+      "to_p": "RST",
+      "color": "#EA580C",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_7e6c95d9",
+      "from_c": "S3",
+      "from_p": "GPIO5",
+      "to_c": "LoRa",
+      "to_p": "DIO0",
+      "color": "#CA8A04",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_549610ff",
+      "from_c": "S3",
+      "from_p": "3V3",
+      "to_c": "BTN",
+      "to_p": "VCC",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_06e6f078",
+      "from_c": "S3",
+      "from_p": "GND",
+      "to_c": "BTN",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_9c360d67",
+      "from_c": "S3",
+      "from_p": "GPIO2",
+      "to_c": "BTN",
+      "to_p": "OUT",
+      "color": "#CA8A04",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_6096063c",
+      "from_c": "S3",
+      "from_p": "GND",
+      "to_c": "Bzr",
+      "to_p": "-",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_813ce807",
+      "from_c": "S3",
+      "from_p": "GPIO42",
+      "to_c": "Bzr",
+      "to_p": "+",
+      "color": "#2563EB",
+      "note": "PWM",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    }
+  ]
+}

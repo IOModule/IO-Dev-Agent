@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 168" width="188" height="168">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#991B1B" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#771515" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="180" height="160" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="8" y="8" width="172" height="152" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="4" y="66.0" width="24" height="36" rx="3" fill="url(#metalGrad)" stroke="#475569" stroke-width="1.2"/>
+  <text x="16" y="87.0" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="7.5" font-weight="700">USB</text>
+  <rect x="70.0" y="62.0" width="42" height="44" rx="3" fill="#111827" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="91.0" y="82.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="8.5" font-weight="700">USB-TTL</text>
+  <text x="91.0" y="94.0" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="7">3.3V/5V</text>
+  <circle cx="82.0" cy="116.0" r="3" fill="#38BDF8"/>
+  <circle cx="100.0" cy="116.0" r="3" fill="#22C55E"/>
+  <circle cx="177.0" cy="28.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="177.0" cy="28.0" r="2.6" fill="#EAB308"/>
+  <text x="169.0" y="31.0" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">DTR</text>
+  <circle cx="177.0" cy="50.8" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="177.0" cy="50.8" r="2.6" fill="#0EA5E9"/>
+  <text x="169.0" y="53.8" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">RX</text>
+  <circle cx="177.0" cy="73.6" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="177.0" cy="73.6" r="2.6" fill="#0EA5E9"/>
+  <text x="169.0" y="76.6" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">TX</text>
+  <circle cx="177.0" cy="96.4" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="177.0" cy="96.4" r="2.6" fill="#EF4444"/>
+  <text x="169.0" y="99.4" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">VCC</text>
+  <circle cx="177.0" cy="119.2" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="177.0" cy="119.2" r="2.6" fill="#EAB308"/>
+  <text x="169.0" y="122.2" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">CTS</text>
+  <circle cx="177.0" cy="142.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="177.0" cy="142.0" r="2.6" fill="#1F2937"/>
+  <text x="169.0" y="145.0" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">GND</text>
+</svg>

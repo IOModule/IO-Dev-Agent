@@ -1,0 +1,108 @@
+{
+  "id": "push-button-module",
+  "name": "Push Button / Trigger Switch Module",
+  "short_name": "Push Button",
+  "variant": "3-pin Module (VCC, GND, OUT)",
+  "category": "sensor",
+  "default_label": "BTN",
+  "aliases": [
+    "push button",
+    "puch button",
+    "button",
+    "trigger button",
+    "trigger",
+    "tactile switch",
+    "btn",
+    "ky-004"
+  ],
+  "operating_voltage": "3.3V–5V",
+  "logic_level": "3.3V-5V",
+  "max_pin_current_ma": 1,
+  "verified": true,
+  "visual": {
+    "style": "button",
+    "pcb_color": "#334155",
+    "subtitle": "Tactile"
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "VCC",
+      "aliases": [
+        "3V3",
+        "5V",
+        "+"
+      ],
+      "side": "bottom",
+      "type": "power",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "notes": "Match MCU logic voltage (3.3V for ESP32)",
+      "svg_x": 24.0,
+      "svg_y": 121.0,
+      "nx": 0.1765,
+      "ny": 0.9167
+    },
+    {
+      "num": 2,
+      "name": "OUT",
+      "aliases": [
+        "SIG",
+        "S",
+        "IO",
+        "I/O",
+        "DATA"
+      ],
+      "side": "bottom",
+      "type": "signal",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "notes": "Button signal to MCU digital input GPIO",
+      "svg_x": 68.0,
+      "svg_y": 121.0,
+      "nx": 0.5,
+      "ny": 0.9167
+    },
+    {
+      "num": 3,
+      "name": "GND",
+      "aliases": [
+        "G",
+        "-"
+      ],
+      "side": "bottom",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Ground",
+      "svg_x": 112.0,
+      "svg_y": 121.0,
+      "nx": 0.8235,
+      "ny": 0.9167
+    }
+  ],
+  "notes": [
+    "For bare 2-pin/4-pin tactile switches without a breakout PCB, wire one side to GND and the other to a GPIO configured as INPUT_PULLUP (no external resistor needed).",
+    "Add software debounce (20–50 ms) in code."
+  ],
+  "recommended_passives": [],
+  "trusted_sources": [
+    {
+      "name": "Arduino Button Input Pullup Reference",
+      "url": "https://docs.arduino.cc/tutorials/generic/digital-input-pullup/"
+    }
+  ],
+  "canvas_size": {
+    "width": 136,
+    "height": 132
+  },
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-26T21:31:07+00:00",
+  "drawing_file": "drawing.svg"
+}

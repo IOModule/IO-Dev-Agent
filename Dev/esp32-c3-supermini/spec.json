@@ -1,0 +1,391 @@
+{
+  "id": "esp32-c3-supermini",
+  "name": "ESP32-C3 SuperMini",
+  "short_name": "ESP32-C3",
+  "variant": "SuperMini (16-pin)",
+  "category": "mcu",
+  "default_label": "C3",
+  "aliases": [
+    "esp32 c3",
+    "esp32-c3",
+    "c3 supermini",
+    "c3",
+    "esp32c3"
+  ],
+  "operating_voltage": "3.3V (5V via USB or 5V pin)",
+  "logic_level": "3.3V",
+  "max_pin_current_ma": 20,
+  "verified": true,
+  "visual": {
+    "style": "esp32_mini",
+    "pcb_color": "#1D3557",
+    "subtitle": "SuperMini",
+    "has_antenna": true
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "GPIO5",
+      "aliases": [
+        "A5",
+        "5",
+        "MISO"
+      ],
+      "side": "left",
+      "type": "gpio",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "SPI_MISO"
+      ],
+      "notes": "ADC2_CH0; safe general I/O",
+      "svg_x": 11.0,
+      "svg_y": 38.0,
+      "nx": 0.0629,
+      "ny": 0.1776
+    },
+    {
+      "num": 2,
+      "name": "GPIO6",
+      "aliases": [
+        "6",
+        "MOSI"
+      ],
+      "side": "left",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_MOSI"
+      ],
+      "notes": "Hardware SPI MOSI",
+      "svg_x": 11.0,
+      "svg_y": 59.43,
+      "nx": 0.0629,
+      "ny": 0.2777
+    },
+    {
+      "num": 3,
+      "name": "GPIO7",
+      "aliases": [
+        "7",
+        "SS",
+        "CS"
+      ],
+      "side": "left",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_CS"
+      ],
+      "notes": "Hardware SPI CS/SS",
+      "svg_x": 11.0,
+      "svg_y": 80.86,
+      "nx": 0.0629,
+      "ny": 0.3778
+    },
+    {
+      "num": 4,
+      "name": "GPIO8",
+      "aliases": [
+        "8",
+        "SDA",
+        "LED"
+      ],
+      "side": "left",
+      "type": "i2c",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "I2C_SDA"
+      ],
+      "strapping": true,
+      "notes": "Default I2C SDA & onboard blue LED (active LOW); strapping pin (must not be held LOW at boot with GPIO9 LOW)",
+      "svg_x": 11.0,
+      "svg_y": 102.29,
+      "nx": 0.0629,
+      "ny": 0.478
+    },
+    {
+      "num": 5,
+      "name": "GPIO9",
+      "aliases": [
+        "9",
+        "SCL",
+        "BOOT"
+      ],
+      "side": "left",
+      "type": "i2c",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "I2C_SCL"
+      ],
+      "strapping": true,
+      "notes": "Default I2C SCL & BOOT button; strapping pin (LOW enters download mode)",
+      "svg_x": 11.0,
+      "svg_y": 123.71,
+      "nx": 0.0629,
+      "ny": 0.5781
+    },
+    {
+      "num": 6,
+      "name": "GPIO10",
+      "aliases": [
+        "10"
+      ],
+      "side": "left",
+      "type": "gpio",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "notes": "Clean general-purpose GPIO",
+      "svg_x": 11.0,
+      "svg_y": 145.14,
+      "nx": 0.0629,
+      "ny": 0.6782
+    },
+    {
+      "num": 7,
+      "name": "GPIO20",
+      "aliases": [
+        "20",
+        "RX",
+        "RX0",
+        "U0RXD"
+      ],
+      "side": "left",
+      "type": "uart",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "UART_RX"
+      ],
+      "notes": "Default UART0 RX",
+      "svg_x": 11.0,
+      "svg_y": 166.57,
+      "nx": 0.0629,
+      "ny": 0.7784
+    },
+    {
+      "num": 8,
+      "name": "GPIO21",
+      "aliases": [
+        "21",
+        "TX",
+        "TX0",
+        "U0TXD"
+      ],
+      "side": "left",
+      "type": "uart",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "UART_TX"
+      ],
+      "notes": "Default UART0 TX",
+      "svg_x": 11.0,
+      "svg_y": 188.0,
+      "nx": 0.0629,
+      "ny": 0.8785
+    },
+    {
+      "num": 9,
+      "name": "5V",
+      "aliases": [
+        "VBUS",
+        "VIN"
+      ],
+      "side": "right",
+      "type": "power",
+      "voltage": "5V",
+      "capabilities": [
+        "POWER_5V"
+      ],
+      "notes": "5V USB bus power input/output",
+      "svg_x": 164.0,
+      "svg_y": 38.0,
+      "nx": 0.9371,
+      "ny": 0.1776
+    },
+    {
+      "num": 10,
+      "name": "GND",
+      "aliases": [
+        "G",
+        "GROUND"
+      ],
+      "side": "right",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Common ground",
+      "svg_x": 164.0,
+      "svg_y": 59.43,
+      "nx": 0.9371,
+      "ny": 0.2777
+    },
+    {
+      "num": 11,
+      "name": "3V3",
+      "aliases": [
+        "3.3V",
+        "VCC"
+      ],
+      "side": "right",
+      "type": "power",
+      "voltage": "3.3V",
+      "capabilities": [
+        "POWER_3V3"
+      ],
+      "notes": "3.3V regulated output (max ~500mA total)",
+      "svg_x": 164.0,
+      "svg_y": 80.86,
+      "nx": 0.9371,
+      "ny": 0.3778
+    },
+    {
+      "num": 12,
+      "name": "GPIO4",
+      "aliases": [
+        "A4",
+        "4",
+        "SCK",
+        "SCLK"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "SPI_SCK"
+      ],
+      "notes": "Hardware SPI SCK / ADC1_CH4",
+      "svg_x": 164.0,
+      "svg_y": 102.29,
+      "nx": 0.9371,
+      "ny": 0.478
+    },
+    {
+      "num": 13,
+      "name": "GPIO3",
+      "aliases": [
+        "A3",
+        "3"
+      ],
+      "side": "right",
+      "type": "adc",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "notes": "ADC1_CH3; clean GPIO",
+      "svg_x": 164.0,
+      "svg_y": 123.71,
+      "nx": 0.9371,
+      "ny": 0.5781
+    },
+    {
+      "num": 14,
+      "name": "GPIO2",
+      "aliases": [
+        "A2",
+        "2"
+      ],
+      "side": "right",
+      "type": "adc",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "strapping": true,
+      "notes": "Strapping pin (keep floating or HIGH at boot)",
+      "svg_x": 164.0,
+      "svg_y": 145.14,
+      "nx": 0.9371,
+      "ny": 0.6782
+    },
+    {
+      "num": 15,
+      "name": "GPIO1",
+      "aliases": [
+        "A1",
+        "1"
+      ],
+      "side": "right",
+      "type": "adc",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "notes": "ADC1_CH1; clean GPIO",
+      "svg_x": 164.0,
+      "svg_y": 166.57,
+      "nx": 0.9371,
+      "ny": 0.7784
+    },
+    {
+      "num": 16,
+      "name": "GPIO0",
+      "aliases": [
+        "A0",
+        "0"
+      ],
+      "side": "right",
+      "type": "adc",
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "notes": "ADC1_CH0; clean GPIO",
+      "svg_x": 164.0,
+      "svg_y": 188.0,
+      "nx": 0.9371,
+      "ny": 0.8785
+    }
+  ],
+  "notes": [
+    "All GPIOs are strictly 3.3V logic — never feed 5V directly into a GPIO without a level shifter or voltage divider.",
+    "Strapping pins: GPIO2, GPIO8, GPIO9 affect boot mode — avoid heavy pull-downs on GPIO2/GPIO8/GPIO9.",
+    "Default hardware I2C: SDA=GPIO8, SCL=GPIO9. Default SPI: SCK=GPIO4, MISO=GPIO5, MOSI=GPIO6, CS=GPIO7. Default UART0: RX=GPIO20, TX=GPIO21."
+  ],
+  "recommended_passives": [],
+  "trusted_sources": [
+    {
+      "name": "Espressif ESP32-C3 Datasheet",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
+    },
+    {
+      "name": "Random Nerd Tutorials — ESP32-C3 Pinout",
+      "url": "https://randomnerdtutorials.com/esp32-c3-super-mini-pinout/"
+    }
+  ],
+  "canvas_size": {
+    "width": 175,
+    "height": 214
+  },
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-26T21:31:07+00:00",
+  "drawing_file": "drawing.svg"
+}

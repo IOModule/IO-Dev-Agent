@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 136" width="156" height="136">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15803D" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#10632f" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="148" height="128" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="8" y="8" width="140" height="120" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="70.0" y="4" width="16" height="14" rx="2" fill="#F59E0B" stroke="#78350F" stroke-width="1.1"/>
+  <circle cx="78.0" cy="11" r="3" fill="#78350F"/>
+  <rect x="37.4" y="37.4" width="81.1" height="65.3" rx="4" fill="url(#metalGrad)" stroke="#475569" stroke-width="1.4"/>
+  <text x="78.0" y="66.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">RF 433 TX</text>
+  <text x="78.0" y="80.0" text-anchor="middle" fill="#334155" font-family="monospace" font-size="8" font-weight="700">433 MHz TX</text>
+  <circle cx="24.0" cy="125.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="24.0" cy="125.0" r="2.6" fill="#EAB308"/>
+  <text x="24.0" y="116.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">DATA</text>
+  <circle cx="78.0" cy="125.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="78.0" cy="125.0" r="2.6" fill="#EF4444"/>
+  <text x="78.0" y="116.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">VCC</text>
+  <circle cx="132.0" cy="125.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="132.0" cy="125.0" r="2.6" fill="#1F2937"/>
+  <text x="132.0" y="116.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">GND</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 140" width="136" height="140">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1F2937" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#181f2a" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="128" height="132" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="8" y="8" width="120" height="124" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="68.0" cy="60.0" r="36" fill="#111827" stroke="#64748B" stroke-width="2"/>
+  <circle cx="68.0" cy="60.0" r="28" fill="none" stroke="#334155" stroke-width="1.2"/>
+  <circle cx="68.0" cy="60.0" r="8" fill="#020617" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="50.0" y="48.0" fill="#EF4444" font-family="sans-serif" font-size="13" font-weight="700">+</text>
+  <text x="68.0" y="104.0" text-anchor="middle" fill="#E2E8F0" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">Buzzer</text>
+  <circle cx="24.0" cy="129.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="24.0" cy="129.0" r="2.6" fill="#EAB308"/>
+  <text x="24.0" y="120.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">+</text>
+  <circle cx="112.0" cy="129.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="112.0" cy="129.0" r="2.6" fill="#1F2937"/>
+  <text x="112.0" y="120.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">-</text>
+</svg>

@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "project_name": "ESP32 C3 Student Lab",
+  "slug": "esp32-c3-student-lab",
+  "author": "",
+  "notes": "",
+  "options": {
+    "enable_erc": true,
+    "enable_auto_suggest": true,
+    "pdf_include_worksheet": true,
+    "pdf_include_code": true,
+    "pdf_clean_power_rails": true,
+    "show_pin_numbers": true,
+    "show_wire_notes": true
+  },
+  "components": [
+    {
+      "label": "C3",
+      "dev_id": "esp32-c3-supermini",
+      "x": 478,
+      "y": 260,
+      "rotation": 0,
+      "width": 175,
+      "height": 214
+    },
+    {
+      "label": "TTL",
+      "dev_id": "usb-ttl-ft232",
+      "x": 60,
+      "y": 506,
+      "rotation": 0,
+      "width": 188,
+      "height": 168
+    },
+    {
+      "label": "OLED",
+      "dev_id": "oled-ssd1306-i2c",
+      "x": 72,
+      "y": 278,
+      "rotation": 0,
+      "width": 176,
+      "height": 150
+    },
+    {
+      "label": "TEMP",
+      "dev_id": "dht22",
+      "x": 883,
+      "y": 179,
+      "rotation": 0,
+      "width": 140,
+      "height": 165
+    },
+    {
+      "label": "Bzr",
+      "dev_id": "active-buzzer",
+      "x": 112,
+      "y": 60,
+      "rotation": 0,
+      "width": 136,
+      "height": 140
+    },
+    {
+      "label": "RGB",
+      "dev_id": "rgb-led-smd",
+      "x": 883,
+      "y": 422,
+      "rotation": 0,
+      "width": 152,
+      "height": 132
+    }
+  ],
+  "wires": [
+    {
+      "id": "w_5da3a549",
+      "from_c": "C3",
+      "from_p": "GPIO20",
+      "to_c": "TTL",
+      "to_p": "TX",
+      "color": "#0284C7",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_16a4f8c5",
+      "from_c": "C3",
+      "from_p": "GPIO21",
+      "to_c": "TTL",
+      "to_p": "RX",
+      "color": "#16A34A",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_f5e6f876",
+      "from_c": "C3",
+      "from_p": "GND",
+      "to_c": "TTL",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_64bef670",
+      "from_c": "C3",
+      "from_p": "3V3",
+      "to_c": "TTL",
+      "to_p": "VCC",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_c8b17031",
+      "from_c": "C3",
+      "from_p": "GND",
+      "to_c": "OLED",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_d9c496d0",
+      "from_c": "C3",
+      "from_p": "3V3",
+      "to_c": "OLED",
+      "to_p": "VCC",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_7cd6cac3",
+      "from_c": "C3",
+      "from_p": "GPIO9",
+      "to_c": "OLED",
+      "to_p": "SCL",
+      "color": "#D97706",
+      "note": "I2C SCL",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_5c085caa",
+      "from_c": "C3",
+      "from_p": "GPIO8",
+      "to_c": "OLED",
+      "to_p": "SDA",
+      "color": "#2563EB",
+      "note": "I2C SDA",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_b85db427",
+      "from_c": "C3",
+      "from_p": "3V3",
+      "to_c": "TEMP",
+      "to_p": "VCC",
+      "color": "#EF4444",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_14f9e77f",
+      "from_c": "C3",
+      "from_p": "GND",
+      "to_c": "TEMP",
+      "to_p": "GND",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_7a68b8c5",
+      "from_c": "C3",
+      "from_p": "GPIO3",
+      "to_c": "TEMP",
+      "to_p": "DATA",
+      "color": "#CA8A04",
+      "note": "10kΩ pull-up",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_a3f7e9cf",
+      "from_c": "C3",
+      "from_p": "GND",
+      "to_c": "Bzr",
+      "to_p": "-",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_e8c88e32",
+      "from_c": "C3",
+      "from_p": "GPIO5",
+      "to_c": "Bzr",
+      "to_p": "+",
+      "color": "#2563EB",
+      "note": "PWM",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_0027c14e",
+      "from_c": "C3",
+      "from_p": "GND",
+      "to_c": "RGB",
+      "to_p": "-",
+      "color": "#111827",
+      "note": "",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_7f1ffd94",
+      "from_c": "C3",
+      "from_p": "GPIO1",
+      "to_c": "RGB",
+      "to_p": "R",
+      "color": "#EF4444",
+      "note": "220Ω",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_7dec5b34",
+      "from_c": "C3",
+      "from_p": "GPIO0",
+      "to_c": "RGB",
+      "to_p": "G",
+      "color": "#16A34A",
+      "note": "220Ω",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    },
+    {
+      "id": "w_88f123a5",
+      "from_c": "C3",
+      "from_p": "GPIO4",
+      "to_c": "RGB",
+      "to_p": "B",
+      "color": "#2563EB",
+      "note": "220Ω",
+      "elbow_dx": 0,
+      "elbow_dy": 0
+    }
+  ]
+}

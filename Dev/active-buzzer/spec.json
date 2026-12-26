@@ -1,0 +1,94 @@
+{
+  "id": "active-buzzer",
+  "name": "Piezo Buzzer (2-Pin)",
+  "short_name": "Buzzer",
+  "variant": "5V/3.3V Active/Passive Piezo",
+  "category": "actuator",
+  "default_label": "Bzr",
+  "aliases": [
+    "buzzer",
+    "bzr",
+    "piezo",
+    "piezo buzzer",
+    "active buzzer",
+    "passive buzzer"
+  ],
+  "operating_voltage": "3.3V–5V",
+  "logic_level": "3.3V-5V",
+  "max_pin_current_ma": 25,
+  "verified": true,
+  "visual": {
+    "style": "buzzer",
+    "pcb_color": "#1F2937",
+    "subtitle": "Piezo"
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "+",
+      "aliases": [
+        "VCC",
+        "SIG",
+        "IO",
+        "POS",
+        "IN"
+      ],
+      "side": "bottom",
+      "type": "signal",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "PWM_IN",
+        "DIGITAL_IN"
+      ],
+      "notes": "Positive leg (longer pin) — connect to PWM GPIO (use 100Ω resistor or NPN transistor if >15mA)",
+      "svg_x": 24.0,
+      "svg_y": 129.0,
+      "nx": 0.1765,
+      "ny": 0.9214
+    },
+    {
+      "num": 2,
+      "name": "-",
+      "aliases": [
+        "GND",
+        "NEG"
+      ],
+      "side": "bottom",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Negative leg to GND",
+      "svg_x": 112.0,
+      "svg_y": 129.0,
+      "nx": 0.8235,
+      "ny": 0.9214
+    }
+  ],
+  "notes": [
+    "Passive buzzers need a PWM/tone() signal to produce notes; active buzzers beep with a steady HIGH.",
+    "For loud magnetic buzzers (>20mA), drive via an NPN transistor (e.g., 2N2222 / S8050) + 1kΩ base resistor to protect the MCU pin."
+  ],
+  "recommended_passives": [
+    {
+      "type": "resistor",
+      "value": "100Ω",
+      "qty": 1,
+      "purpose": "Optional current limiting on buzzer + pin"
+    }
+  ],
+  "trusted_sources": [
+    {
+      "name": "Components101 — Piezo Buzzer Pinout",
+      "url": "https://components101.com/misc/buzzer-pinout-working-datasheet"
+    }
+  ],
+  "canvas_size": {
+    "width": 136,
+    "height": 140
+  },
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-26T21:31:07+00:00",
+  "drawing_file": "drawing.svg"
+}

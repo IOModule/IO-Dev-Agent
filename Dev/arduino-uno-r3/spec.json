@@ -1,0 +1,494 @@
+{
+  "id": "arduino-uno-r3",
+  "name": "Arduino Uno R3",
+  "short_name": "Arduino UNO",
+  "variant": "ATmega328P DIP (5V)",
+  "category": "mcu",
+  "default_label": "UNO",
+  "aliases": [
+    "arduino uno",
+    "uno",
+    "uno r3",
+    "atmega328p"
+  ],
+  "operating_voltage": "5V (7–12V VIN)",
+  "logic_level": "5V",
+  "max_pin_current_ma": 20,
+  "verified": true,
+  "visual": {
+    "style": "arduino_uno",
+    "pcb_color": "#0F766E",
+    "subtitle": "ATmega328P",
+    "has_antenna": false
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "3V3",
+      "aliases": [
+        "3.3V"
+      ],
+      "side": "left",
+      "type": "power",
+      "voltage": "3.3V",
+      "capabilities": [
+        "POWER_3V3"
+      ],
+      "notes": "3.3V output (max 50mA — NOT enough for ESP/LoRa TX peaks!)",
+      "svg_x": 11.0,
+      "svg_y": 38.0,
+      "nx": 0.0524,
+      "ny": 0.1195
+    },
+    {
+      "num": 2,
+      "name": "5V",
+      "aliases": [
+        "VCC"
+      ],
+      "side": "left",
+      "type": "power",
+      "voltage": "5V",
+      "capabilities": [
+        "POWER_5V"
+      ],
+      "notes": "5V regulated rail",
+      "svg_x": 11.0,
+      "svg_y": 66.22,
+      "nx": 0.0524,
+      "ny": 0.2082
+    },
+    {
+      "num": 3,
+      "name": "GND",
+      "aliases": [
+        "G",
+        "GROUND"
+      ],
+      "side": "left",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Ground",
+      "svg_x": 11.0,
+      "svg_y": 94.44,
+      "nx": 0.0524,
+      "ny": 0.297
+    },
+    {
+      "num": 4,
+      "name": "VIN",
+      "aliases": [
+        "RAW"
+      ],
+      "side": "left",
+      "type": "power",
+      "voltage": "7-12V",
+      "capabilities": [
+        "POWER_VIN"
+      ],
+      "notes": "External 7-12V input",
+      "svg_x": 11.0,
+      "svg_y": 122.67,
+      "nx": 0.0524,
+      "ny": 0.3857
+    },
+    {
+      "num": 5,
+      "name": "A0",
+      "aliases": [
+        "D14"
+      ],
+      "side": "left",
+      "type": "adc",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "ADC"
+      ],
+      "notes": "Analog input 0",
+      "svg_x": 11.0,
+      "svg_y": 150.89,
+      "nx": 0.0524,
+      "ny": 0.4745
+    },
+    {
+      "num": 6,
+      "name": "A1",
+      "aliases": [
+        "D15"
+      ],
+      "side": "left",
+      "type": "adc",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "ADC"
+      ],
+      "notes": "Analog input 1",
+      "svg_x": 11.0,
+      "svg_y": 179.11,
+      "nx": 0.0524,
+      "ny": 0.5632
+    },
+    {
+      "num": 7,
+      "name": "A2",
+      "aliases": [
+        "D16"
+      ],
+      "side": "left",
+      "type": "adc",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "ADC"
+      ],
+      "notes": "Analog input 2",
+      "svg_x": 11.0,
+      "svg_y": 207.33,
+      "nx": 0.0524,
+      "ny": 0.652
+    },
+    {
+      "num": 8,
+      "name": "A3",
+      "aliases": [
+        "D17"
+      ],
+      "side": "left",
+      "type": "adc",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "ADC"
+      ],
+      "notes": "Analog input 3",
+      "svg_x": 11.0,
+      "svg_y": 235.56,
+      "nx": 0.0524,
+      "ny": 0.7407
+    },
+    {
+      "num": 9,
+      "name": "A4",
+      "aliases": [
+        "SDA",
+        "D18"
+      ],
+      "side": "left",
+      "type": "i2c",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "I2C_SDA"
+      ],
+      "notes": "Hardware I2C SDA",
+      "svg_x": 11.0,
+      "svg_y": 263.78,
+      "nx": 0.0524,
+      "ny": 0.8295
+    },
+    {
+      "num": 10,
+      "name": "A5",
+      "aliases": [
+        "SCL",
+        "D19"
+      ],
+      "side": "left",
+      "type": "i2c",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "I2C_SCL"
+      ],
+      "notes": "Hardware I2C SCL",
+      "svg_x": 11.0,
+      "svg_y": 292.0,
+      "nx": 0.0524,
+      "ny": 0.9182
+    },
+    {
+      "num": 11,
+      "name": "D0",
+      "aliases": [
+        "RX",
+        "RX0"
+      ],
+      "side": "right",
+      "type": "uart",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "UART_RX"
+      ],
+      "notes": "Hardware UART RX (shared with USB — disconnect during upload)",
+      "svg_x": 199.0,
+      "svg_y": 38.0,
+      "nx": 0.9476,
+      "ny": 0.1195
+    },
+    {
+      "num": 12,
+      "name": "D1",
+      "aliases": [
+        "TX",
+        "TX0"
+      ],
+      "side": "right",
+      "type": "uart",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "UART_TX"
+      ],
+      "notes": "Hardware UART TX (shared with USB)",
+      "svg_x": 199.0,
+      "svg_y": 57.54,
+      "nx": 0.9476,
+      "ny": 0.1809
+    },
+    {
+      "num": 13,
+      "name": "D2",
+      "aliases": [
+        "INT0"
+      ],
+      "side": "right",
+      "type": "gpio",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "INT"
+      ],
+      "notes": "External interrupt 0",
+      "svg_x": 199.0,
+      "svg_y": 77.08,
+      "nx": 0.9476,
+      "ny": 0.2424
+    },
+    {
+      "num": 14,
+      "name": "D3",
+      "aliases": [
+        "INT1"
+      ],
+      "side": "right",
+      "type": "pwm",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "INT"
+      ],
+      "notes": "PWM + External interrupt 1",
+      "svg_x": 199.0,
+      "svg_y": 96.62,
+      "nx": 0.9476,
+      "ny": 0.3038
+    },
+    {
+      "num": 15,
+      "name": "D4",
+      "aliases": [],
+      "side": "right",
+      "type": "gpio",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO"
+      ],
+      "notes": "Digital I/O",
+      "svg_x": 199.0,
+      "svg_y": 116.15,
+      "nx": 0.9476,
+      "ny": 0.3653
+    },
+    {
+      "num": 16,
+      "name": "D5",
+      "aliases": [],
+      "side": "right",
+      "type": "pwm",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "notes": "PWM Digital I/O",
+      "svg_x": 199.0,
+      "svg_y": 135.69,
+      "nx": 0.9476,
+      "ny": 0.4267
+    },
+    {
+      "num": 17,
+      "name": "D6",
+      "aliases": [],
+      "side": "right",
+      "type": "pwm",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "notes": "PWM Digital I/O",
+      "svg_x": 199.0,
+      "svg_y": 155.23,
+      "nx": 0.9476,
+      "ny": 0.4881
+    },
+    {
+      "num": 18,
+      "name": "D7",
+      "aliases": [],
+      "side": "right",
+      "type": "gpio",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO"
+      ],
+      "notes": "Digital I/O",
+      "svg_x": 199.0,
+      "svg_y": 174.77,
+      "nx": 0.9476,
+      "ny": 0.5496
+    },
+    {
+      "num": 19,
+      "name": "D8",
+      "aliases": [],
+      "side": "right",
+      "type": "gpio",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO"
+      ],
+      "notes": "Digital I/O",
+      "svg_x": 199.0,
+      "svg_y": 194.31,
+      "nx": 0.9476,
+      "ny": 0.611
+    },
+    {
+      "num": 20,
+      "name": "D9",
+      "aliases": [],
+      "side": "right",
+      "type": "pwm",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "notes": "PWM Digital I/O",
+      "svg_x": 199.0,
+      "svg_y": 213.85,
+      "nx": 0.9476,
+      "ny": 0.6725
+    },
+    {
+      "num": 21,
+      "name": "D10",
+      "aliases": [
+        "SS",
+        "CS"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_CS"
+      ],
+      "notes": "SPI SS / PWM",
+      "svg_x": 199.0,
+      "svg_y": 233.38,
+      "nx": 0.9476,
+      "ny": 0.7339
+    },
+    {
+      "num": 22,
+      "name": "D11",
+      "aliases": [
+        "MOSI"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_MOSI"
+      ],
+      "notes": "SPI MOSI / PWM",
+      "svg_x": 199.0,
+      "svg_y": 252.92,
+      "nx": 0.9476,
+      "ny": 0.7954
+    },
+    {
+      "num": 23,
+      "name": "D12",
+      "aliases": [
+        "MISO"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "SPI_MISO"
+      ],
+      "notes": "SPI MISO",
+      "svg_x": 199.0,
+      "svg_y": 272.46,
+      "nx": 0.9476,
+      "ny": 0.8568
+    },
+    {
+      "num": 24,
+      "name": "D13",
+      "aliases": [
+        "SCK",
+        "SCLK",
+        "LED"
+      ],
+      "side": "right",
+      "type": "spi",
+      "voltage": "5V",
+      "capabilities": [
+        "GPIO",
+        "SPI_SCK"
+      ],
+      "notes": "SPI SCK + Built-in LED",
+      "svg_x": 199.0,
+      "svg_y": 292.0,
+      "nx": 0.9476,
+      "ny": 0.9182
+    }
+  ],
+  "notes": [
+    "5V logic level! Use a logic level shifter or voltage divider before connecting to 3.3V modules (ESP32, LoRa SX1278, SD cards).",
+    "3.3V pin supplies at most 50 mA — use an external 3.3V regulator for RF/Wi-Fi modules."
+  ],
+  "recommended_passives": [],
+  "trusted_sources": [
+    {
+      "name": "Arduino Uno R3 Official Docs",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/"
+    }
+  ],
+  "canvas_size": {
+    "width": 210,
+    "height": 318
+  },
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-26T21:31:07+00:00",
+  "drawing_file": "drawing.svg"
+}
