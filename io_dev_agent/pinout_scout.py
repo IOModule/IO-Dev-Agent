@@ -124,7 +124,15 @@ class PinoutScout:
         """
         if not force_refresh:
             cached = self.library.find(query)
-            if cached:
+            # Only short-circuit on VERIFIED real parts; if a stale unverified 3-pin Draft
+            # exists, re-research fresh so the user gets the full verified datasheet preview!
+            is_stale_draft = bool(
+                cached and (
+                    not cached.get("verified")
+                    or str(cached.get("variant", "")).lower().startswith("draft")
+                )
+            )
+            if cached and not is_stale_draft:
                 return {
                     "status": "cached",
                     "source": "Dev library (cached)",

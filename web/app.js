@@ -1130,13 +1130,16 @@ function bindEvents() {
   });
   $("btnDeleteSpec").addEventListener("click", async () => {
     if (!state.inspectingDevId) return;
-    if (!confirm(`Delete "${state.inspectingDevId}" from Dev/ library?`)) return;
+    if (!confirm(`Delete "${state.inspectingDevId}" from Dev/ library (local + Cloud)?`)) return;
     await api(`/api/dev/${encodeURIComponent(state.inspectingDevId)}`, { method: "DELETE" });
+    if (window.IOCloud && window.IOCloud.state && window.IOCloud.state.isAdmin && window.IOCloud.deleteOfficialDev) {
+      try { await window.IOCloud.deleteOfficialDev(state.inspectingDevId); } catch {}
+    }
     delete state.specCache[state.inspectingDevId];
     delete state.svgCache[state.inspectingDevId];
     $("specModal").classList.add("hidden");
     await refreshDevLibrary();
-    showToast(`Deleted ${state.inspectingDevId} from Dev/`);
+    showToast(`Deleted ${state.inspectingDevId} from local & Cloud Dev/`);
   });
   $("btnSaveSpecJson").addEventListener("click", async () => {
     try {

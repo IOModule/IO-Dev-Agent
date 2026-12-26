@@ -14,6 +14,7 @@ import {
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -307,6 +308,13 @@ export async function publishSpecToOfficialDev(spec) {
     approvedBy: cloudState.profile.email,
     updatedAt: serverTimestamp(),
   });
+}
+
+export async function deleteOfficialDev(devId) {
+  if (!cloudState.isAdmin || !cloudState.db) {
+    throw new Error("Only the Admin can delete from the official Dev/ library.");
+  }
+  await deleteDoc(doc(cloudState.db, "dev_library", devId));
 }
 
 export async function submitSpecForApproval(spec) {
@@ -698,6 +706,7 @@ window.IOCloud = {
   init: initFirebaseAuthGate,
   syncDev: syncOfficialDevFromCloud,
   publishOfficialDev: publishSpecToOfficialDev,
+  deleteOfficialDev,
   submitForApproval: submitSpecForApproval,
   notifyProjectJoined,
 };
