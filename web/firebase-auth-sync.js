@@ -184,7 +184,7 @@ async function getNtfyConfig() {
 async function postNtfy(title, message, explicitTopic = null) {
   try {
     const cfg = explicitTopic ? { ntfyEnabled: true, ntfyServer: "https://ntfy.sh", ntfyTopic: explicitTopic } : await getNtfyConfig();
-    if (!cfg || !cfg.ntfyEnabled || !cfg.ntfyTopic) return false;
+    if (!cfg || !cfg.ntfyEnabled || !cfg.ntfyTopic) return { ok: false, error: "ntfy disabled or topic empty" };
     const res = await fetch("/api/notify/access", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -196,10 +196,10 @@ async function postNtfy(title, message, explicitTopic = null) {
       }),
     });
     const j = await res.json();
-    return Boolean(j.ok);
+    return { ok: Boolean(j.ok), error: j.error || "" };
   } catch (err) {
     console.warn("Notification skipped:", err);
-    return false;
+    return { ok: false, error: err.message };
   }
 }
 
@@ -526,12 +526,12 @@ function bindAdminActions() {
   $("btnTestNtfy")?.addEventListener("click", async () => {
     const topic = ($("adminNtfyTopic")?.value || "").trim();
     if (!topic) return alert("Enter your private ntfy.sh topic name first!");
-    const ok = await postNtfy(
-      "IO DEV — Test Alert",
+    const res = await postNtfy(
+      "IO DEV - Test Alert",
       `Test from ${cloudState.profile?.name || "Admin"} (${cloudState.osInfo}). ntfy alerts are active!`,
       topic
     );
-    alert(ok ? `Test push sent to ntfy.sh/${topic}!` : "Could not send test push — check internet & topic name.");
+    alert(res.ok ? `Test push sent to ntfy.sh/${topic}!` : `Could not send test push: ${res.error || "check internet & topic"}`);
   });
 
   $("btnSendOnlineSummary")?.addEventListener("click", async () => {
@@ -543,7 +543,7 @@ function bindAdminActions() {
     lines.push(`ONLINE NOW (${online.length}):`);
     if (!online.length) lines.push("  (None)");
     for (const u of online) {
-      lines.push(`  • ${u.name} [${u.role}] (${u.email})${u.activeProject ? ` — Project: ${u.activeProject}` : ""}`);
+      lines.push(`  • ${u.name} [${u.role}] (${u.email})${u.activeProject ? ` - Project: ${u.activeProject}` : ""}`);
     }
     lines.push("");
     lines.push(`RECENTLY JOINED 24h (${recent.length}):`);
@@ -551,8 +551,8 @@ function bindAdminActions() {
     for (const u of recent) {
       lines.push(`  • ${u.name} [${u.role}] (${u.email})`);
     }
-    const ok = await postNtfy("IO DEV — Online & Recent Roster", lines.join("\n"), topic);
-    alert(ok ? "Online & Recent Summary sent to ntfy!" : "Failed to send summary to ntfy.");
+    const res = await postNtfy("IO DEV - Online & Recent Roster", lines.join("\n"), topic);
+    alert(res.ok ? "Online & Recent Summary sent to ntfy!" : `Failed to send summary: ${res.error || "unknown error"}`);
   });
 }
 

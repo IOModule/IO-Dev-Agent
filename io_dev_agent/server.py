@@ -173,18 +173,28 @@ class _APIHandler(BaseHTTPRequestHandler):
                 if not topic or not message:
                     return self._send_json({"ok": False, "skipped": True})
                 try:
+                    # Use ntfy UTF-8 JSON publish endpoint so Unicode titles/names never fail latin-1 HTTP headers!
+                    payload = json.dumps(
+                        {
+                            "topic": topic,
+                            "title": title,
+                            "message": message,
+                            "priority": 3,
+                            "tags": ["electric_plug", "bust_in_silhouette"],
+                        },
+                        ensure_ascii=False,
+                    ).encode("utf-8")
                     req = urllib.request.Request(
-                        f"{server_url}/{urllib.parse.quote(topic)}",
-                        data=message.encode("utf-8"),
+                        server_url,
+                        data=payload,
                         headers={
-                            "Title": title,
-                            "Priority": "default",
-                            "Tags": "electric_plug,bust_in_silhouette",
+                            "Content-Type": "application/json; charset=utf-8",
+                            "User-Agent": "IODevAgent/1.1",
                         },
                         method="POST",
                     )
-                    with urllib.request.urlopen(req, timeout=6) as resp:
-                        return self._send_json({"ok": resp.status < 300})
+                    with urllib.request.urlopen(req, timeout=8) as resp:
+                        return self._send_json({"ok": resp.status < 300, "status": resp.status})
                 except Exception as exc:
                     return self._send_json({"ok": False, "error": str(exc)})
 
