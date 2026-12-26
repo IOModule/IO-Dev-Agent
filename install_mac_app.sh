@@ -25,11 +25,17 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" << 'EOF'
   <string>IO-Dev-Agent</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
   <key>NSHighResolutionCapable</key>
   <true/>
 </dict>
 </plist>
 EOF
+
+if [ -f "${APP_DIR}/assets/AppIcon.icns" ]; then
+  cp "${APP_DIR}/assets/AppIcon.icns" "${APP_BUNDLE}/Contents/Resources/AppIcon.icns"
+fi
 
 cat > "${APP_BUNDLE}/Contents/MacOS/IO-Dev-Agent" << EOF
 #!/usr/bin/env bash
