@@ -1,20 +1,21 @@
 {
-  "name": "USB-to-TTL Serial Adapter",
-  "recommended_passives": [],
+  "category": "interface",
+  "drawing_file": "drawing.svg",
   "notes": [
     "Always crossover UART: TTL TX -> MCU RX, and TTL RX -> MCU TX.",
     "Set the onboard voltage jumper to 3.3V before connecting to ESP32 or Raspberry Pi!"
   ],
-  "drawing_file": "drawing.svg",
-  "trusted_sources": [
-    {
-      "url": "https://ftdichip.com/products/ft232rl/",
-      "name": "FTDI FT232R Datasheet"
-    }
-  ],
+  "name": "USB-to-TTL Serial Adapter",
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "updated_at": "2026-12-27T21:28:36+00:00",
   "default_label": "TTL",
-  "verified": true,
+  "operating_voltage": "3.3V / 5V selectable",
+  "logic_level": "3.3V",
   "short_name": "USB-TTL",
+  "canvas_size": {
+    "width": 188,
+    "height": 168
+  },
   "aliases": [
     "ttl",
     "usb ttl",
@@ -26,129 +27,128 @@
   ],
   "visual": {
     "style": "ttl",
-    "subtitle": "FT232/CP2102",
-    "pcb_color": "#991B1B"
+    "pcb_color": "#991B1B",
+    "subtitle": "FT232/CP2102"
   },
-  "created_at": "2026-12-26T21:31:07+00:00",
-  "updated_at": "2026-12-27T15:29:50+00:00",
-  "max_pin_current_ma": 50,
   "pins": [
     {
-      "voltage": "3.3V",
+      "type": "signal",
+      "num": 1,
+      "nx": 0.9415,
       "capabilities": [
         "UART_DTR"
       ],
+      "side": "right",
+      "svg_y": 28.0,
+      "svg_x": 177.0,
+      "voltage": "3.3V",
       "ny": 0.1667,
       "aliases": [],
-      "svg_y": 28.0,
       "notes": "Auto-reset signal",
-      "num": 1,
-      "svg_x": 177.0,
-      "side": "right",
-      "name": "DTR",
-      "nx": 0.9415,
-      "type": "signal"
+      "name": "DTR"
     },
     {
+      "num": 2,
       "nx": 0.9415,
+      "capabilities": [
+        "UART_RX"
+      ],
+      "type": "uart",
+      "svg_x": 177.0,
       "notes": "Connect to target MCU TX",
-      "svg_y": 50.8,
       "side": "right",
+      "voltage": "3.3V",
+      "ny": 0.3024,
       "aliases": [
         "RXD",
         "RXI"
       ],
-      "ny": 0.3024,
-      "capabilities": [
-        "UART_RX"
-      ],
-      "svg_x": 177.0,
-      "type": "uart",
-      "num": 2,
-      "voltage": "3.3V",
-      "name": "RX"
+      "name": "RX",
+      "svg_y": 50.8
     },
     {
-      "notes": "Connect to target MCU RX",
+      "type": "uart",
+      "ny": 0.4381,
+      "side": "right",
+      "num": 3,
       "svg_y": 73.6,
+      "voltage": "3.3V",
+      "capabilities": [
+        "UART_TX"
+      ],
       "aliases": [
         "TXD",
         "TXO"
       ],
-      "side": "right",
-      "capabilities": [
-        "UART_TX"
-      ],
-      "type": "uart",
-      "name": "TX",
-      "voltage": "3.3V",
       "nx": 0.9415,
-      "ny": 0.4381,
-      "num": 3,
+      "name": "TX",
+      "notes": "Connect to target MCU RX",
       "svg_x": 177.0
     },
     {
-      "voltage": "3.3V",
-      "svg_x": 177.0,
+      "type": "power",
       "capabilities": [
         "POWER_3V3"
       ],
-      "nx": 0.9415,
       "num": 4,
+      "svg_x": 177.0,
+      "notes": "Set jumper to 3.3V when wiring to ESP32!",
+      "nx": 0.9415,
+      "side": "right",
+      "voltage": "3.3V",
       "aliases": [
         "3V3",
         "5V"
       ],
-      "type": "power",
+      "ny": 0.5738,
       "name": "VCC",
-      "side": "right",
-      "svg_y": 96.4,
-      "notes": "Set jumper to 3.3V when wiring to ESP32!",
-      "ny": 0.5738
+      "svg_y": 96.4
     },
     {
-      "voltage": "3.3V",
       "aliases": [],
-      "ny": 0.7095,
-      "notes": "Optional flow control",
+      "voltage": "3.3V",
       "svg_y": 119.2,
-      "num": 5,
-      "svg_x": 177.0,
-      "side": "right",
+      "ny": 0.7095,
+      "name": "CTS",
       "capabilities": [
         "UART_CTS"
       ],
-      "name": "CTS",
+      "num": 5,
+      "notes": "Optional flow control",
+      "type": "signal",
+      "svg_x": 177.0,
       "nx": 0.9415,
-      "type": "signal"
+      "side": "right"
     },
     {
+      "side": "right",
+      "ny": 0.8452,
+      "svg_y": 142.0,
       "type": "gnd",
+      "name": "GND",
+      "nx": 0.9415,
+      "capabilities": [
+        "GND"
+      ],
+      "voltage": "0V",
+      "num": 6,
       "aliases": [
         "G",
         "GROUND"
       ],
-      "nx": 0.9415,
-      "name": "GND",
-      "side": "right",
-      "svg_x": 177.0,
-      "voltage": "0V",
-      "num": 6,
-      "ny": 0.8452,
       "notes": "Common ground (mandatory)",
-      "svg_y": 142.0,
-      "capabilities": [
-        "GND"
-      ]
+      "svg_x": 177.0
     }
   ],
-  "variant": "FT232RL / CP2102 6-pin",
-  "canvas_size": {
-    "width": 188,
-    "height": 168
-  },
-  "logic_level": "3.3V",
-  "operating_voltage": "3.3V / 5V selectable",
   "id": "usb-ttl-ft232",
-  "category": "interface"
+  "variant": "FT232RL / CP2102 6-pin",
+  "verified": true,
+  "max_pin_current_ma": 50,
+  "trusted_sources": [
+    {
+      "url": "https://ftdichip.com/products/ft232rl/",
+      "name": "FTDI FT232R Datasheet"
+    }
+  ],
+  "recommended_passives": []
 }

@@ -1,97 +1,96 @@
 {
-  "id": "relay-1ch-5v",
   "name": "1-Channel Relay Module",
-  "short_name": "Relay 1CH",
-  "variant": "3-Pin Control (VCC, GND, IN)",
-  "category": "actuator",
-  "default_label": "RLY",
-  "aliases": [
-    "relay",
-    "relay module",
-    "5v relay",
-    "1ch relay"
-  ],
-  "operating_voltage": "5V (coil)",
-  "logic_level": "3.3V-5V",
-  "verified": true,
-  "visual": {
-    "style": "generic",
-    "pcb_color": "#1E40AF",
-    "subtitle": "10A 250VAC"
+  "canvas_size": {
+    "width": 164,
+    "height": 154
   },
-  "pins": [
-    {
-      "num": 1,
-      "name": "VCC",
-      "aliases": [
-        "5V"
-      ],
-      "side": "bottom",
-      "type": "power",
-      "voltage": "5V",
-      "capabilities": [
-        "POWER_5V"
-      ],
-      "notes": "5V relay coil supply",
-      "svg_x": 24.0,
-      "svg_y": 115.0,
-      "nx": 0.1538,
-      "ny": 0.9127
-    },
-    {
-      "num": 2,
-      "name": "GND",
-      "aliases": [
-        "G"
-      ],
-      "side": "bottom",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground",
-      "svg_x": 78.0,
-      "svg_y": 115.0,
-      "nx": 0.5,
-      "ny": 0.9127
-    },
-    {
-      "num": 3,
-      "name": "IN",
-      "aliases": [
-        "SIG",
-        "S",
-        "CTRL"
-      ],
-      "side": "bottom",
-      "type": "signal",
-      "voltage": "3.3V-5V",
-      "capabilities": [
-        "DIGITAL_IN"
-      ],
-      "notes": "Trigger input (often Active-LOW on optocoupler boards)",
-      "svg_x": 132.0,
-      "svg_y": 115.0,
-      "nx": 0.8462,
-      "ny": 0.9127
-    }
-  ],
-  "notes": [
-    "Caution: Mains AC voltage on COM/NO/NC terminals is lethal — keep low-voltage control side isolated!"
-  ],
-  "recommended_passives": [],
+  "category": "actuator",
+  "logic_level": "3.3V-5V",
+  "operating_voltage": "5V (coil)",
   "trusted_sources": [
     {
       "name": "Last Minute Engineers — Relay Module Guide",
       "url": "https://lastminuteengineers.com/one-channel-relay-module-arduino-tutorial/"
     }
   ],
-  "canvas_size": {
-    "width": 156,
-    "height": 126
-  },
+  "updated_at": "2026-12-27T21:34:03+00:00",
   "created_at": "2026-12-27T16:14:37+00:00",
-  "updated_at": "2026-12-27T16:14:37+00:00",
-  "drawing_file": "drawing.svg"
+  "aliases": [
+    "relay",
+    "relay module",
+    "5v relay",
+    "1ch relay"
+  ],
+  "variant": "3-Pin Control (VCC, GND, IN)",
+  "default_label": "RLY",
+  "notes": [
+    "Caution: Mains AC voltage on COM/NO/NC terminals is lethal — keep low-voltage control side isolated!"
+  ],
+  "drawing_file": "drawing.svg",
+  "id": "relay-1ch-5v",
+  "verified": true,
+  "recommended_passives": [],
+  "short_name": "Relay 1CH",
+  "visual": {
+    "style": "relay",
+    "subtitle": "10A 250VAC"
+  },
+  "pins": [
+    {
+      "ny": 0.9286,
+      "svg_y": 143.0,
+      "name": "VCC",
+      "aliases": [
+        "5V"
+      ],
+      "num": 1,
+      "voltage": "5V",
+      "capabilities": [
+        "POWER_5V"
+      ],
+      "notes": "5V relay coil supply",
+      "type": "power",
+      "nx": 0.1463,
+      "svg_x": 24.0,
+      "side": "bottom"
+    },
+    {
+      "notes": "Ground",
+      "svg_x": 82.0,
+      "name": "GND",
+      "ny": 0.9286,
+      "num": 2,
+      "type": "gnd",
+      "svg_y": 143.0,
+      "aliases": [
+        "G"
+      ],
+      "capabilities": [
+        "GND"
+      ],
+      "voltage": "0V",
+      "side": "bottom",
+      "nx": 0.5
+    },
+    {
+      "voltage": "3.3V-5V",
+      "aliases": [
+        "SIG",
+        "S",
+        "CTRL"
+      ],
+      "side": "bottom",
+      "nx": 0.8537,
+      "capabilities": [
+        "DIGITAL_IN"
+      ],
+      "svg_y": 143.0,
+      "type": "signal",
+      "num": 3,
+      "name": "IN",
+      "ny": 0.9286,
+      "svg_x": 140.0,
+      "notes": "Trigger input (often Active-LOW on optocoupler boards)"
+    }
+  ]
 }

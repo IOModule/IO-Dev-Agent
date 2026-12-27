@@ -1,376 +1,14 @@
 {
-  "visual": {
-    "pcb_color": "#1D3557",
-    "style": "esp32_mini",
-    "subtitle": "SuperMini",
-    "has_antenna": true
-  },
-  "trusted_sources": [
-    {
-      "name": "Espressif ESP32-C3 Datasheet",
-      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
-    },
-    {
-      "name": "Random Nerd Tutorials — ESP32-C3 Pinout",
-      "url": "https://randomnerdtutorials.com/esp32-c3-super-mini-pinout/"
-    }
-  ],
-  "notes": [
-    "All GPIOs are strictly 3.3V logic — never feed 5V directly into a GPIO without a level shifter or voltage divider.",
-    "Strapping pins: GPIO2, GPIO8, GPIO9 affect boot mode — avoid heavy pull-downs on GPIO2/GPIO8/GPIO9.",
-    "Default hardware I2C: SDA=GPIO8, SCL=GPIO9. Default SPI: SCK=GPIO4, MISO=GPIO5, MOSI=GPIO6, CS=GPIO7. Default UART0: RX=GPIO20, TX=GPIO21."
-  ],
-  "recommended_passives": [],
-  "id": "esp32-c3-supermini",
-  "pins": [
-    {
-      "side": "left",
-      "name": "GPIO5",
-      "ny": 0.1776,
-      "svg_x": 11.0,
-      "type": "gpio",
-      "svg_y": 38.0,
-      "notes": "ADC2_CH0; safe general I/O",
-      "num": 1,
-      "aliases": [
-        "A5",
-        "5",
-        "MISO"
-      ],
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "SPI_MISO"
-      ],
-      "voltage": "3.3V",
-      "nx": 0.0629
-    },
-    {
-      "svg_x": 11.0,
-      "num": 2,
-      "ny": 0.2777,
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "SPI_MOSI"
-      ],
-      "nx": 0.0629,
-      "name": "GPIO6",
-      "type": "spi",
-      "aliases": [
-        "6",
-        "MOSI"
-      ],
-      "voltage": "3.3V",
-      "side": "left",
-      "svg_y": 59.43,
-      "notes": "Hardware SPI MOSI"
-    },
-    {
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "SPI_CS"
-      ],
-      "svg_x": 11.0,
-      "nx": 0.0629,
-      "side": "left",
-      "aliases": [
-        "7",
-        "SS",
-        "CS"
-      ],
-      "notes": "Hardware SPI CS/SS",
-      "voltage": "3.3V",
-      "svg_y": 80.86,
-      "type": "spi",
-      "num": 3,
-      "ny": 0.3778,
-      "name": "GPIO7"
-    },
-    {
-      "notes": "Default I2C SDA & onboard blue LED (active LOW); strapping pin (must not be held LOW at boot with GPIO9 LOW)",
-      "type": "i2c",
-      "strapping": true,
-      "nx": 0.0629,
-      "svg_y": 102.29,
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "I2C_SDA"
-      ],
-      "side": "left",
-      "ny": 0.478,
-      "aliases": [
-        "8",
-        "SDA",
-        "LED"
-      ],
-      "svg_x": 11.0,
-      "voltage": "3.3V",
-      "name": "GPIO8",
-      "num": 4
-    },
-    {
-      "strapping": true,
-      "num": 5,
-      "svg_y": 123.71,
-      "type": "i2c",
-      "svg_x": 11.0,
-      "nx": 0.0629,
-      "voltage": "3.3V",
-      "aliases": [
-        "9",
-        "SCL",
-        "BOOT"
-      ],
-      "notes": "Default I2C SCL & BOOT button; strapping pin (LOW enters download mode)",
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "I2C_SCL"
-      ],
-      "name": "GPIO9",
-      "ny": 0.5781,
-      "side": "left"
-    },
-    {
-      "nx": 0.0629,
-      "voltage": "3.3V",
-      "aliases": [
-        "10"
-      ],
-      "notes": "Clean general-purpose GPIO",
-      "svg_y": 145.14,
-      "num": 6,
-      "type": "gpio",
-      "svg_x": 11.0,
-      "ny": 0.6782,
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "name": "GPIO10",
-      "side": "left"
-    },
-    {
-      "num": 7,
-      "svg_x": 11.0,
-      "capabilities": [
-        "GPIO",
-        "UART_RX"
-      ],
-      "ny": 0.7784,
-      "name": "GPIO20",
-      "voltage": "3.3V",
-      "type": "uart",
-      "nx": 0.0629,
-      "side": "left",
-      "svg_y": 166.57,
-      "notes": "Default UART0 RX",
-      "aliases": [
-        "20",
-        "RX",
-        "RX0",
-        "U0RXD"
-      ]
-    },
-    {
-      "side": "left",
-      "nx": 0.0629,
-      "type": "uart",
-      "capabilities": [
-        "GPIO",
-        "UART_TX"
-      ],
-      "svg_x": 11.0,
-      "name": "GPIO21",
-      "notes": "Default UART0 TX",
-      "svg_y": 188.0,
-      "ny": 0.8785,
-      "aliases": [
-        "21",
-        "TX",
-        "TX0",
-        "U0TXD"
-      ],
-      "voltage": "3.3V",
-      "num": 8
-    },
-    {
-      "aliases": [
-        "VBUS",
-        "VIN"
-      ],
-      "side": "right",
-      "capabilities": [
-        "POWER_5V"
-      ],
-      "name": "5V",
-      "voltage": "5V",
-      "svg_x": 164.0,
-      "ny": 0.1776,
-      "type": "power",
-      "num": 9,
-      "svg_y": 38.0,
-      "notes": "5V USB bus power input/output",
-      "nx": 0.9371
-    },
-    {
-      "ny": 0.2777,
-      "side": "right",
-      "capabilities": [
-        "GND"
-      ],
-      "name": "GND",
-      "svg_x": 164.0,
-      "type": "gnd",
-      "svg_y": 59.43,
-      "notes": "Common ground",
-      "aliases": [
-        "G",
-        "GROUND"
-      ],
-      "nx": 0.9371,
-      "num": 10,
-      "voltage": "0V"
-    },
-    {
-      "notes": "3.3V regulated output (max ~500mA total)",
-      "svg_y": 80.86,
-      "capabilities": [
-        "POWER_3V3"
-      ],
-      "side": "right",
-      "name": "3V3",
-      "type": "power",
-      "ny": 0.3778,
-      "num": 11,
-      "voltage": "3.3V",
-      "aliases": [
-        "3.3V",
-        "VCC"
-      ],
-      "nx": 0.9371,
-      "svg_x": 164.0
-    },
-    {
-      "aliases": [
-        "A4",
-        "4",
-        "SCK",
-        "SCLK"
-      ],
-      "name": "GPIO4",
-      "ny": 0.478,
-      "type": "spi",
-      "notes": "Hardware SPI SCK / ADC1_CH4",
-      "svg_y": 102.29,
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "SPI_SCK"
-      ],
-      "num": 12,
-      "side": "right",
-      "voltage": "3.3V",
-      "nx": 0.9371,
-      "svg_x": 164.0
-    },
-    {
-      "svg_y": 123.71,
-      "notes": "ADC1_CH3; clean GPIO",
-      "ny": 0.5781,
-      "num": 13,
-      "aliases": [
-        "A3",
-        "3"
-      ],
-      "svg_x": 164.0,
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM"
-      ],
-      "side": "right",
-      "name": "GPIO3",
-      "nx": 0.9371,
-      "voltage": "3.3V",
-      "type": "adc"
-    },
-    {
-      "side": "right",
-      "name": "GPIO2",
-      "voltage": "3.3V",
-      "notes": "Strapping pin (keep floating or HIGH at boot)",
-      "num": 14,
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM"
-      ],
-      "aliases": [
-        "A2",
-        "2"
-      ],
-      "ny": 0.6782,
-      "svg_x": 164.0,
-      "type": "adc",
-      "svg_y": 145.14,
-      "nx": 0.9371,
-      "strapping": true
-    },
-    {
-      "type": "adc",
-      "nx": 0.9371,
-      "voltage": "3.3V",
-      "name": "GPIO1",
-      "side": "right",
-      "svg_x": 164.0,
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM"
-      ],
-      "num": 15,
-      "aliases": [
-        "A1",
-        "1"
-      ],
-      "notes": "ADC1_CH1; clean GPIO",
-      "svg_y": 166.57,
-      "ny": 0.7784
-    },
-    {
-      "svg_y": 188.0,
-      "notes": "ADC1_CH0; clean GPIO",
-      "side": "right",
-      "ny": 0.8785,
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM"
-      ],
-      "name": "GPIO0",
-      "type": "adc",
-      "nx": 0.9371,
-      "num": 16,
-      "voltage": "3.3V",
-      "aliases": [
-        "A0",
-        "0"
-      ],
-      "svg_x": 164.0
-    }
-  ],
-  "drawing_file": "drawing.svg",
+  "max_pin_current_ma": 20,
   "variant": "SuperMini (16-pin)",
+  "updated_at": "2026-12-27T21:28:36+00:00",
   "created_at": "2026-12-26T21:31:07+00:00",
-  "verified": true,
-  "default_label": "C3",
-  "updated_at": "2026-12-27T15:29:50+00:00",
+  "category": "mcu",
+  "name": "ESP32-C3 SuperMini",
+  "canvas_size": {
+    "width": 175,
+    "height": 214
+  },
   "aliases": [
     "esp32 c3",
     "esp32-c3",
@@ -378,14 +16,376 @@
     "c3",
     "esp32c3"
   ],
-  "operating_voltage": "3.3V (5V via USB or 5V pin)",
-  "short_name": "ESP32-C3",
-  "category": "mcu",
   "logic_level": "3.3V",
-  "canvas_size": {
-    "width": 175,
-    "height": 214
+  "id": "esp32-c3-supermini",
+  "operating_voltage": "3.3V (5V via USB or 5V pin)",
+  "drawing_file": "drawing.svg",
+  "trusted_sources": [
+    {
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+      "name": "Espressif ESP32-C3 Datasheet"
+    },
+    {
+      "url": "https://randomnerdtutorials.com/esp32-c3-super-mini-pinout/",
+      "name": "Random Nerd Tutorials — ESP32-C3 Pinout"
+    }
+  ],
+  "visual": {
+    "subtitle": "SuperMini",
+    "has_antenna": true,
+    "style": "esp32_mini",
+    "pcb_color": "#1D3557"
   },
-  "name": "ESP32-C3 SuperMini",
-  "max_pin_current_ma": 20
+  "recommended_passives": [],
+  "pins": [
+    {
+      "name": "GPIO5",
+      "notes": "ADC2_CH0; safe general I/O",
+      "svg_x": 11.0,
+      "ny": 0.1776,
+      "svg_y": 38.0,
+      "side": "left",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "SPI_MISO"
+      ],
+      "aliases": [
+        "A5",
+        "5",
+        "MISO"
+      ],
+      "voltage": "3.3V",
+      "nx": 0.0629,
+      "type": "gpio",
+      "num": 1
+    },
+    {
+      "ny": 0.2777,
+      "svg_y": 59.43,
+      "name": "GPIO6",
+      "num": 2,
+      "aliases": [
+        "6",
+        "MOSI"
+      ],
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_MOSI"
+      ],
+      "notes": "Hardware SPI MOSI",
+      "type": "spi",
+      "nx": 0.0629,
+      "svg_x": 11.0,
+      "side": "left"
+    },
+    {
+      "nx": 0.0629,
+      "side": "left",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_CS"
+      ],
+      "svg_x": 11.0,
+      "voltage": "3.3V",
+      "notes": "Hardware SPI CS/SS",
+      "aliases": [
+        "7",
+        "SS",
+        "CS"
+      ],
+      "type": "spi",
+      "num": 3,
+      "name": "GPIO7",
+      "ny": 0.3778,
+      "svg_y": 80.86
+    },
+    {
+      "side": "left",
+      "type": "i2c",
+      "ny": 0.478,
+      "notes": "Default I2C SDA & onboard blue LED (active LOW); strapping pin (must not be held LOW at boot with GPIO9 LOW)",
+      "svg_x": 11.0,
+      "voltage": "3.3V",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "I2C_SDA"
+      ],
+      "svg_y": 102.29,
+      "strapping": true,
+      "num": 4,
+      "name": "GPIO8",
+      "aliases": [
+        "8",
+        "SDA",
+        "LED"
+      ],
+      "nx": 0.0629
+    },
+    {
+      "side": "left",
+      "type": "i2c",
+      "aliases": [
+        "9",
+        "SCL",
+        "BOOT"
+      ],
+      "nx": 0.0629,
+      "name": "GPIO9",
+      "notes": "Default I2C SCL & BOOT button; strapping pin (LOW enters download mode)",
+      "svg_x": 11.0,
+      "strapping": true,
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "I2C_SCL"
+      ],
+      "ny": 0.5781,
+      "svg_y": 123.71,
+      "voltage": "3.3V",
+      "num": 5
+    },
+    {
+      "nx": 0.0629,
+      "svg_x": 11.0,
+      "name": "GPIO10",
+      "notes": "Clean general-purpose GPIO",
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "ny": 0.6782,
+      "num": 6,
+      "svg_y": 145.14,
+      "side": "left",
+      "aliases": [
+        "10"
+      ],
+      "type": "gpio",
+      "voltage": "3.3V"
+    },
+    {
+      "name": "GPIO20",
+      "aliases": [
+        "20",
+        "RX",
+        "RX0",
+        "U0RXD"
+      ],
+      "notes": "Default UART0 RX",
+      "voltage": "3.3V",
+      "svg_x": 11.0,
+      "capabilities": [
+        "GPIO",
+        "UART_RX"
+      ],
+      "ny": 0.7784,
+      "svg_y": 166.57,
+      "side": "left",
+      "type": "uart",
+      "num": 7,
+      "nx": 0.0629
+    },
+    {
+      "type": "uart",
+      "num": 8,
+      "voltage": "3.3V",
+      "aliases": [
+        "21",
+        "TX",
+        "TX0",
+        "U0TXD"
+      ],
+      "nx": 0.0629,
+      "side": "left",
+      "svg_y": 188.0,
+      "ny": 0.8785,
+      "svg_x": 11.0,
+      "capabilities": [
+        "GPIO",
+        "UART_TX"
+      ],
+      "notes": "Default UART0 TX",
+      "name": "GPIO21"
+    },
+    {
+      "svg_y": 38.0,
+      "capabilities": [
+        "POWER_5V"
+      ],
+      "name": "5V",
+      "ny": 0.1776,
+      "num": 9,
+      "notes": "5V USB bus power input/output",
+      "type": "power",
+      "svg_x": 164.0,
+      "aliases": [
+        "VBUS",
+        "VIN"
+      ],
+      "side": "right",
+      "voltage": "5V",
+      "nx": 0.9371
+    },
+    {
+      "notes": "Common ground",
+      "ny": 0.2777,
+      "svg_x": 164.0,
+      "aliases": [
+        "G",
+        "GROUND"
+      ],
+      "voltage": "0V",
+      "name": "GND",
+      "capabilities": [
+        "GND"
+      ],
+      "num": 10,
+      "nx": 0.9371,
+      "type": "gnd",
+      "svg_y": 59.43,
+      "side": "right"
+    },
+    {
+      "notes": "3.3V regulated output (max ~500mA total)",
+      "svg_x": 164.0,
+      "aliases": [
+        "3.3V",
+        "VCC"
+      ],
+      "voltage": "3.3V",
+      "name": "3V3",
+      "ny": 0.3778,
+      "num": 11,
+      "type": "power",
+      "svg_y": 80.86,
+      "side": "right",
+      "nx": 0.9371,
+      "capabilities": [
+        "POWER_3V3"
+      ]
+    },
+    {
+      "num": 12,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "SPI_SCK"
+      ],
+      "nx": 0.9371,
+      "type": "spi",
+      "svg_x": 164.0,
+      "notes": "Hardware SPI SCK / ADC1_CH4",
+      "voltage": "3.3V",
+      "side": "right",
+      "aliases": [
+        "A4",
+        "4",
+        "SCK",
+        "SCLK"
+      ],
+      "ny": 0.478,
+      "name": "GPIO4",
+      "svg_y": 102.29
+    },
+    {
+      "side": "right",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "type": "adc",
+      "notes": "ADC1_CH3; clean GPIO",
+      "ny": 0.5781,
+      "voltage": "3.3V",
+      "svg_x": 164.0,
+      "aliases": [
+        "A3",
+        "3"
+      ],
+      "name": "GPIO3",
+      "svg_y": 123.71,
+      "num": 13,
+      "nx": 0.9371
+    },
+    {
+      "svg_y": 145.14,
+      "voltage": "3.3V",
+      "side": "right",
+      "nx": 0.9371,
+      "notes": "Strapping pin (keep floating or HIGH at boot)",
+      "svg_x": 164.0,
+      "type": "adc",
+      "name": "GPIO2",
+      "aliases": [
+        "A2",
+        "2"
+      ],
+      "ny": 0.6782,
+      "strapping": true,
+      "num": 14,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ]
+    },
+    {
+      "aliases": [
+        "A1",
+        "1"
+      ],
+      "svg_x": 164.0,
+      "voltage": "3.3V",
+      "notes": "ADC1_CH1; clean GPIO",
+      "name": "GPIO1",
+      "nx": 0.9371,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "svg_y": 166.57,
+      "num": 15,
+      "side": "right",
+      "ny": 0.7784,
+      "type": "adc"
+    },
+    {
+      "side": "right",
+      "type": "adc",
+      "notes": "ADC1_CH0; clean GPIO",
+      "svg_x": 164.0,
+      "ny": 0.8785,
+      "name": "GPIO0",
+      "voltage": "3.3V",
+      "aliases": [
+        "A0",
+        "0"
+      ],
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "svg_y": 188.0,
+      "nx": 0.9371,
+      "num": 16
+    }
+  ],
+  "notes": [
+    "All GPIOs are strictly 3.3V logic — never feed 5V directly into a GPIO without a level shifter or voltage divider.",
+    "Strapping pins: GPIO2, GPIO8, GPIO9 affect boot mode — avoid heavy pull-downs on GPIO2/GPIO8/GPIO9.",
+    "Default hardware I2C: SDA=GPIO8, SCL=GPIO9. Default SPI: SCK=GPIO4, MISO=GPIO5, MOSI=GPIO6, CS=GPIO7. Default UART0: RX=GPIO20, TX=GPIO21."
+  ],
+  "default_label": "C3",
+  "short_name": "ESP32-C3",
+  "verified": true
 }

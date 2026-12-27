@@ -358,18 +358,43 @@
                 <label class="tiny-lbl">Drawing Style</label>
                 <select id="edSpecStyle">
                   <option value="generic">Generic Breakout</option>
-                  <option value="rgb">RGB SMD LED</option>
-                  <option value="esp32_mini">ESP32 Mini / SuperMini</option>
-                  <option value="esp32_devkit">ESP32 DevKit</option>
-                  <option value="arduino_uno">Arduino Uno</option>
-                  <option value="mcu">MCU Dual-Row</option>
-                  <option value="oled">OLED Display</option>
-                  <option value="dht">DHT22 Sensor</option>
-                  <option value="buzzer">Piezo Buzzer</option>
-                  <option value="button">Push Button</option>
-                  <option value="ttl">USB-TTL Adapter</option>
-                  <option value="rf">RF 433 Module</option>
-                  <option value="lora">LoRa Module</option>
+                  <optgroup label="Actuators &amp; Motors">
+                    <option value="servo">Micro Servo Motor (SG90)</option>
+                    <option value="motor">DC / Stepper Motor</option>
+                    <option value="relay">Relay Module</option>
+                    <option value="buzzer">Piezo Buzzer</option>
+                    <option value="rgb">RGB SMD LED</option>
+                    <option value="led">Single LED / Lamp</option>
+                  </optgroup>
+                  <optgroup label="Sensors">
+                    <option value="ultrasonic">Ultrasonic Sensor (HC-SR04)</option>
+                    <option value="pir">PIR Motion Sensor (HC-SR501)</option>
+                    <option value="ldr">LDR Light Sensor (LM393)</option>
+                    <option value="hall">Hall Magnetic Sensor (KY-003)</option>
+                    <option value="dht">DHT11 / DHT22 Sensor</option>
+                    <option value="imu">IMU / Gyro / Accel (MPU6050)</option>
+                    <option value="sensor_gas">Gas / Smoke Sensor (MQ-2)</option>
+                    <option value="temp_probe">Temp / Pressure Sensor (BME/DS18)</option>
+                    <option value="button">Push Button / Switch</option>
+                    <option value="potentiometer">Potentiometer / Rotary Encoder</option>
+                  </optgroup>
+                  <optgroup label="MCUs &amp; Boards">
+                    <option value="esp32_mini">ESP32 Mini / SuperMini / Nano</option>
+                    <option value="esp32_devkit">ESP32 DevKit</option>
+                    <option value="arduino_uno">Arduino Uno</option>
+                    <option value="pico">Raspberry Pi / Pico</option>
+                    <option value="mcu">MCU Dual-Row</option>
+                  </optgroup>
+                  <optgroup label="Displays, RF &amp; Power">
+                    <option value="oled">OLED Display (SSD1306)</option>
+                    <option value="lcd">Character LCD (16×2 / 20×4)</option>
+                    <option value="rf">RF 433 MHz Module</option>
+                    <option value="lora">LoRa / nRF24 Transceiver</option>
+                    <option value="rfid">RFID / NFC Reader (RC522)</option>
+                    <option value="gps">GPS Module (NEO-6M)</option>
+                    <option value="ttl">USB-TTL Serial Adapter</option>
+                    <option value="power_module">Power / Buck / Boost / Battery</option>
+                  </optgroup>
                 </select>
               </div>
             </div>

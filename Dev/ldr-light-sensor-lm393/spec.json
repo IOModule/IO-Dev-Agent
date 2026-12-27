@@ -1,100 +1,97 @@
 {
-  "trusted_sources": [
-    {
-      "url": "https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/",
-      "name": "Random Nerd Tutorials — Photoresistor / LDR Sensor Guide"
-    }
-  ],
-  "short_name": "Photosensitive",
   "pins": [
     {
-      "voltage": "3.3V-5V",
+      "type": "power",
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "ny": 0.9214,
+      "notes": "3.3V–5V supply (use 3.3V for ESP32 / RPi)",
+      "side": "bottom",
       "num": 1,
       "svg_x": 24.0,
-      "nx": 0.1379,
-      "side": "bottom",
-      "svg_y": 115.0,
+      "voltage": "3.3V-5V",
       "aliases": [
         "3V3",
         "5V"
       ],
-      "capabilities": [
-        "POWER_IN"
-      ],
-      "ny": 0.9127,
+      "nx": 0.1446,
       "name": "VCC",
-      "notes": "3.3V–5V supply (use 3.3V for ESP32 / RPi)",
-      "type": "power"
+      "svg_y": 129.0
     },
     {
-      "voltage": "0V",
-      "name": "GND",
-      "svg_y": 115.0,
-      "type": "gnd",
-      "num": 2,
+      "ny": 0.9214,
+      "notes": "Ground",
+      "svg_x": 63.33,
       "aliases": [
         "G"
       ],
-      "svg_x": 66.0,
-      "ny": 0.9127,
-      "notes": "Ground",
-      "nx": 0.3793,
-      "side": "bottom",
       "capabilities": [
         "GND"
-      ]
+      ],
+      "voltage": "0V",
+      "name": "GND",
+      "num": 2,
+      "type": "gnd",
+      "nx": 0.3815,
+      "svg_y": 129.0,
+      "side": "bottom"
     },
     {
-      "num": 3,
-      "svg_x": 108.0,
-      "capabilities": [
-        "DIGITAL_OUT"
-      ],
-      "nx": 0.6207,
-      "side": "bottom",
-      "svg_y": 115.0,
-      "ny": 0.9127,
-      "name": "DO",
+      "notes": "Digital threshold output adjusted via onboard blue potentiometer",
+      "ny": 0.9214,
+      "svg_x": 102.67,
       "aliases": [
         "OUT",
         "SIG",
         "D0"
       ],
       "voltage": "3.3V-5V",
-      "notes": "Digital threshold output adjusted via onboard blue potentiometer",
-      "type": "signal"
+      "num": 3,
+      "name": "DO",
+      "nx": 0.6185,
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "type": "signal",
+      "svg_y": 129.0,
+      "side": "bottom"
     },
     {
       "capabilities": [
         "ANALOG_OUT"
       ],
-      "nx": 0.8621,
-      "side": "bottom",
+      "type": "adc",
+      "num": 4,
+      "svg_x": 142.0,
       "notes": "Continuous analog light-intensity voltage to MCU ADC pin",
-      "svg_x": 150.0,
+      "nx": 0.8554,
+      "side": "bottom",
+      "voltage": "3.3V-5V",
       "aliases": [
         "A0",
         "ANALOG"
       ],
-      "type": "adc",
-      "num": 4,
-      "svg_y": 115.0,
-      "voltage": "3.3V-5V",
+      "ny": 0.9214,
       "name": "AO",
-      "ny": 0.9127
+      "svg_y": 129.0
+    }
+  ],
+  "short_name": "Photosensitive",
+  "logic_level": "3.3V-5V",
+  "verified": true,
+  "canvas_size": {
+    "width": 166,
+    "height": 140
+  },
+  "variant": "4-Pin Photoresistor Module (DO + AO)",
+  "trusted_sources": [
+    {
+      "name": "Random Nerd Tutorials — Photoresistor / LDR Sensor Guide",
+      "url": "https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/"
     }
   ],
   "drawing_file": "drawing.svg",
-  "visual": {
-    "subtitle": "LDR Light",
-    "pcb_color": "#0F766E",
-    "style": "generic"
-  },
-  "logic_level": "3.3V-5V",
-  "default_label": "LDR",
-  "id": "ldr-light-sensor-lm393",
-  "category": "sensor",
-  "updated_at": "2026-12-27T17:02:48+00:00",
   "aliases": [
     "photosensitive sensor",
     "photosensitive sensor module",
@@ -105,18 +102,20 @@
     "photoresistor module",
     "lm393 ldr"
   ],
-  "name": "Photosensitive LDR Light Sensor (LM393)",
-  "variant": "4-Pin Photoresistor Module (DO + AO)",
   "operating_voltage": "3.3V–5V",
-  "recommended_passives": [],
+  "default_label": "LDR",
+  "id": "ldr-light-sensor-lm393",
   "notes": [
     "Power from 3.3V when connecting DO/AO to ESP32 or Raspberry Pi Pico so outputs stay within 3.3V.",
     "On 3-pin LM393 LDR modules (VCC, GND, DO), simply leave AO unconnected."
   ],
-  "canvas_size": {
-    "width": 174,
-    "height": 126
+  "created_at": "2026-12-27T16:14:37+00:00",
+  "updated_at": "2026-12-27T21:34:03+00:00",
+  "visual": {
+    "style": "ldr",
+    "subtitle": "LDR Light"
   },
-  "verified": true,
-  "created_at": "2026-12-27T16:14:37+00:00"
+  "recommended_passives": [],
+  "name": "Photosensitive LDR Light Sensor (LM393)",
+  "category": "sensor"
 }

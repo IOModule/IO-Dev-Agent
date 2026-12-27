@@ -919,7 +919,12 @@ function syncVisualEditsIntoSpec() {
   if (!editingSpecObj) return;
   editingSpecObj.name = $("edSpecName").value.trim() || editingSpecObj.name;
   editingSpecObj.short_name = editingSpecObj.name.slice(0, 14);
-  editingSpecObj.visual = { ...(editingSpecObj.visual || {}), style: $("edSpecStyle").value };
+  const prevStyle = (editingSpecObj.visual && editingSpecObj.visual.style) || "generic";
+  const nextStyle = $("edSpecStyle").value;
+  editingSpecObj.visual = { ...(editingSpecObj.visual || {}), style: nextStyle };
+  if (nextStyle !== prevStyle) {
+    delete editingSpecObj.visual.pcb_color;
+  }
   $("specJsonEditor").value = JSON.stringify(editingSpecObj, null, 2);
   refreshLivePreviewSvg();
 }

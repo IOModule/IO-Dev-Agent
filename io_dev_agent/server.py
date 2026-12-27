@@ -157,14 +157,16 @@ class _APIHandler(BaseHTTPRequestHandler):
                 if not isinstance(spec, dict):
                     return self._send_json({"error": "spec object required"}, status=400)
                 from .board_artist import generate_board_svg
-                svg_text, updated = generate_board_svg(self.orch.scout._normalize_spec(spec))
+                svg_text, updated = generate_board_svg(
+                    self.orch.scout._normalize_spec(spec, auto_infer_style=False)
+                )
                 return self._send_json({"svg": svg_text, "spec": updated})
 
             if path == "/api/dev/save":
                 spec = body.get("spec")
                 if not isinstance(spec, dict):
                     return self._send_json({"error": "spec object required"}, status=400)
-                saved = self.orch.scout.ingest_spec(spec)
+                saved = self.orch.scout.ingest_spec(spec, auto_infer_style=False)
                 return self._send_json({"spec": saved})
 
             if path == "/api/dev/sync-from-cloud":

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:02:48+00:00",
+  "updated_at": "2026-12-27T21:34:03+00:00",
   "count": 17,
   "components": {
     "active-buzzer": {
@@ -20,7 +20,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 2,
       "verified": true,
-      "updated_at": "2026-12-27T15:29:50+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "arduino-uno-r3": {
       "id": "arduino-uno-r3",
@@ -38,7 +38,7 @@
       "logic_level": "5V",
       "pin_count": 24,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "dht22": {
       "id": "dht22",
@@ -57,7 +57,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-27T15:29:50+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "esp32-c3-supermini": {
       "id": "esp32-c3-supermini",
@@ -76,7 +76,7 @@
       "logic_level": "3.3V",
       "pin_count": 16,
       "verified": true,
-      "updated_at": "2026-12-27T15:29:50+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "esp32-s3-devkitc1": {
       "id": "esp32-s3-devkitc1",
@@ -96,7 +96,7 @@
       "logic_level": "3.3V",
       "pin_count": 28,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "hall-sensor-ky003": {
       "id": "hall-sensor-ky003",
@@ -117,7 +117,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-27T16:14:37+00:00"
+      "updated_at": "2026-12-27T21:34:03+00:00"
     },
     "hc-sr04-ultrasonic": {
       "id": "hc-sr04-ultrasonic",
@@ -135,7 +135,7 @@
       "logic_level": "5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-27T16:14:37+00:00"
+      "updated_at": "2026-12-27T21:34:03+00:00"
     },
     "ldr-light-sensor-lm393": {
       "id": "ldr-light-sensor-lm393",
@@ -157,7 +157,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-27T17:02:48+00:00"
+      "updated_at": "2026-12-27T21:34:03+00:00"
     },
     "lora-ra02-sx1278": {
       "id": "lora-ra02-sx1278",
@@ -177,7 +177,7 @@
       "logic_level": "3.3V",
       "pin_count": 8,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "oled-ssd1306-i2c": {
       "id": "oled-ssd1306-i2c",
@@ -197,7 +197,7 @@
       "logic_level": "3.3V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-27T15:29:50+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "pir-hc-sr501": {
       "id": "pir-hc-sr501",
@@ -217,7 +217,7 @@
       "logic_level": "3.3V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-27T16:14:37+00:00"
+      "updated_at": "2026-12-27T21:34:03+00:00"
     },
     "push-button-module": {
       "id": "push-button-module",
@@ -239,7 +239,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "relay-1ch-5v": {
       "id": "relay-1ch-5v",
@@ -257,7 +257,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-27T16:14:37+00:00"
+      "updated_at": "2026-12-27T21:34:03+00:00"
     },
     "rf433-tx-fs1000a": {
       "id": "rf433-tx-fs1000a",
@@ -277,7 +277,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 3,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "rgb-led-smd": {
       "id": "rgb-led-smd",
@@ -297,7 +297,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-27T15:29:50+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "usb-ttl-ft232": {
       "id": "usb-ttl-ft232",
@@ -318,7 +318,7 @@
       "logic_level": "3.3V",
       "pin_count": 6,
       "verified": true,
-      "updated_at": "2026-12-27T15:29:50+00:00"
+      "updated_at": "2026-12-27T21:28:36+00:00"
     },
     "nrf24l01-transceiver": {
       "id": "nrf24l01-transceiver",
@@ -336,7 +336,7 @@
       "logic_level": "3.3V",
       "pin_count": 8,
       "verified": true,
-      "updated_at": "2026-12-27T17:01:30+00:00"
+      "updated_at": "2026-12-27T21:34:03+00:00"
     }
   }
 }

@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-from .board_artist import generate_board_svg
+from .board_artist import generate_board_svg, infer_board_style
 from .datasheet_kb import lookup_verified_kb
 from .library import DevLibrary
 from .models import load_local_settings, slugify
@@ -67,7 +67,7 @@ Given a component name and reference snippets from trusted datasheets/pinout gui
   "max_pin_current_ma": 20,
   "verified": true,
   "visual": {
-    "style": "esp32_devkit | esp32_mini | arduino_uno | pico | mcu | oled | dht | buzzer | rgb | button | ttl | rf | lora | generic",
+    "style": "esp32_devkit | esp32_mini | arduino_uno | pico | mcu | oled | lcd | dht | buzzer | rgb | led | button | servo | motor | relay | ultrasonic | pir | ldr | hall | rfid | gps | imu | potentiometer | sensor_gas | temp_probe | power_module | ttl | rf | lora | generic",
     "pcb_color": "#1E293B",
     "subtitle": "Short chip/freq subtitle",
     "has_antenna": false
@@ -211,7 +211,7 @@ class PinoutScout:
             "search_hits": clean_hits,
         }
 
-    def _normalize_spec(self, raw_spec: dict[str, Any]) -> dict[str, Any]:
+    def _normalize_spec(self, raw_spec: dict[str, Any], *, auto_infer_style: bool = True) -> dict[str, Any]:
         spec = dict(raw_spec)
         spec["id"] = slugify(spec.get("id") or spec.get("name") or "component")
         spec.setdefault("name", spec["id"].replace("-", " ").title())
@@ -225,11 +225,18 @@ class PinoutScout:
         spec.setdefault("notes", [])
         spec.setdefault("recommended_passives", [])
         spec.setdefault("trusted_sources", [])
+        visual = dict(spec.get("visual") or {})
+        if auto_infer_style and (visual.get("style") or "").strip().lower() in ("", "auto", "generic"):
+            inferred = infer_board_style(spec)
+            visual["style"] = inferred
+            if not visual.get("pcb_color") or visual.get("pcb_color") == "#334155":
+                visual.pop("pcb_color", None)
+        spec["visual"] = visual
         return spec
 
-    def ingest_spec(self, raw_spec: dict[str, Any]) -> dict[str, Any]:
+    def ingest_spec(self, raw_spec: dict[str, Any], *, auto_infer_style: bool = True) -> dict[str, Any]:
         """Validate a researched spec, run Board Artist to draw SVG + pin coords, and save to Dev/."""
-        spec = self._normalize_spec(raw_spec)
+        spec = self._normalize_spec(raw_spec, auto_infer_style=auto_infer_style)
         svg_text, updated_spec = generate_board_svg(spec)
         return self.library.save_component(updated_spec, svg_content=svg_text)
 

@@ -1,10 +1,93 @@
 {
-  "id": "hc-sr04-ultrasonic",
-  "name": "HC-SR04 Ultrasonic Distance Sensor",
+  "recommended_passives": [
+    {
+      "purpose": "Voltage divider on ECHO pin for 3.3V MCUs",
+      "value": "1kΩ + 2kΩ",
+      "qty": 1,
+      "type": "resistor"
+    }
+  ],
+  "verified": true,
   "short_name": "HC-SR04",
-  "variant": "4-Pin Ultrasonic (2cm–400cm)",
-  "category": "sensor",
+  "drawing_file": "drawing.svg",
   "default_label": "US",
+  "pins": [
+    {
+      "capabilities": [
+        "POWER_5V"
+      ],
+      "name": "VCC",
+      "notes": "5V supply",
+      "ny": 0.9167,
+      "svg_x": 24.0,
+      "aliases": [
+        "5V"
+      ],
+      "voltage": "5V",
+      "svg_y": 121.0,
+      "side": "bottom",
+      "nx": 0.129,
+      "num": 1,
+      "type": "power"
+    },
+    {
+      "name": "TRIG",
+      "svg_y": 121.0,
+      "ny": 0.9167,
+      "capabilities": [
+        "DIGITAL_IN"
+      ],
+      "side": "bottom",
+      "aliases": [
+        "TRIGGER"
+      ],
+      "voltage": "3.3V-5V",
+      "notes": "10µs trigger pulse from MCU",
+      "svg_x": 70.0,
+      "nx": 0.3763,
+      "num": 2,
+      "type": "signal"
+    },
+    {
+      "svg_y": 121.0,
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "ny": 0.9167,
+      "name": "ECHO",
+      "num": 3,
+      "notes": "5V echo output! Use 1kΩ+2kΩ voltage divider into 3.3V ESP32/RPi!",
+      "svg_x": 116.0,
+      "type": "signal",
+      "nx": 0.6237,
+      "aliases": [
+        "OUT"
+      ],
+      "side": "bottom",
+      "voltage": "5V"
+    },
+    {
+      "capabilities": [
+        "GND"
+      ],
+      "name": "GND",
+      "svg_x": 162.0,
+      "notes": "Ground",
+      "nx": 0.871,
+      "svg_y": 121.0,
+      "num": 4,
+      "aliases": [
+        "G"
+      ],
+      "ny": 0.9167,
+      "side": "bottom",
+      "voltage": "0V",
+      "type": "gnd"
+    }
+  ],
+  "notes": [
+    "ECHO outputs 5V — ALWAYS use a 1kΩ / 2kΩ voltage divider when connecting to 3.3V MCUs (ESP32, Raspberry Pi)."
+  ],
   "aliases": [
     "hc-sr04",
     "hcsr04",
@@ -12,109 +95,25 @@
     "distance sensor"
   ],
   "operating_voltage": "5V (HC-SR04P supports 3.3V)",
+  "id": "hc-sr04-ultrasonic",
   "logic_level": "5V",
-  "verified": true,
-  "visual": {
-    "style": "generic",
-    "pcb_color": "#1D4ED8",
-    "subtitle": "Ultrasonic"
+  "variant": "4-Pin Ultrasonic (2cm–400cm)",
+  "canvas_size": {
+    "width": 186,
+    "height": 132
   },
-  "pins": [
-    {
-      "num": 1,
-      "name": "VCC",
-      "aliases": [
-        "5V"
-      ],
-      "side": "bottom",
-      "type": "power",
-      "voltage": "5V",
-      "capabilities": [
-        "POWER_5V"
-      ],
-      "notes": "5V supply",
-      "svg_x": 24.0,
-      "svg_y": 115.0,
-      "nx": 0.1379,
-      "ny": 0.9127
-    },
-    {
-      "num": 2,
-      "name": "TRIG",
-      "aliases": [
-        "TRIGGER"
-      ],
-      "side": "bottom",
-      "type": "signal",
-      "voltage": "3.3V-5V",
-      "capabilities": [
-        "DIGITAL_IN"
-      ],
-      "notes": "10µs trigger pulse from MCU",
-      "svg_x": 66.0,
-      "svg_y": 115.0,
-      "nx": 0.3793,
-      "ny": 0.9127
-    },
-    {
-      "num": 3,
-      "name": "ECHO",
-      "aliases": [
-        "OUT"
-      ],
-      "side": "bottom",
-      "type": "signal",
-      "voltage": "5V",
-      "capabilities": [
-        "DIGITAL_OUT"
-      ],
-      "notes": "5V echo output! Use 1kΩ+2kΩ voltage divider into 3.3V ESP32/RPi!",
-      "svg_x": 108.0,
-      "svg_y": 115.0,
-      "nx": 0.6207,
-      "ny": 0.9127
-    },
-    {
-      "num": 4,
-      "name": "GND",
-      "aliases": [
-        "G"
-      ],
-      "side": "bottom",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground",
-      "svg_x": 150.0,
-      "svg_y": 115.0,
-      "nx": 0.8621,
-      "ny": 0.9127
-    }
-  ],
-  "notes": [
-    "ECHO outputs 5V — ALWAYS use a 1kΩ / 2kΩ voltage divider when connecting to 3.3V MCUs (ESP32, Raspberry Pi)."
-  ],
-  "recommended_passives": [
-    {
-      "type": "resistor",
-      "value": "1kΩ + 2kΩ",
-      "qty": 1,
-      "purpose": "Voltage divider on ECHO pin for 3.3V MCUs"
-    }
-  ],
   "trusted_sources": [
     {
-      "name": "Last Minute Engineers — HC-SR04 Guide",
-      "url": "https://lastminuteengineers.com/arduino-sr04-ultrasonic-sensor-tutorial/"
+      "url": "https://lastminuteengineers.com/arduino-sr04-ultrasonic-sensor-tutorial/",
+      "name": "Last Minute Engineers — HC-SR04 Guide"
     }
   ],
-  "canvas_size": {
-    "width": 174,
-    "height": 126
-  },
+  "updated_at": "2026-12-27T21:34:03+00:00",
   "created_at": "2026-12-27T16:14:37+00:00",
-  "updated_at": "2026-12-27T16:14:37+00:00",
-  "drawing_file": "drawing.svg"
+  "name": "HC-SR04 Ultrasonic Distance Sensor",
+  "category": "sensor",
+  "visual": {
+    "subtitle": "Ultrasonic",
+    "style": "ultrasonic"
+  }
 }

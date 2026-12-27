@@ -1,10 +1,91 @@
 {
-  "id": "pir-hc-sr501",
-  "name": "HC-SR501 PIR Motion Sensor",
-  "short_name": "PIR SR501",
-  "variant": "3-Pin Passive Infrared Sensor",
-  "category": "sensor",
   "default_label": "PIR",
+  "recommended_passives": [],
+  "short_name": "PIR SR501",
+  "verified": true,
+  "name": "HC-SR501 PIR Motion Sensor",
+  "id": "pir-hc-sr501",
+  "trusted_sources": [
+    {
+      "url": "https://lastminuteengineers.com/pir-sensor-arduino-tutorial/",
+      "name": "Last Minute Engineers — HC-SR501 PIR Guide"
+    }
+  ],
+  "pins": [
+    {
+      "aliases": [
+        "5V"
+      ],
+      "voltage": "5V",
+      "ny": 0.9276,
+      "svg_y": 141.0,
+      "name": "VCC",
+      "num": 1,
+      "notes": "5V supply",
+      "type": "power",
+      "svg_x": 24.0,
+      "nx": 0.1538,
+      "side": "bottom",
+      "capabilities": [
+        "POWER_5V"
+      ]
+    },
+    {
+      "aliases": [
+        "SIG",
+        "DATA"
+      ],
+      "num": 2,
+      "voltage": "3.3V",
+      "nx": 0.5,
+      "svg_y": 141.0,
+      "name": "OUT",
+      "svg_x": 78.0,
+      "notes": "3.3V HIGH when motion detected (safe for ESP32 & Arduino)",
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "ny": 0.9276,
+      "type": "signal",
+      "side": "bottom"
+    },
+    {
+      "voltage": "0V",
+      "aliases": [
+        "G"
+      ],
+      "side": "bottom",
+      "nx": 0.8462,
+      "capabilities": [
+        "GND"
+      ],
+      "svg_y": 141.0,
+      "type": "gnd",
+      "num": 3,
+      "name": "GND",
+      "ny": 0.9276,
+      "svg_x": 132.0,
+      "notes": "Ground"
+    }
+  ],
+  "created_at": "2026-12-27T16:14:37+00:00",
+  "updated_at": "2026-12-27T21:34:03+00:00",
+  "operating_voltage": "5V (4.5V–20V)",
+  "category": "sensor",
+  "variant": "3-Pin Passive Infrared Sensor",
+  "visual": {
+    "style": "pir",
+    "subtitle": "PIR Motion"
+  },
+  "canvas_size": {
+    "width": 156,
+    "height": 152
+  },
+  "logic_level": "3.3V",
+  "drawing_file": "drawing.svg",
+  "notes": [
+    "Output is 3.3V logic (safe for both 3.3V ESP32/RPi and 5V Arduino). Allow 30–60s warm-up after power-on."
+  ],
   "aliases": [
     "pir",
     "pir module",
@@ -12,87 +93,5 @@
     "hcsr501",
     "motion sensor",
     "pir sensor"
-  ],
-  "operating_voltage": "5V (4.5V–20V)",
-  "logic_level": "3.3V",
-  "verified": true,
-  "visual": {
-    "style": "generic",
-    "pcb_color": "#15803D",
-    "subtitle": "PIR Motion"
-  },
-  "pins": [
-    {
-      "num": 1,
-      "name": "VCC",
-      "aliases": [
-        "5V"
-      ],
-      "side": "bottom",
-      "type": "power",
-      "voltage": "5V",
-      "capabilities": [
-        "POWER_5V"
-      ],
-      "notes": "5V supply",
-      "svg_x": 24.0,
-      "svg_y": 115.0,
-      "nx": 0.1538,
-      "ny": 0.9127
-    },
-    {
-      "num": 2,
-      "name": "OUT",
-      "aliases": [
-        "SIG",
-        "DATA"
-      ],
-      "side": "bottom",
-      "type": "signal",
-      "voltage": "3.3V",
-      "capabilities": [
-        "DIGITAL_OUT"
-      ],
-      "notes": "3.3V HIGH when motion detected (safe for ESP32 & Arduino)",
-      "svg_x": 78.0,
-      "svg_y": 115.0,
-      "nx": 0.5,
-      "ny": 0.9127
-    },
-    {
-      "num": 3,
-      "name": "GND",
-      "aliases": [
-        "G"
-      ],
-      "side": "bottom",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground",
-      "svg_x": 132.0,
-      "svg_y": 115.0,
-      "nx": 0.8462,
-      "ny": 0.9127
-    }
-  ],
-  "notes": [
-    "Output is 3.3V logic (safe for both 3.3V ESP32/RPi and 5V Arduino). Allow 30–60s warm-up after power-on."
-  ],
-  "recommended_passives": [],
-  "trusted_sources": [
-    {
-      "name": "Last Minute Engineers — HC-SR501 PIR Guide",
-      "url": "https://lastminuteengineers.com/pir-sensor-arduino-tutorial/"
-    }
-  ],
-  "canvas_size": {
-    "width": 156,
-    "height": 126
-  },
-  "created_at": "2026-12-27T16:14:37+00:00",
-  "updated_at": "2026-12-27T16:14:37+00:00",
-  "drawing_file": "drawing.svg"
+  ]
 }

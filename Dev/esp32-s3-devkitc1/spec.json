@@ -1,10 +1,579 @@
 {
-  "id": "esp32-s3-devkitc1",
-  "name": "ESP32-S3-DevKitC-1",
+  "verified": true,
   "short_name": "ESP32-S3",
-  "variant": "DevKitC-1 (N8R2 / N16R8, 44-pin)",
-  "category": "mcu",
-  "default_label": "S3",
+  "operating_voltage": "3.3V (5V via USB-C or 5V pin)",
+  "pins": [
+    {
+      "side": "left",
+      "capabilities": [
+        "POWER_3V3"
+      ],
+      "voltage": "3.3V",
+      "type": "power",
+      "svg_y": 38.0,
+      "aliases": [
+        "3.3V",
+        "VCC"
+      ],
+      "ny": 0.1187,
+      "name": "3V3",
+      "nx": 0.0524,
+      "notes": "3.3V regulated power",
+      "num": 1,
+      "svg_x": 11.0
+    },
+    {
+      "voltage": "3.3V",
+      "aliases": [
+        "EN",
+        "RESET"
+      ],
+      "side": "left",
+      "nx": 0.0524,
+      "svg_y": 57.69,
+      "type": "reset",
+      "capabilities": [
+        "RESET"
+      ],
+      "num": 2,
+      "name": "RST",
+      "ny": 0.1803,
+      "svg_x": 11.0,
+      "notes": "Chip enable / reset"
+    },
+    {
+      "name": "GPIO4",
+      "notes": "ADC1_CH3; safe GPIO",
+      "svg_x": 11.0,
+      "ny": 0.2418,
+      "svg_y": 77.38,
+      "side": "left",
+      "type": "adc",
+      "aliases": [
+        "4"
+      ],
+      "nx": 0.0524,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "TOUCH"
+      ],
+      "num": 3,
+      "voltage": "3.3V"
+    },
+    {
+      "voltage": "3.3V",
+      "aliases": [
+        "5"
+      ],
+      "side": "left",
+      "nx": 0.0524,
+      "svg_x": 11.0,
+      "type": "adc",
+      "notes": "ADC1_CH4; safe GPIO",
+      "name": "GPIO5",
+      "num": 4,
+      "svg_y": 97.08,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "TOUCH"
+      ],
+      "ny": 0.3034
+    },
+    {
+      "type": "adc",
+      "num": 5,
+      "svg_y": 116.77,
+      "nx": 0.0524,
+      "side": "left",
+      "svg_x": 11.0,
+      "voltage": "3.3V",
+      "aliases": [
+        "6"
+      ],
+      "notes": "ADC1_CH5; safe GPIO",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "TOUCH"
+      ],
+      "ny": 0.3649,
+      "name": "GPIO6"
+    },
+    {
+      "name": "GPIO7",
+      "svg_y": 136.46,
+      "ny": 0.4264,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "TOUCH"
+      ],
+      "side": "left",
+      "nx": 0.0524,
+      "notes": "ADC1_CH6; safe GPIO",
+      "svg_x": 11.0,
+      "num": 6,
+      "aliases": [
+        "7"
+      ],
+      "type": "adc",
+      "voltage": "3.3V"
+    },
+    {
+      "type": "i2c",
+      "num": 7,
+      "nx": 0.0524,
+      "svg_x": 11.0,
+      "notes": "Common I2C SDA",
+      "voltage": "3.3V",
+      "side": "left",
+      "aliases": [
+        "8",
+        "SDA"
+      ],
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "I2C_SDA"
+      ],
+      "ny": 0.488,
+      "name": "GPIO8",
+      "svg_y": 156.15
+    },
+    {
+      "side": "left",
+      "nx": 0.0524,
+      "voltage": "3.3V",
+      "svg_y": 175.85,
+      "aliases": [
+        "9",
+        "SCL"
+      ],
+      "type": "i2c",
+      "num": 8,
+      "ny": 0.5495,
+      "name": "GPIO9",
+      "svg_x": 11.0,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "I2C_SCL"
+      ],
+      "notes": "Common I2C SCL"
+    },
+    {
+      "notes": "SPI2 CS",
+      "svg_x": 11.0,
+      "name": "GPIO10",
+      "ny": 0.6111,
+      "num": 9,
+      "aliases": [
+        "10",
+        "CS",
+        "SS"
+      ],
+      "voltage": "3.3V",
+      "type": "spi",
+      "svg_y": 195.54,
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM",
+        "SPI_CS"
+      ],
+      "nx": 0.0524,
+      "side": "left"
+    },
+    {
+      "svg_x": 11.0,
+      "num": 10,
+      "nx": 0.0524,
+      "notes": "SPI2 MOSI",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_MOSI"
+      ],
+      "name": "GPIO11",
+      "ny": 0.6726,
+      "type": "spi",
+      "svg_y": 215.23,
+      "side": "left",
+      "aliases": [
+        "11",
+        "MOSI"
+      ],
+      "voltage": "3.3V"
+    },
+    {
+      "type": "spi",
+      "num": 11,
+      "voltage": "3.3V",
+      "aliases": [
+        "12",
+        "SCK",
+        "SCLK"
+      ],
+      "nx": 0.0524,
+      "svg_y": 234.92,
+      "side": "left",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_SCK"
+      ],
+      "svg_x": 11.0,
+      "notes": "SPI2 SCK",
+      "name": "GPIO12",
+      "ny": 0.7341
+    },
+    {
+      "type": "spi",
+      "num": 12,
+      "svg_x": 11.0,
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "SPI_MISO"
+      ],
+      "notes": "SPI2 MISO",
+      "nx": 0.0524,
+      "side": "left",
+      "voltage": "3.3V",
+      "ny": 0.7957,
+      "aliases": [
+        "13",
+        "MISO"
+      ],
+      "name": "GPIO13",
+      "svg_y": 254.62
+    },
+    {
+      "capabilities": [
+        "POWER_5V"
+      ],
+      "name": "5V",
+      "nx": 0.0524,
+      "svg_x": 11.0,
+      "notes": "5V input/output",
+      "num": 13,
+      "svg_y": 274.31,
+      "side": "left",
+      "ny": 0.8572,
+      "aliases": [
+        "VBUS",
+        "VIN"
+      ],
+      "voltage": "5V",
+      "type": "power"
+    },
+    {
+      "type": "gnd",
+      "notes": "Ground",
+      "svg_x": 11.0,
+      "side": "left",
+      "ny": 0.9187,
+      "capabilities": [
+        "GND"
+      ],
+      "num": 14,
+      "name": "GND",
+      "voltage": "0V",
+      "svg_y": 294.0,
+      "nx": 0.0524,
+      "aliases": [
+        "G",
+        "GROUND"
+      ]
+    },
+    {
+      "name": "GND2",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Ground (right rail)",
+      "svg_x": 199.0,
+      "ny": 0.1187,
+      "svg_y": 38.0,
+      "side": "right",
+      "aliases": [
+        "GND_R"
+      ],
+      "voltage": "0V",
+      "type": "gnd",
+      "nx": 0.9476,
+      "num": 15
+    },
+    {
+      "notes": "Default UART0 TX",
+      "svg_x": 199.0,
+      "ny": 0.1803,
+      "name": "GPIO43",
+      "num": 16,
+      "type": "uart",
+      "aliases": [
+        "43",
+        "TX",
+        "TX0",
+        "U0TXD"
+      ],
+      "svg_y": 57.69,
+      "voltage": "3.3V",
+      "nx": 0.9476,
+      "capabilities": [
+        "GPIO",
+        "UART_TX"
+      ],
+      "side": "right"
+    },
+    {
+      "side": "right",
+      "nx": 0.9476,
+      "svg_x": 199.0,
+      "type": "uart",
+      "notes": "Default UART0 RX",
+      "num": 17,
+      "voltage": "3.3V",
+      "aliases": [
+        "44",
+        "RX",
+        "RX0",
+        "U0RXD"
+      ],
+      "name": "GPIO44",
+      "ny": 0.2418,
+      "svg_y": 77.38,
+      "capabilities": [
+        "GPIO",
+        "UART_RX"
+      ]
+    },
+    {
+      "ny": 0.3034,
+      "type": "adc",
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "num": 18,
+      "notes": "ADC1_CH0; safe GPIO",
+      "side": "right",
+      "svg_x": 199.0,
+      "nx": 0.9476,
+      "voltage": "3.3V",
+      "aliases": [
+        "1"
+      ],
+      "name": "GPIO1",
+      "svg_y": 97.08
+    },
+    {
+      "capabilities": [
+        "GPIO",
+        "ADC",
+        "PWM"
+      ],
+      "num": 19,
+      "type": "adc",
+      "svg_x": 199.0,
+      "nx": 0.9476,
+      "notes": "ADC1_CH1; safe GPIO",
+      "side": "right",
+      "voltage": "3.3V",
+      "aliases": [
+        "2"
+      ],
+      "ny": 0.3649,
+      "name": "GPIO2",
+      "svg_y": 116.77
+    },
+    {
+      "svg_y": 136.46,
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "name": "GPIO42",
+      "ny": 0.4264,
+      "aliases": [
+        "42"
+      ],
+      "voltage": "3.3V",
+      "side": "right",
+      "notes": "General I/O (JTAG MTMS)",
+      "svg_x": 199.0,
+      "type": "gpio",
+      "nx": 0.9476,
+      "num": 20
+    },
+    {
+      "type": "gpio",
+      "ny": 0.488,
+      "num": 21,
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "side": "right",
+      "svg_y": 156.15,
+      "nx": 0.9476,
+      "name": "GPIO41",
+      "notes": "General I/O (JTAG MTDI)",
+      "voltage": "3.3V",
+      "svg_x": 199.0,
+      "aliases": [
+        "41"
+      ]
+    },
+    {
+      "type": "gpio",
+      "num": 22,
+      "nx": 0.9476,
+      "side": "right",
+      "svg_y": 175.85,
+      "voltage": "3.3V",
+      "aliases": [
+        "40"
+      ],
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "svg_x": 199.0,
+      "notes": "General I/O (JTAG MTDO)",
+      "name": "GPIO40",
+      "ny": 0.5495
+    },
+    {
+      "aliases": [
+        "39"
+      ],
+      "voltage": "3.3V",
+      "num": 23,
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "svg_y": 195.54,
+      "nx": 0.9476,
+      "name": "GPIO39",
+      "svg_x": 199.0,
+      "notes": "General I/O (JTAG MTCK)",
+      "type": "gpio",
+      "ny": 0.6111,
+      "side": "right"
+    },
+    {
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "side": "right",
+      "nx": 0.9476,
+      "voltage": "3.3V",
+      "svg_x": 199.0,
+      "type": "gpio",
+      "aliases": [
+        "38",
+        "RGB_LED"
+      ],
+      "notes": "Onboard NeoPixel RGB LED on v1.1",
+      "num": 24,
+      "name": "GPIO38",
+      "ny": 0.6726,
+      "svg_y": 215.23
+    },
+    {
+      "side": "right",
+      "type": "gpio",
+      "nx": 0.9476,
+      "svg_x": 199.0,
+      "notes": "Safe GPIO",
+      "num": 25,
+      "name": "GPIO21",
+      "capabilities": [
+        "GPIO",
+        "PWM"
+      ],
+      "svg_y": 234.92,
+      "voltage": "3.3V",
+      "aliases": [
+        "21"
+      ],
+      "ny": 0.7341
+    },
+    {
+      "notes": "Often used as UART1 RX",
+      "svg_x": 199.0,
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "UART_RX"
+      ],
+      "name": "GPIO18",
+      "num": 26,
+      "ny": 0.7957,
+      "type": "uart",
+      "svg_y": 254.62,
+      "aliases": [
+        "18",
+        "RX1"
+      ],
+      "voltage": "3.3V",
+      "side": "right",
+      "nx": 0.9476
+    },
+    {
+      "type": "uart",
+      "capabilities": [
+        "GPIO",
+        "PWM",
+        "UART_TX"
+      ],
+      "notes": "Often used as UART1 TX",
+      "svg_x": 199.0,
+      "side": "right",
+      "ny": 0.8572,
+      "num": 27,
+      "name": "GPIO17",
+      "svg_y": 274.31,
+      "nx": 0.9476,
+      "voltage": "3.3V",
+      "aliases": [
+        "17",
+        "TX1"
+      ]
+    },
+    {
+      "name": "GPIO0",
+      "nx": 0.9476,
+      "strapping": true,
+      "aliases": [
+        "0",
+        "BOOT"
+      ],
+      "capabilities": [
+        "GPIO"
+      ],
+      "notes": "BOOT strapping pin (pulling LOW at reset enters bootloader)",
+      "svg_x": 199.0,
+      "ny": 0.9187,
+      "svg_y": 294.0,
+      "side": "right",
+      "type": "gpio",
+      "num": 28,
+      "voltage": "3.3V"
+    }
+  ],
   "aliases": [
     "esp32 s3",
     "esp32-s3",
@@ -13,610 +582,41 @@
     "esp32 s3 devkit",
     "devkitc-1"
   ],
-  "operating_voltage": "3.3V (5V via USB-C or 5V pin)",
-  "logic_level": "3.3V",
-  "max_pin_current_ma": 20,
-  "verified": true,
+  "drawing_file": "drawing.svg",
   "visual": {
     "style": "esp32_devkit",
     "pcb_color": "#1E2430",
-    "subtitle": "DevKitC-1",
-    "has_antenna": true
+    "has_antenna": true,
+    "subtitle": "DevKitC-1"
   },
-  "pins": [
-    {
-      "num": 1,
-      "name": "3V3",
-      "aliases": [
-        "3.3V",
-        "VCC"
-      ],
-      "side": "left",
-      "type": "power",
-      "voltage": "3.3V",
-      "capabilities": [
-        "POWER_3V3"
-      ],
-      "notes": "3.3V regulated power",
-      "svg_x": 11.0,
-      "svg_y": 38.0,
-      "nx": 0.0524,
-      "ny": 0.1195
-    },
-    {
-      "num": 2,
-      "name": "RST",
-      "aliases": [
-        "EN",
-        "RESET"
-      ],
-      "side": "left",
-      "type": "reset",
-      "voltage": "3.3V",
-      "capabilities": [
-        "RESET"
-      ],
-      "notes": "Chip enable / reset",
-      "svg_x": 11.0,
-      "svg_y": 57.54,
-      "nx": 0.0524,
-      "ny": 0.1809
-    },
-    {
-      "num": 3,
-      "name": "GPIO4",
-      "aliases": [
-        "4"
-      ],
-      "side": "left",
-      "type": "adc",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "TOUCH"
-      ],
-      "notes": "ADC1_CH3; safe GPIO",
-      "svg_x": 11.0,
-      "svg_y": 77.08,
-      "nx": 0.0524,
-      "ny": 0.2424
-    },
-    {
-      "num": 4,
-      "name": "GPIO5",
-      "aliases": [
-        "5"
-      ],
-      "side": "left",
-      "type": "adc",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "TOUCH"
-      ],
-      "notes": "ADC1_CH4; safe GPIO",
-      "svg_x": 11.0,
-      "svg_y": 96.62,
-      "nx": 0.0524,
-      "ny": 0.3038
-    },
-    {
-      "num": 5,
-      "name": "GPIO6",
-      "aliases": [
-        "6"
-      ],
-      "side": "left",
-      "type": "adc",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "TOUCH"
-      ],
-      "notes": "ADC1_CH5; safe GPIO",
-      "svg_x": 11.0,
-      "svg_y": 116.15,
-      "nx": 0.0524,
-      "ny": 0.3653
-    },
-    {
-      "num": 6,
-      "name": "GPIO7",
-      "aliases": [
-        "7"
-      ],
-      "side": "left",
-      "type": "adc",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "TOUCH"
-      ],
-      "notes": "ADC1_CH6; safe GPIO",
-      "svg_x": 11.0,
-      "svg_y": 135.69,
-      "nx": 0.0524,
-      "ny": 0.4267
-    },
-    {
-      "num": 7,
-      "name": "GPIO8",
-      "aliases": [
-        "8",
-        "SDA"
-      ],
-      "side": "left",
-      "type": "i2c",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "I2C_SDA"
-      ],
-      "notes": "Common I2C SDA",
-      "svg_x": 11.0,
-      "svg_y": 155.23,
-      "nx": 0.0524,
-      "ny": 0.4881
-    },
-    {
-      "num": 8,
-      "name": "GPIO9",
-      "aliases": [
-        "9",
-        "SCL"
-      ],
-      "side": "left",
-      "type": "i2c",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "I2C_SCL"
-      ],
-      "notes": "Common I2C SCL",
-      "svg_x": 11.0,
-      "svg_y": 174.77,
-      "nx": 0.0524,
-      "ny": 0.5496
-    },
-    {
-      "num": 9,
-      "name": "GPIO10",
-      "aliases": [
-        "10",
-        "CS",
-        "SS"
-      ],
-      "side": "left",
-      "type": "spi",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM",
-        "SPI_CS"
-      ],
-      "notes": "SPI2 CS",
-      "svg_x": 11.0,
-      "svg_y": 194.31,
-      "nx": 0.0524,
-      "ny": 0.611
-    },
-    {
-      "num": 10,
-      "name": "GPIO11",
-      "aliases": [
-        "11",
-        "MOSI"
-      ],
-      "side": "left",
-      "type": "spi",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "SPI_MOSI"
-      ],
-      "notes": "SPI2 MOSI",
-      "svg_x": 11.0,
-      "svg_y": 213.85,
-      "nx": 0.0524,
-      "ny": 0.6725
-    },
-    {
-      "num": 11,
-      "name": "GPIO12",
-      "aliases": [
-        "12",
-        "SCK",
-        "SCLK"
-      ],
-      "side": "left",
-      "type": "spi",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "SPI_SCK"
-      ],
-      "notes": "SPI2 SCK",
-      "svg_x": 11.0,
-      "svg_y": 233.38,
-      "nx": 0.0524,
-      "ny": 0.7339
-    },
-    {
-      "num": 12,
-      "name": "GPIO13",
-      "aliases": [
-        "13",
-        "MISO"
-      ],
-      "side": "left",
-      "type": "spi",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "SPI_MISO"
-      ],
-      "notes": "SPI2 MISO",
-      "svg_x": 11.0,
-      "svg_y": 252.92,
-      "nx": 0.0524,
-      "ny": 0.7954
-    },
-    {
-      "num": 13,
-      "name": "5V",
-      "aliases": [
-        "VBUS",
-        "VIN"
-      ],
-      "side": "left",
-      "type": "power",
-      "voltage": "5V",
-      "capabilities": [
-        "POWER_5V"
-      ],
-      "notes": "5V input/output",
-      "svg_x": 11.0,
-      "svg_y": 272.46,
-      "nx": 0.0524,
-      "ny": 0.8568
-    },
-    {
-      "num": 14,
-      "name": "GND",
-      "aliases": [
-        "G",
-        "GROUND"
-      ],
-      "side": "left",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground",
-      "svg_x": 11.0,
-      "svg_y": 292.0,
-      "nx": 0.0524,
-      "ny": 0.9182
-    },
-    {
-      "num": 15,
-      "name": "GND2",
-      "aliases": [
-        "GND_R"
-      ],
-      "side": "right",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground (right rail)",
-      "svg_x": 199.0,
-      "svg_y": 38.0,
-      "nx": 0.9476,
-      "ny": 0.1195
-    },
-    {
-      "num": 16,
-      "name": "GPIO43",
-      "aliases": [
-        "43",
-        "TX",
-        "TX0",
-        "U0TXD"
-      ],
-      "side": "right",
-      "type": "uart",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "UART_TX"
-      ],
-      "notes": "Default UART0 TX",
-      "svg_x": 199.0,
-      "svg_y": 57.54,
-      "nx": 0.9476,
-      "ny": 0.1809
-    },
-    {
-      "num": 17,
-      "name": "GPIO44",
-      "aliases": [
-        "44",
-        "RX",
-        "RX0",
-        "U0RXD"
-      ],
-      "side": "right",
-      "type": "uart",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "UART_RX"
-      ],
-      "notes": "Default UART0 RX",
-      "svg_x": 199.0,
-      "svg_y": 77.08,
-      "nx": 0.9476,
-      "ny": 0.2424
-    },
-    {
-      "num": 18,
-      "name": "GPIO1",
-      "aliases": [
-        "1"
-      ],
-      "side": "right",
-      "type": "adc",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM"
-      ],
-      "notes": "ADC1_CH0; safe GPIO",
-      "svg_x": 199.0,
-      "svg_y": 96.62,
-      "nx": 0.9476,
-      "ny": 0.3038
-    },
-    {
-      "num": 19,
-      "name": "GPIO2",
-      "aliases": [
-        "2"
-      ],
-      "side": "right",
-      "type": "adc",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "ADC",
-        "PWM"
-      ],
-      "notes": "ADC1_CH1; safe GPIO",
-      "svg_x": 199.0,
-      "svg_y": 116.15,
-      "nx": 0.9476,
-      "ny": 0.3653
-    },
-    {
-      "num": 20,
-      "name": "GPIO42",
-      "aliases": [
-        "42"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "notes": "General I/O (JTAG MTMS)",
-      "svg_x": 199.0,
-      "svg_y": 135.69,
-      "nx": 0.9476,
-      "ny": 0.4267
-    },
-    {
-      "num": 21,
-      "name": "GPIO41",
-      "aliases": [
-        "41"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "notes": "General I/O (JTAG MTDI)",
-      "svg_x": 199.0,
-      "svg_y": 155.23,
-      "nx": 0.9476,
-      "ny": 0.4881
-    },
-    {
-      "num": 22,
-      "name": "GPIO40",
-      "aliases": [
-        "40"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "notes": "General I/O (JTAG MTDO)",
-      "svg_x": 199.0,
-      "svg_y": 174.77,
-      "nx": 0.9476,
-      "ny": 0.5496
-    },
-    {
-      "num": 23,
-      "name": "GPIO39",
-      "aliases": [
-        "39"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "notes": "General I/O (JTAG MTCK)",
-      "svg_x": 199.0,
-      "svg_y": 194.31,
-      "nx": 0.9476,
-      "ny": 0.611
-    },
-    {
-      "num": 24,
-      "name": "GPIO38",
-      "aliases": [
-        "38",
-        "RGB_LED"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "notes": "Onboard NeoPixel RGB LED on v1.1",
-      "svg_x": 199.0,
-      "svg_y": 213.85,
-      "nx": 0.9476,
-      "ny": 0.6725
-    },
-    {
-      "num": 25,
-      "name": "GPIO21",
-      "aliases": [
-        "21"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM"
-      ],
-      "notes": "Safe GPIO",
-      "svg_x": 199.0,
-      "svg_y": 233.38,
-      "nx": 0.9476,
-      "ny": 0.7339
-    },
-    {
-      "num": 26,
-      "name": "GPIO18",
-      "aliases": [
-        "18",
-        "RX1"
-      ],
-      "side": "right",
-      "type": "uart",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "UART_RX"
-      ],
-      "notes": "Often used as UART1 RX",
-      "svg_x": 199.0,
-      "svg_y": 252.92,
-      "nx": 0.9476,
-      "ny": 0.7954
-    },
-    {
-      "num": 27,
-      "name": "GPIO17",
-      "aliases": [
-        "17",
-        "TX1"
-      ],
-      "side": "right",
-      "type": "uart",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO",
-        "PWM",
-        "UART_TX"
-      ],
-      "notes": "Often used as UART1 TX",
-      "svg_x": 199.0,
-      "svg_y": 272.46,
-      "nx": 0.9476,
-      "ny": 0.8568
-    },
-    {
-      "num": 28,
-      "name": "GPIO0",
-      "aliases": [
-        "0",
-        "BOOT"
-      ],
-      "side": "right",
-      "type": "gpio",
-      "voltage": "3.3V",
-      "capabilities": [
-        "GPIO"
-      ],
-      "strapping": true,
-      "notes": "BOOT strapping pin (pulling LOW at reset enters bootloader)",
-      "svg_x": 199.0,
-      "svg_y": 292.0,
-      "nx": 0.9476,
-      "ny": 0.9182
-    }
-  ],
+  "default_label": "S3",
+  "recommended_passives": [],
+  "canvas_size": {
+    "width": 210,
+    "height": 320
+  },
+  "max_pin_current_ma": 20,
+  "logic_level": "3.3V",
+  "variant": "DevKitC-1 (N8R2 / N16R8, 44-pin)",
+  "id": "esp32-s3-devkitc1",
+  "category": "mcu",
+  "created_at": "2026-12-26T23:16:12+00:00",
+  "updated_at": "2026-12-27T21:28:36+00:00",
+  "name": "ESP32-S3-DevKitC-1",
   "notes": [
     "All GPIOs are 3.3V logic only — never apply 5V directly to GPIOs.",
     "Avoid GPIO35, GPIO36, GPIO37 on Octal PSRAM (N8R8 / N16R8) boards — they are reserved for internal PSRAM.",
     "Strapping pins: GPIO0, GPIO3, GPIO45, GPIO46.",
     "GPIO19 & GPIO20 are used for native USB D-/D+."
   ],
-  "recommended_passives": [],
   "trusted_sources": [
     {
-      "name": "Espressif ESP32-S3-DevKitC-1 Docs",
-      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html"
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html",
+      "name": "Espressif ESP32-S3-DevKitC-1 Docs"
     },
     {
-      "name": "Random Nerd Tutorials — ESP32-S3 Pinout",
-      "url": "https://randomnerdtutorials.com/esp32-s3-devkitc-pinout-guide/"
+      "url": "https://randomnerdtutorials.com/esp32-s3-devkitc-pinout-guide/",
+      "name": "Random Nerd Tutorials — ESP32-S3 Pinout"
     }
-  ],
-  "canvas_size": {
-    "width": 210,
-    "height": 318
-  },
-  "created_at": "2026-12-26T23:16:12+00:00",
-  "updated_at": "2026-12-26T23:16:12+00:00",
-  "drawing_file": "drawing.svg"
+  ]
 }

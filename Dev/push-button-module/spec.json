@@ -1,9 +1,82 @@
 {
-  "id": "push-button-module",
-  "name": "Push Button / Trigger Switch Module",
+  "visual": {
+    "subtitle": "Tactile",
+    "pcb_color": "#334155",
+    "style": "button"
+  },
+  "verified": true,
   "short_name": "Push Button",
-  "variant": "3-pin Module (VCC, GND, OUT)",
-  "category": "sensor",
+  "trusted_sources": [
+    {
+      "url": "https://docs.arduino.cc/tutorials/generic/digital-input-pullup/",
+      "name": "Arduino Button Input Pullup Reference"
+    }
+  ],
+  "operating_voltage": "3.3V–5V",
+  "pins": [
+    {
+      "side": "bottom",
+      "svg_y": 121.0,
+      "nx": 0.1765,
+      "type": "power",
+      "num": 1,
+      "name": "VCC",
+      "voltage": "3.3V-5V",
+      "aliases": [
+        "3V3",
+        "5V",
+        "+"
+      ],
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "svg_x": 24.0,
+      "notes": "Match MCU logic voltage (3.3V for ESP32)",
+      "ny": 0.9167
+    },
+    {
+      "side": "bottom",
+      "voltage": "3.3V-5V",
+      "aliases": [
+        "SIG",
+        "S",
+        "IO",
+        "I/O",
+        "DATA"
+      ],
+      "ny": 0.9167,
+      "type": "signal",
+      "notes": "Button signal to MCU digital input GPIO",
+      "svg_x": 68.0,
+      "name": "OUT",
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "nx": 0.5,
+      "svg_y": 121.0,
+      "num": 2
+    },
+    {
+      "svg_x": 112.0,
+      "capabilities": [
+        "GND"
+      ],
+      "name": "GND",
+      "nx": 0.8235,
+      "notes": "Ground",
+      "num": 3,
+      "svg_y": 121.0,
+      "side": "bottom",
+      "aliases": [
+        "G",
+        "-"
+      ],
+      "ny": 0.9167,
+      "voltage": "0V",
+      "type": "gnd"
+    }
+  ],
+  "max_pin_current_ma": 1,
   "default_label": "BTN",
   "aliases": [
     "push button",
@@ -15,94 +88,21 @@
     "btn",
     "ky-004"
   ],
-  "operating_voltage": "3.3V–5V",
-  "logic_level": "3.3V-5V",
-  "max_pin_current_ma": 1,
-  "verified": true,
-  "visual": {
-    "style": "button",
-    "pcb_color": "#334155",
-    "subtitle": "Tactile"
-  },
-  "pins": [
-    {
-      "num": 1,
-      "name": "VCC",
-      "aliases": [
-        "3V3",
-        "5V",
-        "+"
-      ],
-      "side": "bottom",
-      "type": "power",
-      "voltage": "3.3V-5V",
-      "capabilities": [
-        "POWER_IN"
-      ],
-      "notes": "Match MCU logic voltage (3.3V for ESP32)",
-      "svg_x": 24.0,
-      "svg_y": 121.0,
-      "nx": 0.1765,
-      "ny": 0.9167
-    },
-    {
-      "num": 2,
-      "name": "OUT",
-      "aliases": [
-        "SIG",
-        "S",
-        "IO",
-        "I/O",
-        "DATA"
-      ],
-      "side": "bottom",
-      "type": "signal",
-      "voltage": "3.3V-5V",
-      "capabilities": [
-        "DIGITAL_OUT"
-      ],
-      "notes": "Button signal to MCU digital input GPIO",
-      "svg_x": 68.0,
-      "svg_y": 121.0,
-      "nx": 0.5,
-      "ny": 0.9167
-    },
-    {
-      "num": 3,
-      "name": "GND",
-      "aliases": [
-        "G",
-        "-"
-      ],
-      "side": "bottom",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground",
-      "svg_x": 112.0,
-      "svg_y": 121.0,
-      "nx": 0.8235,
-      "ny": 0.9167
-    }
-  ],
-  "notes": [
-    "For bare 2-pin/4-pin tactile switches without a breakout PCB, wire one side to GND and the other to a GPIO configured as INPUT_PULLUP (no external resistor needed).",
-    "Add software debounce (20–50 ms) in code."
-  ],
-  "recommended_passives": [],
-  "trusted_sources": [
-    {
-      "name": "Arduino Button Input Pullup Reference",
-      "url": "https://docs.arduino.cc/tutorials/generic/digital-input-pullup/"
-    }
-  ],
+  "drawing_file": "drawing.svg",
+  "name": "Push Button / Trigger Switch Module",
   "canvas_size": {
     "width": 136,
     "height": 132
   },
+  "category": "sensor",
+  "notes": [
+    "For bare 2-pin/4-pin tactile switches without a breakout PCB, wire one side to GND and the other to a GPIO configured as INPUT_PULLUP (no external resistor needed).",
+    "Add software debounce (20–50 ms) in code."
+  ],
+  "logic_level": "3.3V-5V",
+  "variant": "3-pin Module (VCC, GND, OUT)",
+  "recommended_passives": [],
+  "updated_at": "2026-12-27T21:28:36+00:00",
   "created_at": "2026-12-26T23:16:12+00:00",
-  "updated_at": "2026-12-26T23:16:12+00:00",
-  "drawing_file": "drawing.svg"
+  "id": "push-button-module"
 }

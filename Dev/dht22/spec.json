@@ -1,21 +1,9 @@
 {
-  "id": "dht22",
-  "notes": [
-    "Add a 4.7kΩ to 10kΩ pull-up resistor between DATA and VCC (skip only if using a 3-pin breakout PCB that already includes it).",
-    "Do not read faster than once every 2 seconds."
-  ],
-  "verified": true,
-  "trusted_sources": [
-    {
-      "url": "https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf",
-      "name": "Aosong AM2302 / DHT22 Datasheet"
-    },
-    {
-      "url": "https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/",
-      "name": "Last Minute Engineers — DHT22 Guide"
-    }
-  ],
+  "operating_voltage": "3.3V–5V",
+  "updated_at": "2026-12-27T21:28:36+00:00",
   "created_at": "2026-12-26T21:31:07+00:00",
+  "verified": true,
+  "default_label": "DHT22",
   "aliases": [
     "dht22",
     "am2302",
@@ -23,109 +11,121 @@
     "temp sensor",
     "humidity sensor"
   ],
-  "default_label": "DHT22",
+  "max_pin_current_ma": 2,
+  "visual": {
+    "subtitle": "AM2302",
+    "style": "dht",
+    "pcb_color": "#F8FAFC"
+  },
+  "notes": [
+    "Add a 4.7kΩ to 10kΩ pull-up resistor between DATA and VCC (skip only if using a 3-pin breakout PCB that already includes it).",
+    "Do not read faster than once every 2 seconds."
+  ],
+  "id": "dht22",
+  "variant": "AM2302 4-pin Bare Sensor",
   "name": "DHT22 Temperature & Humidity Sensor",
-  "recommended_passives": [
+  "trusted_sources": [
     {
-      "value": "10kΩ (or 4.7kΩ)",
-      "type": "resistor",
-      "qty": 1,
-      "purpose": "Pull-up between DHT22 DATA and VCC"
+      "url": "https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf",
+      "name": "Aosong AM2302 / DHT22 Datasheet"
+    },
+    {
+      "name": "Last Minute Engineers — DHT22 Guide",
+      "url": "https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/"
     }
   ],
-  "updated_at": "2026-12-27T15:29:50+00:00",
-  "visual": {
-    "style": "dht",
-    "pcb_color": "#F8FAFC",
-    "subtitle": "AM2302"
-  },
-  "logic_level": "3.3V-5V",
-  "canvas_size": {
-    "width": 140,
-    "height": 165
-  },
-  "operating_voltage": "3.3V–5V",
-  "category": "sensor",
-  "short_name": "DHT22",
   "pins": [
     {
-      "voltage": "3.3V-5V",
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "svg_y": 154.0,
+      "name": "VCC",
       "nx": 0.1714,
-      "svg_x": 24.0,
-      "num": 1,
       "aliases": [
         "VDD",
         "3V3",
         "5V"
       ],
-      "type": "power",
-      "ny": 0.9333,
-      "name": "VCC",
+      "voltage": "3.3V-5V",
+      "svg_x": 24.0,
+      "num": 1,
+      "notes": "3.3V to 5.5V supply",
       "side": "bottom",
-      "capabilities": [
-        "POWER_IN"
-      ],
-      "svg_y": 154.0,
-      "notes": "3.3V to 5.5V supply"
+      "ny": 0.9333,
+      "type": "power"
     },
     {
-      "side": "bottom",
+      "svg_x": 54.67,
+      "num": 2,
+      "notes": "Single-wire data pin; requires 4.7kΩ–10kΩ pull-up resistor to VCC",
+      "nx": 0.3905,
       "name": "DATA",
       "ny": 0.9333,
-      "svg_x": 54.67,
-      "capabilities": [
-        "ONEWIRE_DATA"
-      ],
-      "type": "signal",
-      "num": 2,
-      "svg_y": 154.0,
-      "notes": "Single-wire data pin; requires 4.7kΩ–10kΩ pull-up resistor to VCC",
       "aliases": [
         "DAT",
         "OUT",
         "SIG",
         "SDA"
       ],
+      "capabilities": [
+        "ONEWIRE_DATA"
+      ],
+      "type": "signal",
       "voltage": "3.3V-5V",
-      "nx": 0.3905
+      "svg_y": 154.0,
+      "side": "bottom"
     },
     {
+      "num": 3,
       "type": "gpio",
-      "voltage": "NC",
       "nx": 0.6095,
-      "name": "NC",
+      "svg_x": 85.33,
+      "notes": "Not connected",
+      "voltage": "NC",
       "capabilities": [
         "NC"
       ],
-      "side": "bottom",
-      "svg_x": 85.33,
-      "num": 3,
       "aliases": [],
+      "side": "bottom",
       "ny": 0.9333,
-      "svg_y": 154.0,
-      "notes": "Not connected"
+      "name": "NC",
+      "svg_y": 154.0
     },
     {
-      "capabilities": [
-        "GND"
-      ],
-      "type": "gnd",
-      "svg_y": 154.0,
-      "notes": "Ground",
       "name": "GND",
-      "voltage": "0V",
+      "notes": "Ground",
+      "svg_x": 116.0,
+      "ny": 0.9333,
       "aliases": [
         "G",
         "-"
       ],
+      "voltage": "0V",
+      "svg_y": 154.0,
       "side": "bottom",
-      "num": 4,
+      "type": "gnd",
       "nx": 0.8286,
-      "ny": 0.9333,
-      "svg_x": 116.0
+      "capabilities": [
+        "GND"
+      ],
+      "num": 4
     }
   ],
-  "max_pin_current_ma": 2,
   "drawing_file": "drawing.svg",
-  "variant": "AM2302 4-pin Bare Sensor"
+  "short_name": "DHT22",
+  "category": "sensor",
+  "logic_level": "3.3V-5V",
+  "canvas_size": {
+    "width": 140,
+    "height": 165
+  },
+  "recommended_passives": [
+    {
+      "value": "10kΩ (or 4.7kΩ)",
+      "qty": 1,
+      "type": "resistor",
+      "purpose": "Pull-up between DHT22 DATA and VCC"
+    }
+  ]
 }

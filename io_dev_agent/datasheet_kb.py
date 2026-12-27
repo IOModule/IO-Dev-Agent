@@ -255,7 +255,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.3V",
         "logic_level": "3.3V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#4C1D95", "subtitle": "I2C 0x76"},
+        "visual": {"style": "temp_probe", "pcb_color": "#4C1D95", "subtitle": "I2C 0x76"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["3V3", "VIN"], "side": "bottom", "type": "power", "voltage": "3.3V", "capabilities": ["POWER_3V3"], "notes": "3.3V supply"},
             {"num": 2, "name": "GND", "aliases": ["G"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Ground"},
@@ -279,7 +279,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "5V (HC-SR04P supports 3.3V)",
         "logic_level": "5V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#1D4ED8", "subtitle": "Ultrasonic"},
+        "visual": {"style": "ultrasonic", "pcb_color": "#1D4ED8", "subtitle": "Ultrasonic"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["5V"], "side": "bottom", "type": "power", "voltage": "5V", "capabilities": ["POWER_5V"], "notes": "5V supply"},
             {"num": 2, "name": "TRIG", "aliases": ["TRIGGER"], "side": "bottom", "type": "signal", "voltage": "3.3V-5V", "capabilities": ["DIGITAL_IN"], "notes": "10µs trigger pulse from MCU"},
@@ -305,7 +305,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "5V (4.8V–6V)",
         "logic_level": "3.3V-5V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#0284C7", "subtitle": "5V PWM 50Hz"},
+        "visual": {"style": "servo", "pcb_color": "#0284C7", "subtitle": "5V PWM 50Hz"},
         "pins": [
             {"num": 1, "name": "PWM", "aliases": ["SIG", "ORANGE", "YELLOW"], "side": "bottom", "type": "pwm", "voltage": "3.3V-5V", "capabilities": ["PWM_IN"], "notes": "Orange/Yellow signal wire (50 Hz PWM)"},
             {"num": 2, "name": "VCC", "aliases": ["5V", "RED"], "side": "bottom", "type": "power", "voltage": "5V", "capabilities": ["POWER_5V"], "notes": "Red wire — 5V supply (use external 5V for >1 servo)"},
@@ -328,7 +328,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "5V (coil)",
         "logic_level": "3.3V-5V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#1E40AF", "subtitle": "10A 250VAC"},
+        "visual": {"style": "relay", "pcb_color": "#1E3A8A", "subtitle": "10A 250VAC"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["5V"], "side": "bottom", "type": "power", "voltage": "5V", "capabilities": ["POWER_5V"], "notes": "5V relay coil supply"},
             {"num": 2, "name": "GND", "aliases": ["G"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Ground"},
@@ -351,7 +351,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.3V–5V",
         "logic_level": "3.3V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#1E3A8A", "subtitle": "I2C 0x68"},
+        "visual": {"style": "imu", "pcb_color": "#1D4ED8", "subtitle": "I2C 0x68"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["3V3", "5V"], "side": "bottom", "type": "power", "voltage": "3.3V-5V", "capabilities": ["POWER_IN"], "notes": "3.3V or 5V (onboard LDO)"},
             {"num": 2, "name": "GND", "aliases": ["G"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Ground"},
@@ -376,7 +376,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.3V–5V",
         "logic_level": "3.3V",
         "verified": True,
-        "visual": {"style": "rf", "pcb_color": "#1E3A8A", "subtitle": "GPS UART"},
+        "visual": {"style": "gps", "pcb_color": "#1E3A8A", "subtitle": "GPS UART"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["3V3", "5V"], "side": "bottom", "type": "power", "voltage": "3.3V-5V", "capabilities": ["POWER_IN"], "notes": "3.3V to 5V supply"},
             {"num": 2, "name": "RX", "aliases": ["RXD"], "side": "bottom", "type": "uart", "voltage": "3.3V", "capabilities": ["UART_RX"], "notes": "Connect to MCU TX"},
@@ -400,7 +400,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.0V–5.5V",
         "logic_level": "3.3V-5V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#1F2937", "subtitle": "1-Wire"},
+        "visual": {"style": "temp_probe", "pcb_color": "#1F2937", "subtitle": "1-Wire"},
         "pins": [
             {"num": 1, "name": "GND", "aliases": ["BLACK"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Black wire -> GND"},
             {"num": 2, "name": "DATA", "aliases": ["DQ", "YELLOW"], "side": "bottom", "type": "signal", "voltage": "3.3V-5V", "capabilities": ["ONEWIRE_DATA"], "notes": "Yellow wire -> GPIO + 4.7kΩ pull-up to VCC"},
@@ -423,7 +423,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "5V",
         "logic_level": "5V",
         "verified": True,
-        "visual": {"style": "oled", "pcb_color": "#15803D", "subtitle": "I2C 0x27"},
+        "visual": {"style": "lcd", "pcb_color": "#14532D", "subtitle": "I2C 0x27"},
         "pins": [
             {"num": 1, "name": "GND", "aliases": ["G"], "side": "left", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Ground"},
             {"num": 2, "name": "VCC", "aliases": ["5V"], "side": "left", "type": "power", "voltage": "5V", "capabilities": ["POWER_5V"], "notes": "5V supply (needed for backlight & contrast)"},
@@ -447,7 +447,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.3V ONLY",
         "logic_level": "3.3V",
         "verified": True,
-        "visual": {"style": "rf", "pcb_color": "#1D4ED8", "subtitle": "13.56MHz SPI"},
+        "visual": {"style": "rfid", "pcb_color": "#1D4ED8", "subtitle": "13.56MHz SPI"},
         "pins": [
             {"num": 1, "name": "SDA", "aliases": ["CS", "SS", "NSS"], "side": "bottom", "type": "spi", "voltage": "3.3V", "capabilities": ["SPI_CS"], "notes": "SPI Chip Select (labeled SDA on RC522 PCB)"},
             {"num": 2, "name": "SCK", "aliases": ["SCLK"], "side": "bottom", "type": "spi", "voltage": "3.3V", "capabilities": ["SPI_SCK"], "notes": "SPI Clock"},
@@ -539,7 +539,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "5V (4.5V–20V)",
         "logic_level": "3.3V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#15803D", "subtitle": "PIR Motion"},
+        "visual": {"style": "pir", "pcb_color": "#15803D", "subtitle": "PIR Motion"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["5V"], "side": "bottom", "type": "power", "voltage": "5V", "capabilities": ["POWER_5V"], "notes": "5V supply"},
             {"num": 2, "name": "OUT", "aliases": ["SIG", "DATA"], "side": "bottom", "type": "signal", "voltage": "3.3V", "capabilities": ["DIGITAL_OUT"], "notes": "3.3V HIGH when motion detected (safe for ESP32 & Arduino)"},
@@ -562,7 +562,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.3V–5V",
         "logic_level": "3.3V-5V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#1E3A8A", "subtitle": "Hall KY-003"},
+        "visual": {"style": "hall", "pcb_color": "#1E3A8A", "subtitle": "Hall KY-003"},
         "pins": [
             {"num": 1, "name": "GND", "aliases": ["-", "G"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Ground (pin marked '-')"},
             {"num": 2, "name": "VCC", "aliases": ["+", "5V", "3V3"], "side": "bottom", "type": "power", "voltage": "3.3V-5V", "capabilities": ["POWER_IN"], "notes": "Middle pin: 3.3V–5V supply (match MCU logic level)"},
@@ -588,7 +588,7 @@ VERIFIED_KB: list[dict[str, Any]] = [
         "operating_voltage": "3.3V–5V",
         "logic_level": "3.3V-5V",
         "verified": True,
-        "visual": {"style": "generic", "pcb_color": "#0F766E", "subtitle": "LDR Light"},
+        "visual": {"style": "ldr", "pcb_color": "#0F766E", "subtitle": "LDR Light"},
         "pins": [
             {"num": 1, "name": "VCC", "aliases": ["3V3", "5V"], "side": "bottom", "type": "power", "voltage": "3.3V-5V", "capabilities": ["POWER_IN"], "notes": "3.3V–5V supply (use 3.3V for ESP32 / RPi)"},
             {"num": 2, "name": "GND", "aliases": ["G"], "side": "bottom", "type": "gnd", "voltage": "0V", "capabilities": ["GND"], "notes": "Ground"},
