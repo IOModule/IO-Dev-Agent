@@ -32,6 +32,14 @@ const state = {
   undoStack: [],
   redoStack: [],
   inspectingDevId: null,
+  aiSettings: {
+    use_ollama: true,
+    ollama_url: "http://127.0.0.1:11434",
+    ollama_model: "",
+    active_model: "",
+    running: false,
+    models: [],
+  },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -119,6 +127,68 @@ async function refreshProjectList() {
     opt.value = p.slug;
     opt.textContent = `${p.project_name} (${p.component_count}p / ${p.wire_count}w)`;
     sel.appendChild(opt);
+  }
+}
+
+function renderAiSettingsUI() {
+  const ai = state.aiSettings || {};
+  const chk = $("optUseOllama");
+  const sel = $("selOllamaModel");
+  const badge = $("ollamaStatusBadge");
+  const hint = $("ollamaHint");
+  if (!chk || !sel || !badge || !hint) return;
+
+  chk.checked = Boolean(ai.use_ollama);
+  const models = Array.isArray(ai.models) ? ai.models : [];
+  sel.innerHTML = "";
+  const autoOpt = document.createElement("option");
+  autoOpt.value = "";
+  autoOpt.textContent = ai.active_model ? `Auto (${ai.active_model})` : "Auto-detect best local model";
+  sel.appendChild(autoOpt);
+  for (const m of models) {
+    const opt = document.createElement("option");
+    opt.value = m;
+    opt.textContent = m;
+    sel.appendChild(opt);
+  }
+  sel.value = models.includes(ai.ollama_model) ? ai.ollama_model : "";
+  sel.disabled = !ai.use_ollama || !ai.running || !models.length;
+
+  if (!ai.use_ollama) {
+    badge.className = "pill";
+    badge.textContent = "OFF";
+    hint.textContent = "Local Ollama disabled — using Dev/ cache, Verified KB & Internet web parser only.";
+  } else if (ai.running && models.length) {
+    badge.className = "pill pill-ok";
+    badge.textContent = `ON • ${models.length}`;
+    hint.textContent = `Hybrid mode active: Internet datasheets + local Ollama (${ai.ollama_model || ai.active_model}).`;
+  } else if (ai.running) {
+    badge.className = "pill pill-warn";
+    badge.textContent = "No Models";
+    hint.textContent = "Ollama is running, but no models are installed. Run: ollama pull llama3.2:3b";
+  } else {
+    badge.className = "pill pill-warn";
+    badge.textContent = "Not Running";
+    hint.textContent = "Ollama not detected on localhost:11434 — falling back to Internet parser. Start with: ollama serve";
+  }
+}
+
+async function refreshAiSettings() {
+  try {
+    state.aiSettings = await api("/api/ai/settings");
+    renderAiSettingsUI();
+  } catch {}
+}
+
+async function saveAiSettings(updates) {
+  try {
+    state.aiSettings = await api("/api/ai/settings", {
+      method: "POST",
+      body: JSON.stringify(updates),
+    });
+    renderAiSettingsUI();
+  } catch (err) {
+    showToast(`Could not save Local AI setting: ${err.message}`);
   }
 }
 
@@ -977,6 +1047,22 @@ function bindEvents() {
   };
   ["optErc", "optCleanRails", "optAutoSuggest", "optPdfWorksheet", "optPdfCode"].forEach((id) => $(id).addEventListener("change", syncOpt));
 
+  // Local AI (Ollama + Internet) settings on main page
+  $("optUseOllama")?.addEventListener("change", async () => {
+    const enabled = $("optUseOllama").checked;
+    await saveAiSettings({ use_ollama: enabled, ollama_model: $("selOllamaModel")?.value || "" });
+    showToast(enabled ? "Local Ollama AI enabled (beside Internet)" : "Local Ollama AI disabled (Internet only)");
+  });
+  $("selOllamaModel")?.addEventListener("change", async () => {
+    const model = $("selOllamaModel").value;
+    await saveAiSettings({ use_ollama: $("optUseOllama").checked, ollama_model: model });
+    showToast(model ? `Local AI model set to ${model}` : "Local AI model set to Auto-detect");
+  });
+  $("btnRefreshOllama")?.addEventListener("click", async () => {
+    await refreshAiSettings();
+    showToast(state.aiSettings.running ? `Ollama connected (${(state.aiSettings.models || []).length} model(s))` : "Ollama not detected on localhost:11434");
+  });
+
   // New Project Wizard
   $("btnNewWizard").addEventListener("click", () => $("wizardModal").classList.remove("hidden"));
   $("btnCloseWizard").addEventListener("click", () => $("wizardModal").classList.add("hidden"));
@@ -996,6 +1082,8 @@ function bindEvents() {
           components_prompt: comps,
           wiring_text: wires,
           auto_suggest: autoS,
+          use_ollama: Boolean(state.aiSettings.use_ollama),
+          ollama_model: state.aiSettings.ollama_model || "",
         }),
       });
       state.project = res.project;
@@ -1031,7 +1119,14 @@ function bindEvents() {
         const m = chunk.match(/^(.*?)\s+(?:as|=|:)\s+([A-Za-z0-9_\-]+)$/i);
         const query = m ? m[1].trim() : chunk;
         const customLbl = m ? m[2].trim() : "";
-        const res = await api("/api/dev/scout", { method: "POST", body: JSON.stringify({ query }) });
+        const res = await api("/api/dev/scout", {
+          method: "POST",
+          body: JSON.stringify({
+            query,
+            use_ollama: Boolean(state.aiSettings.use_ollama),
+            ollama_model: state.aiSettings.ollama_model || "",
+          }),
+        });
         const spec = res.spec;
         state.specCache[spec.id] = spec;
         const existing = new Set(state.project.components.map((c) => c.label));
@@ -1067,7 +1162,12 @@ function bindEvents() {
     try {
       const res = await api("/api/dev/scout", {
         method: "POST",
-        body: JSON.stringify({ query, save: false }),
+        body: JSON.stringify({
+          query,
+          save: false,
+          use_ollama: Boolean(state.aiSettings.use_ollama),
+          ollama_model: state.aiSettings.ollama_model || "",
+        }),
       });
       $("scoutQueryInput").value = "";
       if (res.status === "cached") {
@@ -1352,6 +1452,7 @@ async function init() {
     health = await api("/api/health");
     await refreshDevLibrary();
     await refreshProjectList();
+    await refreshAiSettings();
   } catch (err) {
     showToast(`Local server unreachable: ${err.message}`);
     return;

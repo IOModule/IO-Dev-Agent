@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 138" width="156" height="138">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0d121e" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="148" height="130" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="8" y="8" width="140" height="122" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="46.0" y="47.0" width="64" height="36" rx="4" fill="#0F172A" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="78.0" y="67.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">NRF24L01+ 2.4 </text>
+  <text x="78.0" y="79.0" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="7.5">2.4 GHz SPI</text>
+  <circle cx="11.0" cy="28.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="11.0" cy="28.0" r="2.6" fill="#1F2937"/>
+  <text x="19.0" y="31.0" text-anchor="start" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">GND</text>
+  <circle cx="11.0" cy="56.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="11.0" cy="56.0" r="2.6" fill="#EF4444"/>
+  <text x="19.0" y="59.0" text-anchor="start" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">VCC</text>
+  <circle cx="11.0" cy="84.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="11.0" cy="84.0" r="2.6" fill="#EAB308"/>
+  <text x="19.0" y="87.0" text-anchor="start" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">CE</text>
+  <circle cx="11.0" cy="112.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="11.0" cy="112.0" r="2.6" fill="#A855F7"/>
+  <text x="19.0" y="115.0" text-anchor="start" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">CSN</text>
+  <circle cx="145.0" cy="28.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="145.0" cy="28.0" r="2.6" fill="#A855F7"/>
+  <text x="137.0" y="31.0" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">SCK</text>
+  <circle cx="145.0" cy="56.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="145.0" cy="56.0" r="2.6" fill="#A855F7"/>
+  <text x="137.0" y="59.0" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">MOSI</text>
+  <circle cx="145.0" cy="84.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="145.0" cy="84.0" r="2.6" fill="#A855F7"/>
+  <text x="137.0" y="87.0" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">MISO</text>
+  <circle cx="145.0" cy="112.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="145.0" cy="112.0" r="2.6" fill="#EAB308"/>
+  <text x="137.0" y="115.0" text-anchor="end" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">IRQ</text>
+</svg>

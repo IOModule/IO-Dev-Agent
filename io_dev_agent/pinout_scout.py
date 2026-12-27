@@ -23,7 +23,7 @@ from typing import Any
 from .board_artist import generate_board_svg
 from .datasheet_kb import lookup_verified_kb
 from .library import DevLibrary
-from .models import slugify
+from .models import load_local_settings, slugify
 
 TRUSTED_DOMAINS: tuple[str, ...] = (
     "espressif.com",
@@ -115,6 +115,8 @@ class PinoutScout:
         force_refresh: bool = False,
         allow_draft_fallback: bool = True,
         save: bool = True,
+        use_ollama: bool | None = None,
+        ollama_model: str | None = None,
     ) -> dict[str, Any]:
         """Cache-first lookup & online datasheet research.
 
@@ -160,8 +162,14 @@ class PinoutScout:
             html_pages = self._fetch_pages(search_hits[:4])
             context_snippets = self._pages_to_snippets(html_pages)
 
-            # 4. Try LLM synthesis (Gemini -> OpenAI-compatible -> Local Ollama)
-            spec, provider = self._synthesize_with_llm(query, search_hits, context_snippets)
+            # 4. Try LLM synthesis (Gemini -> OpenAI-compatible -> Local Ollama beside Internet)
+            spec, provider = self._synthesize_with_llm(
+                query,
+                search_hits,
+                context_snippets,
+                use_ollama=use_ollama,
+                ollama_model=ollama_model,
+            )
 
             # 5. Live Trusted-Web HTML Pinout Table Extractor (zero-API-key real web parser!)
             if spec is None and html_pages:
@@ -467,11 +475,16 @@ class PinoutScout:
         query: str,
         search_hits: list[dict[str, str]],
         snippets: str,
+        *,
+        use_ollama: bool | None = None,
+        ollama_model: str | None = None,
     ) -> tuple[dict[str, Any] | None, str]:
-        """Try Gemini API -> OpenAI-compatible API -> local Ollama."""
+        """Try Gemini API -> OpenAI-compatible API -> local Ollama (when enabled)."""
+        has_web = bool(snippets.strip() or search_hits)
+        clean_hits = [{k: v for k, v in h.items() if not k.startswith("_")} for h in search_hits[:5]]
         user_prompt = (
             f"Component requested: {query}\n\n"
-            f"Trusted search hits:\n{json.dumps(search_hits, indent=2)}\n\n"
+            f"Trusted search hits:\n{json.dumps(clean_hits, indent=2)}\n\n"
             f"Reference excerpts:\n{snippets or '(No live web snippets fetched; use verified datasheet knowledge.)'}\n\n"
             "Return ONLY the JSON object."
         )
@@ -493,12 +506,26 @@ class PinoutScout:
             if spec:
                 return spec, f"openai:{model}"
 
-        # 3. Local Ollama (free, offline-friendly)
-        ollama_model = self._detect_ollama_model()
-        if ollama_model:
-            spec = self._call_ollama(ollama_model, user_prompt)
-            if spec:
-                return spec, f"ollama:{ollama_model}"
+        # 3. Local Ollama (free, runs beside Internet or offline when toggled ON)
+        cfg = load_local_settings()
+        allow_ollama = cfg["use_ollama"] if use_ollama is None else bool(use_ollama)
+        if allow_ollama:
+            base_url = cfg["ollama_url"]
+            chosen = self._detect_ollama_model(
+                preferred_model=ollama_model if ollama_model is not None else cfg.get("ollama_model", ""),
+                ollama_url=base_url,
+            )
+            if chosen:
+                spec = self._call_ollama(chosen, user_prompt, ollama_url=base_url)
+                if spec and isinstance(spec.get("pins"), list) and len(spec.get("pins", [])) >= 2:
+                    mode_tag = "web+ollama" if has_web else "ollama-local"
+                    if clean_hits and not spec.get("trusted_sources"):
+                        spec["trusted_sources"] = [
+                            {"name": h.get("title") or h.get("domain", ""), "url": h.get("url", "")}
+                            for h in clean_hits[:3]
+                            if h.get("url")
+                        ]
+                    return spec, f"{mode_tag}:{chosen}"
 
         return None, "none"
 
@@ -550,23 +577,83 @@ class PinoutScout:
         except Exception:
             return None
 
-    def _detect_ollama_model(self) -> str | None:
-        explicit = os.environ.get("IO_DEV_OLLAMA_MODEL")
-        if explicit:
-            return explicit
+    def get_ollama_status(self, ollama_url: str | None = None) -> dict[str, Any]:
+        """Probe local Ollama daemon and return running status, installed models, and saved settings."""
+        cfg = load_local_settings()
+        base = (ollama_url or cfg["ollama_url"]).rstrip("/")
+        models: list[str] = []
+        running = False
         try:
-            with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=1.5) as resp:
+            with urllib.request.urlopen(f"{base}/api/tags", timeout=1.5) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             models = [m.get("name") for m in data.get("models", []) if m.get("name")]
-            return models[0] if models else None
+            running = True
+        except Exception:
+            running = False
+
+        active_model = self._pick_best_ollama_model(
+            models, preferred=os.environ.get("IO_DEV_OLLAMA_MODEL") or cfg.get("ollama_model", "")
+        )
+        return {
+            "use_ollama": bool(cfg["use_ollama"]),
+            "ollama_url": base,
+            "ollama_model": cfg.get("ollama_model", ""),
+            "active_model": active_model or "",
+            "running": running,
+            "models": models,
+        }
+
+    @staticmethod
+    def _pick_best_ollama_model(models: list[str], preferred: str = "") -> str | None:
+        if not models:
+            return None
+        if preferred and preferred in models:
+            return preferred
+        if preferred:
+            p_low = preferred.lower()
+            for m in models:
+                if m.lower().startswith(p_low):
+                    return m
+        priority = ("llama3.2", "qwen2.5-coder", "qwen2.5", "llama3.1", "llama3", "mistral", "gemma")
+        for prefix in priority:
+            for m in models:
+                if prefix in m.lower():
+                    return m
+        return models[0]
+
+    def _detect_ollama_model(
+        self,
+        *,
+        preferred_model: str = "",
+        ollama_url: str = "http://127.0.0.1:11434",
+    ) -> str | None:
+        explicit = os.environ.get("IO_DEV_OLLAMA_MODEL") or preferred_model
+        base = ollama_url.rstrip("/")
+        try:
+            with urllib.request.urlopen(f"{base}/api/tags", timeout=1.5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            models = [m.get("name") for m in data.get("models", []) if m.get("name")]
+            if explicit and models:
+                picked = self._pick_best_ollama_model(models, preferred=explicit)
+                if picked:
+                    return picked
+            return self._pick_best_ollama_model(models)
         except Exception:
             return None
 
-    def _call_ollama(self, model: str, user_prompt: str) -> dict[str, Any] | None:
+    def _call_ollama(
+        self,
+        model: str,
+        user_prompt: str,
+        *,
+        ollama_url: str = "http://127.0.0.1:11434",
+    ) -> dict[str, Any] | None:
+        base = ollama_url.rstrip("/")
         payload = {
             "model": model,
             "stream": False,
             "format": "json",
+            "options": {"temperature": 0.1},
             "messages": [
                 {"role": "system", "content": SCOUT_SYSTEM_PROMPT},
                 {"role": "user", "content": user_prompt},
@@ -574,12 +661,12 @@ class PinoutScout:
         }
         try:
             req = urllib.request.Request(
-                "http://127.0.0.1:11434/api/chat",
+                f"{base}/api/chat",
                 data=json.dumps(payload).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=90) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             text = data.get("message", {}).get("content", "")
             return _extract_json(text)

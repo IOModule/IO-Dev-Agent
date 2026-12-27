@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from .code_gen import generate_pin_code
-from .models import WEB_DIR, slugify
+from .models import WEB_DIR, save_local_settings, slugify
 from .orchestrator import OrchestratorAgent
 from .pdf_exporter import export_landscape_pdf
 
@@ -72,6 +72,9 @@ class _APIHandler(BaseHTTPRequestHandler):
                     "python": platform.python_version(),
                 }
             )
+
+        if path == "/api/ai/settings":
+            return self._send_json(self.orch.scout.get_ollama_status())
 
         if path == "/api/dev/all-specs":
             specs = []
@@ -130,14 +133,22 @@ class _APIHandler(BaseHTTPRequestHandler):
             return self._send_json({"error": f"Invalid JSON: {exc}"}, status=400)
 
         try:
+            if path == "/api/ai/settings":
+                save_local_settings(body)
+                return self._send_json(self.orch.scout.get_ollama_status())
+
             if path == "/api/dev/scout":
                 query = (body.get("query") or "").strip()
                 if not query:
                     return self._send_json({"error": "Query is required"}, status=400)
+                use_ollama = body.get("use_ollama")
+                ollama_model = body.get("ollama_model")
                 res = self.orch.scout.ensure_component(
                     query,
                     force_refresh=bool(body.get("force_refresh", False)),
                     save=bool(body.get("save", True)),
+                    use_ollama=None if use_ollama is None else bool(use_ollama),
+                    ollama_model=ollama_model if isinstance(ollama_model, str) else None,
                 )
                 return self._send_json(res)
 
@@ -202,12 +213,16 @@ class _APIHandler(BaseHTTPRequestHandler):
                 name = (body.get("project_name") or "Untitled Project").strip()
                 prompt_text = body.get("components_prompt") or ""
                 comp_specs = body.get("components") or self.orch.parse_component_prompt(prompt_text)
+                use_ollama = body.get("use_ollama")
+                ollama_model = body.get("ollama_model")
                 res = self.orch.create_project(
                     name,
                     comp_specs,
                     wiring_text=body.get("wiring_text", ""),
                     auto_suggest=bool(body.get("auto_suggest", False)),
                     author=body.get("author", ""),
+                    use_ollama=None if use_ollama is None else bool(use_ollama),
+                    ollama_model=ollama_model if isinstance(ollama_model, str) else None,
                 )
                 return self._send_json(res)
 

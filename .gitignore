@@ -6,4 +6,5 @@ __pycache__/
 *.log
 firebase-debug.log
 .firebase/
+local_settings.json
 

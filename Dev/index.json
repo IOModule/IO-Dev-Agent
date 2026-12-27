@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T16:14:37+00:00",
-  "count": 16,
+  "updated_at": "2026-12-27T17:02:48+00:00",
+  "count": 17,
   "components": {
     "active-buzzer": {
       "id": "active-buzzer",
@@ -157,7 +157,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-27T16:14:37+00:00"
+      "updated_at": "2026-12-27T17:02:48+00:00"
     },
     "lora-ra02-sx1278": {
       "id": "lora-ra02-sx1278",
@@ -319,6 +319,24 @@
       "pin_count": 6,
       "verified": true,
       "updated_at": "2026-12-27T15:29:50+00:00"
+    },
+    "nrf24l01-transceiver": {
+      "id": "nrf24l01-transceiver",
+      "name": "NRF24L01+ 2.4 GHz RF Transceiver",
+      "variant": "8-Pin SPI 2.4 GHz Module",
+      "category": "rf",
+      "default_label": "NRF24",
+      "aliases": [
+        "nrf24l01",
+        "nrf24l01+",
+        "nrf24",
+        "2.4ghz rf"
+      ],
+      "operating_voltage": "3.3V ONLY (5V tolerant logic pins)",
+      "logic_level": "3.3V",
+      "pin_count": 8,
+      "verified": true,
+      "updated_at": "2026-12-27T17:01:30+00:00"
     }
   }
 }

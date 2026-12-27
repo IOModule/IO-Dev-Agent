@@ -18,9 +18,9 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" << 'EOF'
   <key>CFBundleIdentifier</key>
   <string>com.iomodule.io-dev-agent</string>
   <key>CFBundleVersion</key>
-  <string>1.1.0</string>
+  <string>1.2.0</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.1.0</string>
+  <string>1.2.0</string>
   <key>CFBundleExecutable</key>
   <string>IO-Dev-Agent</string>
   <key>CFBundlePackageType</key>

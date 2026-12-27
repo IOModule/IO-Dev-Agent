@@ -37,6 +37,8 @@ class OrchestratorAgent:
         wiring_text: str = "",
         auto_suggest: bool = False,
         author: str = "",
+        use_ollama: bool | None = None,
+        ollama_model: str | None = None,
     ) -> dict[str, Any]:
         """End-to-end project builder:
         1. Initialize project with name
@@ -53,7 +55,11 @@ class OrchestratorAgent:
             query = item.get("query") or item.get("name") or item.get("dev_id") or ""
             if not query.strip():
                 continue
-            res = self.scout.ensure_component(query)
+            res = self.scout.ensure_component(
+                query,
+                use_ollama=use_ollama,
+                ollama_model=ollama_model,
+            )
             spec = res["spec"]
             scout_report.append(
                 {

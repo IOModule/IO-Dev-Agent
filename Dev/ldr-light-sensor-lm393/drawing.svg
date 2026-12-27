@@ -13,7 +13,7 @@
   <rect x="4" y="4" width="166" height="118" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
   <rect x="8" y="8" width="158" height="110" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
   <rect x="55.0" y="41.0" width="64" height="36" rx="4" fill="#0F172A" stroke="#60A5FA" stroke-width="1.2"/>
-  <text x="87.0" y="61.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">LDR LM393</text>
+  <text x="87.0" y="61.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">Photosensitive</text>
   <text x="87.0" y="73.0" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="7.5">LDR Light</text>
   <circle cx="24.0" cy="115.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
   <circle cx="24.0" cy="115.0" r="2.6" fill="#EF4444"/>

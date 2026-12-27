@@ -69,6 +69,23 @@
           <label class="toggle-row"><input type="checkbox" id="optPdfCode" checked /> Include Arduino Pin Definitions in PDF</label>
         </div>
 
+        <div class="card">
+          <div class="row space-between">
+            <h3>Local AI (Ollama + Internet)</h3>
+            <div class="row gap-xs">
+              <span id="ollamaStatusBadge" class="pill">Checking…</span>
+              <button id="btnRefreshOllama" class="btn btn-xs" title="Re-check local Ollama models">↻</button>
+            </div>
+          </div>
+          <label class="toggle-row"><input type="checkbox" id="optUseOllama" checked /> Use Local Ollama AI (beside Internet)</label>
+          <div class="row gap-xs mt-xs">
+            <select id="selOllamaModel" class="flex-1" autocomplete="off" title="Select local Ollama model">
+              <option value="">Auto-detect best local model</option>
+            </select>
+          </div>
+          <p id="ollamaHint" class="hint mt-xs">Hybrid mode: combines trusted web datasheets with your local Ollama model when enabled.</p>
+        </div>
+
         <div class="card flex-col-grow">
           <div class="row space-between">
             <h3>Project Components</h3>

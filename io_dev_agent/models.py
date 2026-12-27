@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from pathlib import Path
@@ -11,6 +12,45 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEV_LIB_DIR = BASE_DIR / "Dev"
 PROJECTS_DIR = BASE_DIR / "Projects"
 WEB_DIR = BASE_DIR / "web"
+LOCAL_SETTINGS_PATH = BASE_DIR / "local_settings.json"
+
+DEFAULT_LOCAL_SETTINGS: dict[str, Any] = {
+    "use_ollama": True,
+    "ollama_url": "http://127.0.0.1:11434",
+    "ollama_model": "",
+}
+
+
+def load_local_settings() -> dict[str, Any]:
+    settings = dict(DEFAULT_LOCAL_SETTINGS)
+    if LOCAL_SETTINGS_PATH.exists():
+        try:
+            raw = json.loads(LOCAL_SETTINGS_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                if "use_ollama" in raw:
+                    settings["use_ollama"] = bool(raw["use_ollama"])
+                if isinstance(raw.get("ollama_url"), str) and raw["ollama_url"].strip():
+                    settings["ollama_url"] = raw["ollama_url"].strip().rstrip("/")
+                if isinstance(raw.get("ollama_model"), str):
+                    settings["ollama_model"] = raw["ollama_model"].strip()
+        except Exception:
+            pass
+    return settings
+
+
+def save_local_settings(updates: dict[str, Any]) -> dict[str, Any]:
+    current = load_local_settings()
+    if "use_ollama" in updates:
+        current["use_ollama"] = bool(updates["use_ollama"])
+    if isinstance(updates.get("ollama_url"), str) and updates["ollama_url"].strip():
+        current["ollama_url"] = updates["ollama_url"].strip().rstrip("/")
+    if "ollama_model" in updates and isinstance(updates["ollama_model"], str):
+        current["ollama_model"] = updates["ollama_model"].strip()
+    LOCAL_SETTINGS_PATH.write_text(
+        json.dumps(current, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return current
 
 
 def ensure_dirs() -> None:
