@@ -184,21 +184,23 @@ class PinoutScout:
         if not save:
             preview_spec = self._normalize_spec(spec)
             svg_text, updated_spec = generate_board_svg(preview_spec)
+            clean_hits = [{k: v for k, v in h.items() if not k.startswith("_")} for h in search_hits]
             return {
                 "status": "preview",
                 "source": provider,
                 "spec": updated_spec,
                 "svg": svg_text,
-                "search_hits": search_hits,
+                "search_hits": clean_hits,
             }
 
         saved = self.ingest_spec(spec)
+        clean_hits = [{k: v for k, v in h.items() if not k.startswith("_")} for h in search_hits]
         return {
             "status": "created" if saved.get("verified") else "draft_created",
             "source": provider,
             "spec": saved,
             "svg": self.library.get_svg(saved["id"]) or "",
-            "search_hits": search_hits,
+            "search_hits": clean_hits,
         }
 
     def _normalize_spec(self, raw_spec: dict[str, Any]) -> dict[str, Any]:
@@ -224,61 +226,69 @@ class PinoutScout:
         return self.library.save_component(updated_spec, svg_content=svg_text)
 
     def search_trusted_sources(self, query: str, max_results: int = 6) -> list[dict[str, str]]:
-        """Search DuckDuckGo Lite for pinout/datasheet pages and rank trusted domains first."""
-        q = urllib.parse.quote_plus(f"{query} pinout datasheet pins")
-        url = f"https://lite.duckduckgo.com/lite/?q={q}"
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (compatible; IODevAgent/1.0; +https://github.com/IOModule)",
-                "Accept-Language": "en-US,en;q=0.9",
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-        except Exception:
-            return []
-
+        """Query trusted electronics documentation REST APIs directly (zero CAPTCHA, zero API key):
+        LastMinuteEngineers, RandomNerdTutorials, ArduinoModules, and Mischianti.
+        Caches rendered article HTML on each hit (`_html`) so pinout extraction needs no extra fetch!
+        """
+        wp_sources = [
+            ("lastminuteengineers.com", "https://lastminuteengineers.com/wp-json/wp/v2/posts"),
+            ("randomnerdtutorials.com", "https://randomnerdtutorials.com/wp-json/wp/v2/posts"),
+            ("arduinomodules.info", "https://arduinomodules.info/wp-json/wp/v2/posts"),
+            ("mischianti.org", "https://mischianti.org/wp-json/wp/v2/posts"),
+        ]
         results: list[dict[str, str]] = []
-        # Extract result links from DDG Lite HTML
-        for match in re.finditer(
-            r'<a[^>]+class=["\']result-link["\'][^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
-            html,
-            flags=re.IGNORECASE | re.DOTALL,
-        ):
-            href = match.group(1).strip()
-            title = re.sub(r"<[^>]+>", "", match.group(2)).strip()
-            if "uddg=" in href:
-                parsed = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
-                href = parsed.get("uddg", [href])[0]
-            if not href.startswith("http"):
-                continue
-            domain = urllib.parse.urlparse(href).netloc.lower().lstrip("www.")
-            trusted = any(domain == td or domain.endswith("." + td) for td in TRUSTED_DOMAINS)
-            results.append(
-                {
-                    "title": title[:120],
-                    "url": href,
-                    "domain": domain,
-                    "trusted": "yes" if trusted else "no",
-                }
-            )
+        q_enc = urllib.parse.quote(query.strip())
 
-        # Deduplicate and rank trusted domains first
-        seen: set[str] = set()
-        unique: list[dict[str, str]] = []
-        for r in results:
-            if r["url"] not in seen:
-                seen.add(r["url"])
-                unique.append(r)
-        unique.sort(key=lambda r: (0 if r["trusted"] == "yes" else 1))
-        return unique[:max_results]
+        q_tokens = [t for t in re.split(r"[^a-z0-9]+", query.lower()) if len(t) >= 2]
+        for domain, base_url in wp_sources:
+            url = f"{base_url}?search={q_enc}&per_page=3"
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+                    "Accept": "application/json",
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=6) as resp:
+                    posts = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                if not isinstance(posts, list):
+                    continue
+                for post in posts:
+                    link = post.get("link") or ""
+                    title_raw = (post.get("title") or {}).get("rendered") or ""
+                    title = re.sub(r"<[^>]+>", "", title_raw).replace("&#038;", "&").replace("&#8211;", "-").replace("&#8217;", "'").strip()
+                    content_html = (post.get("content") or {}).get("rendered") or ""
+                    if not link:
+                        continue
+                    # Relevance guard: title or slug must match at least one core query token
+                    title_slug = f"{title} {link}".lower()
+                    overlap = sum(1 for t in q_tokens if t in title_slug)
+                    if q_tokens and overlap == 0:
+                        continue
+                    results.append(
+                        {
+                            "title": title[:130],
+                            "url": link,
+                            "domain": domain,
+                            "trusted": "yes",
+                            "_score": overlap,
+                            "_html": content_html,
+                        }
+                    )
+            except Exception:
+                continue
+
+        results.sort(key=lambda r: (r.get("_score", 0), 1 if r["domain"] == "lastminuteengineers.com" else 0), reverse=True)
+        return results[:max_results]
 
     def _fetch_pages(self, hits: list[dict[str, str]]) -> list[tuple[dict[str, str], str]]:
-        """Fetch raw HTML from top trusted pages (skipping binary PDFs)."""
+        """Use pre-fetched WP REST HTML if present, otherwise fetch raw HTML from trusted pages."""
         pages: list[tuple[dict[str, str], str]] = []
         for h in hits:
+            if h.get("_html"):
+                pages.append((h, h["_html"]))
+                continue
             url = h["url"]
             if url.lower().endswith(".pdf"):
                 continue
@@ -312,21 +322,73 @@ class PinoutScout:
         pages: list[tuple[dict[str, str], str]],
         search_hits: list[dict[str, str]],
     ) -> dict[str, Any] | None:
-        """Zero-API-key real HTML pinout table parser for trusted electronics sites."""
+        """Zero-API-key real HTML pinout extractor for trusted electronics tutorials.
+        Supports BOTH HTML pinout tables (<table>) AND pinout bold-list sections
+        (<p><strong>PIN</strong> ...</p> / <li><strong>PIN</strong> ...</li>).
+        """
         best_pins: list[dict[str, Any]] = []
         best_source: dict[str, str] | None = None
-        detected_volt = "3.3V"
+        detected_volt = "3.3V-5V"
 
-        pin_keywords = ("vcc", "gnd", "3v3", "3.3v", "5v", "sda", "scl", "tx", "rx", "gpio", "mosi", "miso", "sck", "data", "out", "in", "rst", "en", "vin", "clk", "dio", "cs", "ss")
+        exact_pin_names = {
+            "vcc", "vdd", "gnd", "3v3", "3.3v", "5v", "sda", "scl", "tx", "txd", "rx", "rxd",
+            "mosi", "miso", "sck", "sclk", "data", "dat", "out", "in", "rst", "reset", "en",
+            "vin", "vbus", "clk", "dio", "cs", "ss", "nss", "ce", "irq", "int", "trig", "echo",
+            "dt", "step", "dir", "ms1", "ms2", "ms3", "slp", "sleep", "vmot", "a0", "d0", "ant",
+            "e+", "e-", "a+", "a-", "b+", "b-", "1a", "1b", "2a", "2b", "ena", "enb", "s", "+", "-",
+            "ird", "rd", "sdi", "sdo", "csb", "sw", "key", "bat", "vbat", "sqw", "32k",
+        }
+        non_pin_words = {
+            "note", "warning", "tip", "important", "example", "pin", "pins", "pinout",
+            "arduino", "esp32", "module", "sensor", "wiring", "code", "library",
+            "transmitter", "receiver", "power", "specifications", "features", "overview",
+            "parameter", "description", "function", "signal", "value", "default",
+        }
+
+        def is_pin_like_name(pname: str) -> bool:
+            pl = pname.lower()
+            if pl in non_pin_words:
+                return False
+            if pl in exact_pin_names:
+                return True
+            return bool(re.match(r"^(?:gpio|gp|io|dio|in|out|d|a|p|ms|en|cs)\d{1,2}$", pl))
 
         for hit, html in pages:
-            if "5v" in html.lower() and "3.3v" not in html.lower():
+            html_low = html.lower()
+            if "3.3v" in html_low and "5v" not in html_low:
+                detected_volt = "3.3V"
+            elif "5v" in html_low and "3.3v" not in html_low:
                 detected_volt = "5V"
+
+            # Strategy 0 (Highest Accuracy): Semantic <span class="pinout ...">PIN</span> tags!
+            pinout_sec = re.search(r"<h[2-4][^>]*>[^<]*pinout[^<]*</h[2-4]>(.*?)(?:<h2\b|$)", html, flags=re.I | re.S)
+            if pinout_sec:
+                chunk = pinout_sec.group(1)[:12000]
+                seen_names: set[str] = set()
+                parsed_span: list[tuple[int, str, str]] = []
+                for m in re.finditer(
+                    r"<(?:p|li)[^>]*>\s*<span[^>]*class=[\"'][^\"']*pinout[^\"']*[\"'][^>]*>([^<]{1,20})</span>\s*(.*?)</(?:p|li)>",
+                    chunk,
+                    flags=re.I | re.S,
+                ):
+                    pname = re.sub(r"\s+", "", m.group(1)).strip().rstrip(":,")
+                    pdesc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(2))).strip()[:130]
+                    if not pname or pname.upper() in seen_names or len(pname) > 14:
+                        continue
+                    seen_names.add(pname.upper())
+                    parsed_span.append((len(parsed_span) + 1, pname, pdesc))
+
+                if len(parsed_span) >= 2 and len(parsed_span) > len(best_pins):
+                    best_pins = _rows_to_pin_dicts(parsed_span, detected_volt)
+                    best_source = hit
+                    break  # Exact semantic pinout tags found — top quality!
+
+            # Strategy A: Extract from HTML <table> rows (strict exact/boundary pin check)
             for tbl in re.findall(r"<table[^>]*>.*?</table>", html, flags=re.I | re.S):
                 rows = re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, flags=re.I | re.S)
                 if len(rows) < 2 or len(rows) > 46:
                     continue
-                parsed_rows: list[dict[str, Any]] = []
+                parsed_rows: list[tuple[int, str, str]] = []
                 for r_idx, row in enumerate(rows):
                     cells = [
                         re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip()
@@ -334,59 +396,69 @@ class PinoutScout:
                     ]
                     if len(cells) < 2:
                         continue
-                    # Skip header row
                     head_blob = " ".join(cells[:2]).lower()
-                    if r_idx == 0 and any(w in head_blob for w in ("pin", "name", "description", "function", "signal")):
+                    if r_idx == 0 and any(w in head_blob for w in ("pin", "name", "description", "function", "signal", "parameter")):
                         continue
-                    # Identify pin number vs pin name
                     c0, c1 = cells[0], cells[1]
-                    if c0.isdigit() and len(cells) >= 2 and 1 <= len(c1) <= 18:
+                    if c0.isdigit() and len(cells) >= 2 and 1 <= len(c1) <= 16:
                         pnum, pname = int(c0), c1
                         pdesc = cells[2] if len(cells) > 2 else ""
-                    elif 1 <= len(c0) <= 18:
+                    elif 1 <= len(c0) <= 16:
                         pnum, pname = len(parsed_rows) + 1, c0
                         pdesc = c1
                     else:
                         continue
-                    if not re.match(r"^[A-Za-z0-9_./+\-]{1,16}$", pname):
+                    if not re.match(r"^[A-Za-z0-9_./+\-]{1,14}$", pname) or pname.lower() in non_pin_words:
                         continue
                     parsed_rows.append((pnum, pname, pdesc[:120]))
 
-                # Check if table actually looks like an electronics pinout table
-                pin_like = sum(1 for _, pn, _ in parsed_rows if any(k in pn.lower() for k in pin_keywords))
-                if len(parsed_rows) >= 2 and pin_like >= 2 and len(parsed_rows) > len(best_pins):
-                    best_pins = []
-                    total = len(parsed_rows)
-                    for idx, (pnum, pname, pdesc) in enumerate(parsed_rows):
-                        side = "bottom" if total <= 6 else ("left" if idx < (total + 1) // 2 else "right")
-                        ptype, caps, pvolt = _classify_parsed_pin(pname, pdesc, detected_volt)
-                        best_pins.append(
-                            {
-                                "num": pnum,
-                                "name": pname,
-                                "aliases": [],
-                                "side": side,
-                                "type": ptype,
-                                "voltage": pvolt,
-                                "capabilities": caps,
-                                "notes": pdesc,
-                            }
-                        )
+                pin_like = sum(1 for _, pn, _ in parsed_rows if is_pin_like_name(pn))
+                if len(parsed_rows) >= 2 and pin_like >= 2 and (pin_like / len(parsed_rows)) >= 0.45 and len(parsed_rows) > len(best_pins):
+                    best_pins = _rows_to_pin_dicts(parsed_rows, detected_volt)
+                    best_source = hit
+
+            # Strategy B: Extract from Pinout heading followed by <strong>PIN</strong> paragraphs / list items
+            if pinout_sec and not best_pins:
+                chunk = pinout_sec.group(1)[:8000]
+                seen_names = set()
+                parsed_list: list[tuple[int, str, str]] = []
+                for m in re.finditer(
+                    r"<(?:p|li)[^>]*>\s*(?:<span[^>]*>)?\s*<(?:strong|b)[^>]*>([^<]{1,22})</(?:strong|b)>\s*(?:</span>)?\s*[:\-–—]?\s*(.*?)</(?:p|li)>",
+                    chunk,
+                    flags=re.I | re.S,
+                ):
+                    raw_name = re.sub(r"\s+", " ", m.group(1)).strip().rstrip(":,-")
+                    pname = raw_name.split()[0] if raw_name else ""
+                    pdesc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(2))).strip()[:130]
+                    if (
+                        not pname
+                        or not re.match(r"^[A-Za-z0-9_./+\-]{1,14}$", pname)
+                        or pname.lower() in non_pin_words
+                        or pname.upper() in seen_names
+                    ):
+                        continue
+                    if is_pin_like_name(pname):
+                        seen_names.add(pname.upper())
+                        parsed_list.append((len(parsed_list) + 1, pname, pdesc))
+
+                if len(parsed_list) >= 2 and len(parsed_list) > len(best_pins):
+                    best_pins = _rows_to_pin_dicts(parsed_list, detected_volt)
                     best_source = hit
 
         if not best_pins:
             return None
 
-        draft = self._build_editable_draft(query, search_hits)
-        draft["variant"] = f"Extracted from {best_source['domain'] if best_source else 'trusted web'} ({len(best_pins)} pins — review & save)"
+        clean_hits = [{k: v for k, v in h.items() if not k.startswith("_")} for h in search_hits]
+        draft = self._build_editable_draft(query, clean_hits)
+        draft["variant"] = f"Extracted from {best_source['domain'] if best_source else 'trusted web'} ({len(best_pins)} pins)"
         draft["pins"] = best_pins
         draft["operating_voltage"] = detected_volt
         draft["logic_level"] = detected_volt
         draft["verified"] = False
         draft["visual"]["subtitle"] = f"{len(best_pins)}-Pin"
         draft["notes"] = [
-            f"Pinout automatically extracted from {best_source['url'] if best_source else 'trusted web'}.",
-            "Review pin names, sides, and voltages in the Visual Pin Editor before saving to Dev/.",
+            f"Pinout automatically extracted from trusted guide: {best_source['title']} ({best_source['url']})." if best_source else "Pinout extracted from trusted web guide.",
+            "Review pin names, sides, and voltages in the Visual Pin Editor, then click Save to Official Dev/.",
         ]
         return draft
 
@@ -574,6 +646,27 @@ class PinoutScout:
                 {"name": h["title"] or h["domain"], "url": h["url"]} for h in hits[:4]
             ],
         }
+
+
+def _rows_to_pin_dicts(parsed_rows: list[tuple[int, str, str]], detected_volt: str) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    total = len(parsed_rows)
+    for idx, (pnum, pname, pdesc) in enumerate(parsed_rows):
+        side = "bottom" if total <= 6 else ("left" if idx < (total + 1) // 2 else "right")
+        ptype, caps, pvolt = _classify_parsed_pin(pname, pdesc, detected_volt)
+        out.append(
+            {
+                "num": pnum,
+                "name": pname,
+                "aliases": [],
+                "side": side,
+                "type": ptype,
+                "voltage": pvolt,
+                "capabilities": caps,
+                "notes": pdesc,
+            }
+        )
+    return out
 
 
 def _classify_parsed_pin(name: str, desc: str, default_volt: str) -> tuple[str, list[str], str]:
