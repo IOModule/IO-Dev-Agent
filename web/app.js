@@ -3,8 +3,8 @@
 const state = {
   project: {
     schema_version: "1.0",
-    project_name: "ESP32 Student Lab",
-    slug: "esp32-student-lab",
+    project_name: "New Electronics Project",
+    slug: "new-electronics-project",
     author: "",
     notes: "",
     options: {
