@@ -1,0 +1,104 @@
+{
+  "id": "hall-sensor-ky003",
+  "name": "Hall Effect Magnetic Sensor (KY-003 / A3144)",
+  "short_name": "Hall KY-003",
+  "variant": "3-Pin Digital Hall Switch Module",
+  "category": "sensor",
+  "default_label": "HALL",
+  "aliases": [
+    "hall sensor",
+    "hall effect",
+    "hall module",
+    "ky-003",
+    "ky003",
+    "a3144",
+    "magnetic sensor"
+  ],
+  "operating_voltage": "3.3V–5V",
+  "logic_level": "3.3V-5V",
+  "verified": true,
+  "visual": {
+    "style": "generic",
+    "pcb_color": "#1E3A8A",
+    "subtitle": "Hall KY-003"
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "GND",
+      "aliases": [
+        "-",
+        "G"
+      ],
+      "side": "bottom",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Ground (pin marked '-')",
+      "svg_x": 24.0,
+      "svg_y": 115.0,
+      "nx": 0.1538,
+      "ny": 0.9127
+    },
+    {
+      "num": 2,
+      "name": "VCC",
+      "aliases": [
+        "+",
+        "5V",
+        "3V3"
+      ],
+      "side": "bottom",
+      "type": "power",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "notes": "Middle pin: 3.3V–5V supply (match MCU logic level)",
+      "svg_x": 78.0,
+      "svg_y": 115.0,
+      "nx": 0.5,
+      "ny": 0.9127
+    },
+    {
+      "num": 3,
+      "name": "SIG",
+      "aliases": [
+        "S",
+        "OUT",
+        "DO"
+      ],
+      "side": "bottom",
+      "type": "signal",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "notes": "Active LOW digital output when magnetic field is detected",
+      "svg_x": 132.0,
+      "svg_y": 115.0,
+      "nx": 0.8462,
+      "ny": 0.9127
+    }
+  ],
+  "notes": [
+    "Open-collector A3144 Hall switch with onboard 10kΩ pull-up and indicator LED; pulls SIG LOW when a magnet is near.",
+    "Power from 3.3V when wiring to ESP32/Raspberry Pi so SIG stays at 3.3V logic."
+  ],
+  "recommended_passives": [],
+  "trusted_sources": [
+    {
+      "name": "ArduinoModules — KY-003 Hall Magnetic Sensor",
+      "url": "https://arduinomodules.info/ky-003-hall-magnetic-sensor-module/"
+    }
+  ],
+  "canvas_size": {
+    "width": 156,
+    "height": 126
+  },
+  "created_at": "2026-12-27T16:14:37+00:00",
+  "updated_at": "2026-12-27T16:14:37+00:00",
+  "drawing_file": "drawing.svg"
+}

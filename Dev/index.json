@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T23:16:12+00:00",
-  "count": 11,
+  "updated_at": "2026-12-27T16:14:37+00:00",
+  "count": 16,
   "components": {
     "active-buzzer": {
       "id": "active-buzzer",
@@ -20,7 +20,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 2,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T15:29:50+00:00"
     },
     "arduino-uno-r3": {
       "id": "arduino-uno-r3",
@@ -57,7 +57,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T15:29:50+00:00"
     },
     "esp32-c3-supermini": {
       "id": "esp32-c3-supermini",
@@ -76,7 +76,7 @@
       "logic_level": "3.3V",
       "pin_count": 16,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T15:29:50+00:00"
     },
     "esp32-s3-devkitc1": {
       "id": "esp32-s3-devkitc1",
@@ -97,6 +97,67 @@
       "pin_count": 28,
       "verified": true,
       "updated_at": "2026-12-26T23:16:12+00:00"
+    },
+    "hall-sensor-ky003": {
+      "id": "hall-sensor-ky003",
+      "name": "Hall Effect Magnetic Sensor (KY-003 / A3144)",
+      "variant": "3-Pin Digital Hall Switch Module",
+      "category": "sensor",
+      "default_label": "HALL",
+      "aliases": [
+        "hall sensor",
+        "hall effect",
+        "hall module",
+        "ky-003",
+        "ky003",
+        "a3144",
+        "magnetic sensor"
+      ],
+      "operating_voltage": "3.3V–5V",
+      "logic_level": "3.3V-5V",
+      "pin_count": 3,
+      "verified": true,
+      "updated_at": "2026-12-27T16:14:37+00:00"
+    },
+    "hc-sr04-ultrasonic": {
+      "id": "hc-sr04-ultrasonic",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "variant": "4-Pin Ultrasonic (2cm–400cm)",
+      "category": "sensor",
+      "default_label": "US",
+      "aliases": [
+        "hc-sr04",
+        "hcsr04",
+        "ultrasonic",
+        "distance sensor"
+      ],
+      "operating_voltage": "5V (HC-SR04P supports 3.3V)",
+      "logic_level": "5V",
+      "pin_count": 4,
+      "verified": true,
+      "updated_at": "2026-12-27T16:14:37+00:00"
+    },
+    "ldr-light-sensor-lm393": {
+      "id": "ldr-light-sensor-lm393",
+      "name": "Photosensitive LDR Light Sensor (LM393)",
+      "variant": "4-Pin Photoresistor Module (DO + AO)",
+      "category": "sensor",
+      "default_label": "LDR",
+      "aliases": [
+        "photosensitive sensor",
+        "photosensitive sensor module",
+        "ldr",
+        "ldr module",
+        "light sensor",
+        "photoresistor",
+        "photoresistor module",
+        "lm393 ldr"
+      ],
+      "operating_voltage": "3.3V–5V",
+      "logic_level": "3.3V-5V",
+      "pin_count": 4,
+      "verified": true,
+      "updated_at": "2026-12-27T16:14:37+00:00"
     },
     "lora-ra02-sx1278": {
       "id": "lora-ra02-sx1278",
@@ -136,7 +197,27 @@
       "logic_level": "3.3V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T15:29:50+00:00"
+    },
+    "pir-hc-sr501": {
+      "id": "pir-hc-sr501",
+      "name": "HC-SR501 PIR Motion Sensor",
+      "variant": "3-Pin Passive Infrared Sensor",
+      "category": "sensor",
+      "default_label": "PIR",
+      "aliases": [
+        "pir",
+        "pir module",
+        "hc-sr501",
+        "hcsr501",
+        "motion sensor",
+        "pir sensor"
+      ],
+      "operating_voltage": "5V (4.5V–20V)",
+      "logic_level": "3.3V",
+      "pin_count": 3,
+      "verified": true,
+      "updated_at": "2026-12-27T16:14:37+00:00"
     },
     "push-button-module": {
       "id": "push-button-module",
@@ -159,6 +240,24 @@
       "pin_count": 3,
       "verified": true,
       "updated_at": "2026-12-26T23:16:12+00:00"
+    },
+    "relay-1ch-5v": {
+      "id": "relay-1ch-5v",
+      "name": "1-Channel Relay Module",
+      "variant": "3-Pin Control (VCC, GND, IN)",
+      "category": "actuator",
+      "default_label": "RLY",
+      "aliases": [
+        "relay",
+        "relay module",
+        "5v relay",
+        "1ch relay"
+      ],
+      "operating_voltage": "5V (coil)",
+      "logic_level": "3.3V-5V",
+      "pin_count": 3,
+      "verified": true,
+      "updated_at": "2026-12-27T16:14:37+00:00"
     },
     "rf433-tx-fs1000a": {
       "id": "rf433-tx-fs1000a",
@@ -198,7 +297,7 @@
       "logic_level": "3.3V-5V",
       "pin_count": 4,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T15:29:50+00:00"
     },
     "usb-ttl-ft232": {
       "id": "usb-ttl-ft232",
@@ -219,7 +318,7 @@
       "logic_level": "3.3V",
       "pin_count": 6,
       "verified": true,
-      "updated_at": "2026-12-26T23:16:12+00:00"
+      "updated_at": "2026-12-27T15:29:50+00:00"
     }
   }
 }

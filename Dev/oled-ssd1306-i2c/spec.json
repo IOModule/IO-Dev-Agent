@@ -1,9 +1,21 @@
 {
-  "id": "oled-ssd1306-i2c",
-  "name": "0.96\" OLED Display SSD1306 (I2C)",
-  "short_name": "OLED SSD1306",
+  "created_at": "2026-12-26T21:31:07+00:00",
+  "visual": {
+    "style": "oled",
+    "subtitle": "SSD1306",
+    "pcb_color": "#1E3A8A"
+  },
   "variant": "128x64 4-pin I2C (0x3C)",
-  "category": "display",
+  "updated_at": "2026-12-27T15:29:50+00:00",
+  "canvas_size": {
+    "width": 176,
+    "height": 150
+  },
+  "logic_level": "3.3V",
+  "name": "0.96\" OLED Display SSD1306 (I2C)",
+  "verified": true,
+  "id": "oled-ssd1306-i2c",
+  "max_pin_current_ma": 20,
   "default_label": "OLED",
   "aliases": [
     "oled",
@@ -13,114 +25,102 @@
     "oled i2c",
     "i2c oled"
   ],
-  "operating_voltage": "3.3V–5V",
-  "logic_level": "3.3V",
-  "max_pin_current_ma": 20,
-  "verified": true,
-  "visual": {
-    "style": "oled",
-    "pcb_color": "#1E3A8A",
-    "subtitle": "SSD1306"
-  },
-  "pins": [
-    {
-      "num": 1,
-      "name": "GND",
-      "aliases": [
-        "G",
-        "-"
-      ],
-      "side": "top",
-      "type": "gnd",
-      "voltage": "0V",
-      "capabilities": [
-        "GND"
-      ],
-      "notes": "Ground",
-      "svg_x": 24.0,
-      "svg_y": 11.0,
-      "nx": 0.1364,
-      "ny": 0.0733
-    },
-    {
-      "num": 2,
-      "name": "VCC",
-      "aliases": [
-        "VDD",
-        "3V3",
-        "5V"
-      ],
-      "side": "top",
-      "type": "power",
-      "voltage": "3.3V-5V",
-      "capabilities": [
-        "POWER_IN"
-      ],
-      "notes": "3.3V preferred (most boards have an LDO for 5V too)",
-      "svg_x": 66.67,
-      "svg_y": 11.0,
-      "nx": 0.3788,
-      "ny": 0.0733
-    },
-    {
-      "num": 3,
-      "name": "SCL",
-      "aliases": [
-        "SCK",
-        "D0"
-      ],
-      "side": "top",
-      "type": "i2c",
-      "voltage": "3.3V",
-      "capabilities": [
-        "I2C_SCL"
-      ],
-      "notes": "I2C Clock",
-      "svg_x": 109.33,
-      "svg_y": 11.0,
-      "nx": 0.6212,
-      "ny": 0.0733
-    },
-    {
-      "num": 4,
-      "name": "SDA",
-      "aliases": [
-        "D1"
-      ],
-      "side": "top",
-      "type": "i2c",
-      "voltage": "3.3V",
-      "capabilities": [
-        "I2C_SDA"
-      ],
-      "notes": "I2C Data",
-      "svg_x": 152.0,
-      "svg_y": 11.0,
-      "nx": 0.8636,
-      "ny": 0.0733
-    }
-  ],
-  "notes": [
-    "Double-check the silkscreen order on your physical module — some boards swap GND and VCC on pins 1 & 2!",
-    "Default I2C address is usually 0x3C (sometimes 0x3D).",
-    "Can share SDA and SCL pins with other I2C sensors (BME280, MPU6050, RTC)."
-  ],
-  "recommended_passives": [],
   "trusted_sources": [
     {
-      "name": "Random Nerd Tutorials — ESP32 SSD1306 OLED",
-      "url": "https://randomnerdtutorials.com/esp32-ssd1306-oled-display-arduino-ide/"
+      "url": "https://randomnerdtutorials.com/esp32-ssd1306-oled-display-arduino-ide/",
+      "name": "Random Nerd Tutorials — ESP32 SSD1306 OLED"
     },
     {
       "name": "Solomon Systech SSD1306 Datasheet",
       "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf"
     }
   ],
-  "canvas_size": {
-    "width": 176,
-    "height": 150
-  },
-  "created_at": "2026-12-26T23:16:12+00:00",
-  "updated_at": "2026-12-26T23:16:12+00:00",
-  "drawing_file": "drawing.svg"
+  "pins": [
+    {
+      "side": "top",
+      "name": "GND",
+      "svg_x": 24.0,
+      "type": "gnd",
+      "ny": 0.0733,
+      "num": 1,
+      "voltage": "0V",
+      "svg_y": 11.0,
+      "notes": "Ground",
+      "capabilities": [
+        "GND"
+      ],
+      "nx": 0.1364,
+      "aliases": [
+        "G",
+        "-"
+      ]
+    },
+    {
+      "ny": 0.0733,
+      "name": "VCC",
+      "type": "power",
+      "notes": "3.3V preferred (most boards have an LDO for 5V too)",
+      "svg_y": 11.0,
+      "num": 2,
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "side": "top",
+      "aliases": [
+        "VDD",
+        "3V3",
+        "5V"
+      ],
+      "nx": 0.3788,
+      "svg_x": 66.67,
+      "voltage": "3.3V-5V"
+    },
+    {
+      "ny": 0.0733,
+      "side": "top",
+      "aliases": [
+        "SCK",
+        "D0"
+      ],
+      "capabilities": [
+        "I2C_SCL"
+      ],
+      "voltage": "3.3V",
+      "name": "SCL",
+      "svg_x": 109.33,
+      "type": "i2c",
+      "svg_y": 11.0,
+      "notes": "I2C Clock",
+      "num": 3,
+      "nx": 0.6212
+    },
+    {
+      "type": "i2c",
+      "aliases": [
+        "D1"
+      ],
+      "nx": 0.8636,
+      "name": "SDA",
+      "side": "top",
+      "voltage": "3.3V",
+      "svg_x": 152.0,
+      "num": 4,
+      "ny": 0.0733,
+      "svg_y": 11.0,
+      "notes": "I2C Data",
+      "capabilities": [
+        "I2C_SDA"
+      ]
+    }
+  ],
+  "operating_voltage": "3.3V–5V",
+  "recommended_passives": [],
+  "category": "display",
+  "drawing_file": "drawing.svg",
+  "notes": [
+    "Double-check the silkscreen order on your physical module — some boards swap GND and VCC on pins 1 & 2!",
+    "Default I2C address is usually 0x3C (sometimes 0x3D).",
+    "Can share SDA and SCL pins with other I2C sensors (BME280, MPU6050, RTC)."
+  ],
+  "short_name": "OLED SSD1306"
 }

@@ -1325,9 +1325,37 @@ function bindEvents() {
 async function init() {
   bindEvents();
   setupCanvasPanZoom();
-  const health = await api("/api/health");
-  await refreshDevLibrary();
-  await refreshProjectList();
+
+  // Reset search/category filters on boot so Firefox form-restore never hides Dev/ items
+  if ($("libSearchInput")) $("libSearchInput").value = "";
+  if ($("libCategoryFilter")) $("libCategoryFilter").value = "all";
+
+  // Register cloud-sync & auth listeners BEFORE any await so early events are never missed
+  window.addEventListener("io-dev-synced", async () => {
+    state.specCache = {};
+    state.svgCache = {};
+    await refreshDevLibrary();
+    await syncAllUI();
+    showToast("Synced latest official Dev/ library from Cloud!");
+  });
+
+  const handleAuthReady = async () => {
+    await refreshDevLibrary();
+    if (!state.project.components.length) {
+      $("wizardModal").classList.remove("hidden");
+    }
+  };
+  window.addEventListener("io-auth-ready", handleAuthReady);
+
+  let health = {};
+  try {
+    health = await api("/api/health");
+    await refreshDevLibrary();
+    await refreshProjectList();
+  } catch (err) {
+    showToast(`Local server unreachable: ${err.message}`);
+    return;
+  }
 
   if (health.initial_project) {
     try {
@@ -1339,22 +1367,10 @@ async function init() {
     } catch {}
   }
 
-  // Refresh local library automatically whenever Cloud Dev/ finishes syncing
-  window.addEventListener("io-dev-synced", async () => {
-    state.specCache = {};
-    state.svgCache = {};
-    await refreshDevLibrary();
-    await syncAllUI();
-    showToast("Synced latest official Dev/ library from Cloud!");
-  });
-
-  // Open New Project Wizard only after Google Sign-In unlocks workspace
-  window.addEventListener("io-auth-ready", () => {
-    if (!state.project.components.length) {
-      $("wizardModal").classList.remove("hidden");
-    }
-  });
   await syncAllUI();
+  if (window.IOCloud && window.IOCloud.state && window.IOCloud.state.ready) {
+    await handleAuthReady();
+  }
 }
 
 init();

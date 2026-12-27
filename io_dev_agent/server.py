@@ -285,7 +285,13 @@ def run_server(
     BoundHandler.orch = orch
     BoundHandler.initial_project = initial_project
 
-    server = ThreadingHTTPServer((host, port), BoundHandler)
+    try:
+        server = ThreadingHTTPServer((host, port), BoundHandler)
+    except OSError as exc:
+        print(f"ERROR: Could not bind http://{host}:{port}/ ({exc}).")
+        print(f"Another IO Dev Agent process may already be running on port {port}.")
+        print(f"Stop the existing process or launch with a different port: ./start_linux.sh --port {port + 1}")
+        raise SystemExit(1) from exc
     display_host = "localhost" if host in ("127.0.0.1", "0.0.0.0") else host
     url = f"http://{display_host}:{port}/"
     print(f"IO Dev Agent Studio running at {url}")

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 126" width="174" height="126">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#163ca8" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="166" height="118" rx="9" fill="url(#pcbGrad)" stroke="#CBD5E1" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="8" y="8" width="158" height="110" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <rect x="55.0" y="41.0" width="64" height="36" rx="4" fill="#0F172A" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="87.0" y="61.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700">HC-SR04</text>
+  <text x="87.0" y="73.0" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="7.5">Ultrasonic</text>
+  <circle cx="24.0" cy="115.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="24.0" cy="115.0" r="2.6" fill="#EF4444"/>
+  <text x="24.0" y="106.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">VCC</text>
+  <circle cx="66.0" cy="115.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="66.0" cy="115.0" r="2.6" fill="#EAB308"/>
+  <text x="66.0" y="106.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">TRIG</text>
+  <circle cx="108.0" cy="115.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="108.0" cy="115.0" r="2.6" fill="#EAB308"/>
+  <text x="108.0" y="106.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">ECHO</text>
+  <circle cx="150.0" cy="115.0" r="5.2" fill="#FBBF24" stroke="#0F172A" stroke-width="1.1"/>
+  <circle cx="150.0" cy="115.0" r="2.6" fill="#1F2937"/>
+  <text x="150.0" y="106.0" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.5" font-weight="700">GND</text>
+</svg>

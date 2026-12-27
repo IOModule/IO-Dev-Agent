@@ -1,0 +1,122 @@
+{
+  "id": "ldr-light-sensor-lm393",
+  "name": "Photosensitive LDR Light Sensor (LM393)",
+  "short_name": "LDR LM393",
+  "variant": "4-Pin Photoresistor Module (DO + AO)",
+  "category": "sensor",
+  "default_label": "LDR",
+  "aliases": [
+    "photosensitive sensor",
+    "photosensitive sensor module",
+    "ldr",
+    "ldr module",
+    "light sensor",
+    "photoresistor",
+    "photoresistor module",
+    "lm393 ldr"
+  ],
+  "operating_voltage": "3.3V–5V",
+  "logic_level": "3.3V-5V",
+  "verified": true,
+  "visual": {
+    "style": "generic",
+    "pcb_color": "#0F766E",
+    "subtitle": "LDR Light"
+  },
+  "pins": [
+    {
+      "num": 1,
+      "name": "VCC",
+      "aliases": [
+        "3V3",
+        "5V"
+      ],
+      "side": "bottom",
+      "type": "power",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "POWER_IN"
+      ],
+      "notes": "3.3V–5V supply (use 3.3V for ESP32 / RPi)",
+      "svg_x": 24.0,
+      "svg_y": 115.0,
+      "nx": 0.1379,
+      "ny": 0.9127
+    },
+    {
+      "num": 2,
+      "name": "GND",
+      "aliases": [
+        "G"
+      ],
+      "side": "bottom",
+      "type": "gnd",
+      "voltage": "0V",
+      "capabilities": [
+        "GND"
+      ],
+      "notes": "Ground",
+      "svg_x": 66.0,
+      "svg_y": 115.0,
+      "nx": 0.3793,
+      "ny": 0.9127
+    },
+    {
+      "num": 3,
+      "name": "DO",
+      "aliases": [
+        "OUT",
+        "SIG",
+        "D0"
+      ],
+      "side": "bottom",
+      "type": "signal",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "DIGITAL_OUT"
+      ],
+      "notes": "Digital threshold output adjusted via onboard blue potentiometer",
+      "svg_x": 108.0,
+      "svg_y": 115.0,
+      "nx": 0.6207,
+      "ny": 0.9127
+    },
+    {
+      "num": 4,
+      "name": "AO",
+      "aliases": [
+        "A0",
+        "ANALOG"
+      ],
+      "side": "bottom",
+      "type": "adc",
+      "voltage": "3.3V-5V",
+      "capabilities": [
+        "ANALOG_OUT"
+      ],
+      "notes": "Continuous analog light-intensity voltage to MCU ADC pin",
+      "svg_x": 150.0,
+      "svg_y": 115.0,
+      "nx": 0.8621,
+      "ny": 0.9127
+    }
+  ],
+  "notes": [
+    "Power from 3.3V when connecting DO/AO to ESP32 or Raspberry Pi Pico so outputs stay within 3.3V.",
+    "On 3-pin LM393 LDR modules (VCC, GND, DO), simply leave AO unconnected."
+  ],
+  "recommended_passives": [],
+  "trusted_sources": [
+    {
+      "name": "Random Nerd Tutorials — Photoresistor / LDR Sensor Guide",
+      "url": "https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/"
+    }
+  ],
+  "canvas_size": {
+    "width": 174,
+    "height": 126
+  },
+  "created_at": "2026-12-27T16:14:37+00:00",
+  "updated_at": "2026-12-27T16:14:37+00:00",
+  "drawing_file": "drawing.svg"
+}

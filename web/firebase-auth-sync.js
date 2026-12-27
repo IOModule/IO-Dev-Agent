@@ -43,6 +43,8 @@ export const cloudState = {
   db: null,
   auth: null,
   unsubs: [],
+  devSyncUnsub: null,
+  devSyncSig: "",
   heartbeatTimer: null,
   latestUsers: [],
   ntfyConfig: null,
@@ -95,6 +97,14 @@ function clearAdminListeners() {
   cloudState.unsubs = [];
 }
 
+function stopLiveDevSync() {
+  if (cloudState.devSyncUnsub) {
+    try { cloudState.devSyncUnsub(); } catch {}
+    cloudState.devSyncUnsub = null;
+  }
+  cloudState.devSyncSig = "";
+}
+
 function stopPresenceHeartbeat() {
   if (cloudState.heartbeatTimer) {
     clearInterval(cloudState.heartbeatTimer);
@@ -143,6 +153,7 @@ function updateUserBadge() {
   $("btnSignOut")?.addEventListener("click", async () => {
     await markOffline();
     clearAdminListeners();
+    stopLiveDevSync();
     await signOut(cloudState.auth);
     cloudState.user = null;
     cloudState.profile = null;
@@ -286,6 +297,10 @@ export async function syncOfficialDevFromCloud() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ specs }),
       });
+      cloudState.devSyncSig = specs
+        .map((s) => `${s.id}:${s.updated_at || ""}:${(s.pins || []).length}`)
+        .sort()
+        .join("|");
       window.dispatchEvent(new CustomEvent("io-dev-synced", { detail: { count: specs.length } }));
     }
     return specs.length;
@@ -293,6 +308,38 @@ export async function syncOfficialDevFromCloud() {
     console.warn("Cloud Dev/ sync failed:", err);
     return 0;
   }
+}
+
+function startLiveDevSync() {
+  stopLiveDevSync();
+  if (!cloudState.db) return;
+  cloudState.devSyncUnsub = onSnapshot(
+    collection(cloudState.db, "dev_library"),
+    async (snap) => {
+      const specs = [];
+      snap.forEach((d) => {
+        const data = d.data();
+        if (data && data.spec) specs.push(data.spec);
+      });
+      const sig = specs
+        .map((s) => `${s.id}:${s.updated_at || ""}:${(s.pins || []).length}`)
+        .sort()
+        .join("|");
+      if (!specs.length || sig === cloudState.devSyncSig) return;
+      cloudState.devSyncSig = sig;
+      try {
+        await fetch("/api/dev/sync-from-cloud", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ specs }),
+        });
+        window.dispatchEvent(new CustomEvent("io-dev-synced", { detail: { count: specs.length } }));
+      } catch (err) {
+        console.warn("Live Cloud Dev/ sync failed:", err);
+      }
+    },
+    (err) => console.warn("Live Dev/ listener paused:", err)
+  );
 }
 
 export async function publishSpecToOfficialDev(spec) {
@@ -503,10 +550,13 @@ function bindAdminActions() {
     try {
       const r = await fetch("/api/dev/all-specs");
       const { specs } = await r.json();
-      for (const sp of specs) {
+      const verifiedSpecs = specs.filter((sp) => sp.verified !== false);
+      const skippedDrafts = specs.length - verifiedSpecs.length;
+      for (const sp of verifiedSpecs) {
         await publishSpecToOfficialDev(sp);
       }
-      alert(`Published ${specs.length} verified Dev/ components to Cloud!`);
+      const skipNote = skippedDrafts > 0 ? ` (skipped ${skippedDrafts} unverified DRAFT part(s))` : "";
+      alert(`Published ${verifiedSpecs.length} verified Dev/ components to Cloud!${skipNote}`);
     } catch (err) {
       alert(`Publish error: ${err.message}`);
     } finally {
@@ -625,12 +675,14 @@ export async function initFirebaseAuthGate() {
     startPresenceHeartbeat();
     await logUserSessionAndNotify(profile, true);
     await syncOfficialDevFromCloud();
+    startLiveDevSync();
     unlockWorkspace();
   });
 
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
       stopPresenceHeartbeat();
+      stopLiveDevSync();
       lockWorkspace(false);
       setAuthMessage("Internet & Google Account required to access IO Dev Agent.");
       return;
@@ -663,6 +715,7 @@ export async function initFirebaseAuthGate() {
         startPresenceHeartbeat();
         await logUserSessionAndNotify(cloudState.profile, false);
         await syncOfficialDevFromCloud();
+        startLiveDevSync();
         if (cloudState.isAdmin) startAdminOversight();
         unlockWorkspace();
       } else if (cloudState.isAdmin) {
@@ -686,6 +739,7 @@ export async function initFirebaseAuthGate() {
         startPresenceHeartbeat();
         await logUserSessionAndNotify(adminProfile, true);
         await syncOfficialDevFromCloud();
+        startLiveDevSync();
         startAdminOversight();
         unlockWorkspace();
       } else {

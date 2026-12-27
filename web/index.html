@@ -19,7 +19,7 @@
 
     <div class="project-bar">
       <label class="inline-lbl" for="projectNameInput">Project:</label>
-      <input id="projectNameInput" type="text" class="project-name-input" placeholder="Enter Project Name..." value="New Electronics Project" />
+      <input id="projectNameInput" type="text" class="project-name-input" autocomplete="off" placeholder="Enter Project Name..." value="New Electronics Project" />
       <select id="projectSelect" class="select-sm" title="Load Saved Project">
         <option value="">Load Project…</option>
       </select>
@@ -83,7 +83,7 @@
         <div class="card">
           <h3>Research &amp; Preview New Component</h3>
           <div class="row gap-sm">
-            <input id="scoutQueryInput" type="text" class="flex-1" placeholder="e.g. Raspberry Pi Zero W, BME280, HC-SR04..." />
+            <input id="scoutQueryInput" type="text" class="flex-1" autocomplete="off" placeholder="e.g. Raspberry Pi Zero W, BME280, HC-SR04..." />
             <button id="btnScoutNew" class="btn btn-primary">Research &amp; Preview</button>
           </div>
           <p class="hint mt-xs">Searches trusted sources &amp; datasheets, builds a live SVG preview, and lets you <b>inspect or edit pins before saving</b> to <b>Dev/</b>.</p>
@@ -91,8 +91,8 @@
 
         <div class="card flex-col-grow">
           <div class="row gap-sm mb-xs">
-            <input id="libSearchInput" type="text" class="flex-1" placeholder="Filter Dev library..." />
-            <select id="libCategoryFilter" class="select-sm">
+            <input id="libSearchInput" type="text" class="flex-1" autocomplete="off" placeholder="Filter Dev library..." />
+            <select id="libCategoryFilter" class="select-sm" autocomplete="off">
               <option value="all">All</option>
               <option value="mcu">MCU</option>
               <option value="sensor">Sensor</option>
